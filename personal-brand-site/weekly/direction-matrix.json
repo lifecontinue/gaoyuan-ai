@@ -3,68 +3,245 @@
   "goal": "判断未来 6–12 个月，企业学习产品值得改变哪一项决策：从哪里进入员工的工作、用什么交付结果，以及靠什么持续创造价值。",
   "directions": [
     {
-      "id": "D01", "title": "学习从课程入口走到工作现场", "axis": "入口与产品边界", "stance": "Explore · 优先验证",
+      "id": "D01",
+      "title": "学习从课程入口走到工作现场",
+      "axis": "入口与产品边界",
+      "stance": "Explore · 优先验证",
       "shift": "员工不是等排课才学，而是在一笔商机、一张工单或一次新操作出现时，直接得到相关的指导与短练习。学习平台仍保留记录，前台入口不必是课程页。",
       "insight": "如果任务本身能触发学习，产品竞争就不只是课程库大小，还在于能不能接到业务事件、识别需要练什么。",
-      "signals": ["S001","S002","S003"], "gap": "已看到产品入口发生变化；缺少真实员工持续回访、表现改善和跨客户复用的证据。",
+      "signals": [
+        "S001",
+        "S002",
+        "S003"
+      ],
+      "gap": "已看到产品入口发生变化；缺少真实员工持续回访、表现改善和跨客户复用的证据。",
       "forecast": {
         "deadline": "2027 Q2",
         "claim": "在销售新人等少数岗位，会先出现由业务事件触发、可在日常工作中重复使用的学习入口；不会先替换整套 LMS。",
         "confirm": "至少两个独立试点，在不靠培训打卡要求时仍重复使用；和原课程入口相比，任务完成或所需支持有改善。",
         "falsify": "如果仅在培训启动周被用过，或接每个客户都要做大量定制，则保留为特定场景，不押通用入口。"
       },
-      "decision": "先做销售或客服的一种高频任务：事件触发短练习，结果回到现有学习记录。先验证入口，不先重建平台。"
+      "decision": "先做销售或客服的一种高频任务：事件触发短练习，结果回到现有学习记录。先验证入口，不先重建平台。",
+      "visual": {
+        "from": [
+          "book",
+          "去课程页找课"
+        ],
+        "to": [
+          "work",
+          "遇到任务就能学"
+        ],
+        "status": "已见产品入口",
+        "gap": "还要看：员工不被催，也会回来用吗？",
+        "tone": "clay"
+      }
     },
     {
-      "id": "D02", "title": "培训交付从完成率走向能力证据", "axis": "验收与购买理由", "stance": "Watch · 重点看买方",
+      "id": "D02",
+      "title": "培训交付从完成率走向能力证据",
+      "axis": "验收与购买理由",
+      "stance": "Watch · 重点看买方",
       "shift": "完成率告诉培训部门有多少人学过，却不能告诉业务主管谁能独立做事。如果后者开始用岗位表现验收，供应商交付的就不只是课程与席位，还要交能复测的能力证据。",
       "insight": "这是买方怎么定义成功的问题，不是系统多加一个评分项。延迟复测、盲评只是取证手段。",
-      "signals": ["S001","S004","S006","S008T"], "gap": "有方法和研究线索；还没有足够证据表明真实企业把这类结果写进采购或续约，更不能据此预测按效果付费。",
+      "signals": [
+        "S001",
+        "S004",
+        "S006",
+        "S008T"
+      ],
+      "gap": "有方法和研究线索；还没有足够证据表明真实企业把这类结果写进采购或续约，更不能据此预测按效果付费。",
       "forecast": {
         "deadline": "2027 Q3",
         "claim": "部分有明确岗位标准的训练项目会把独立表现写入验收，与完成率并存；短期先改变验收，还不能断言改变收费方式。",
         "confirm": "看到至少两家独立买方把无辅助任务或主管观察写入正式试点、招采或续约条件，并实际据此决定是否扩展。",
         "falsify": "如果业务方赞成测量，却从不据此作决策，先把能力报告作为服务增项，不把它当主购买理由。"
       },
-      "decision": "先拿同一岗位的两份验收方案做客户访谈：一份按完成率，一份带独立任务证据。问谁签字、结果差了会不会影响扩展。"
+      "decision": "先拿同一岗位的两份验收方案做客户访谈：一份按完成率，一份带独立任务证据。问谁签字、结果差了会不会影响扩展。",
+      "visual": {
+        "from": [
+          "list",
+          "统计谁学过"
+        ],
+        "to": [
+          "target",
+          "看谁能独立完成"
+        ],
+        "status": "有评测方法",
+        "gap": "还要看：买方会拿结果决定扩展或续约吗？",
+        "tone": "olive"
+      }
     },
     {
-      "id": "D03", "title": "课程生产从一次性交付走向持续更新", "axis": "内容架构与服务模式", "stance": "Explore · 用成本验证",
+      "id": "D03",
+      "title": "课程生产从一次性交付走向持续更新",
+      "axis": "内容架构与服务模式",
+      "stance": "Explore · 用成本验证",
       "shift": "制度和业务流程一变，已经发布的课程也要跟着变。价值不只在更快生成草稿，而在能不能从源文件找齐受影响的课程，审完之后改对版本。",
       "insight": "一次生成是工具能力；把来源、内容版本和审核人连起来，才可能形成客户持续使用的内容维护服务。",
-      "signals": ["S005","S004"], "gap": "已有创作能力嵌入学习平台的例子；尚无足够证据证明自动定位旧内容、持续审阅和换版能省下总工时。",
+      "signals": [
+        "S005",
+        "S004"
+      ],
+      "gap": "已有创作能力嵌入学习平台的例子；尚无足够证据证明自动定位旧内容、持续审阅和换版能省下总工时。",
       "forecast": {
         "deadline": "2027 Q2",
         "claim": "在制度更新频繁的课程里，先行客户会先把“源变更 → 找到受影响内容 → 人审 → 重发”接起来，而不只买更快的生成入口。",
         "confirm": "至少两轮真实制度更新能追溯到来源和审批人，漏改和重大错误不增，含人工审核的总工时下降；再看是否有持续使用意愿。",
         "falsify": "如果重做一遍仍比维护映射更快，或作者没有源文档权限，就把能力留在辅助起草，不承诺持续更新。"
       },
-      "decision": "先接一个更新频繁、有明确负责人的制度源和一组课程。用变更命中率、漏改与审核工时决定是否做成平台能力。"
+      "decision": "先接一个更新频繁、有明确负责人的制度源和一组课程。用变更命中率、漏改与审核工时决定是否做成平台能力。",
+      "visual": {
+        "from": [
+          "file",
+          "发布一版课程"
+        ],
+        "to": [
+          "refresh",
+          "制度变了，课程跟着改"
+        ],
+        "status": "已有平台内创作",
+        "gap": "还要看：把审核也算进去，更新真的省时吗？",
+        "tone": "slate"
+      }
     }
   ],
   "signals": [
-    {"id":"S001","date":"2026-10-22","issue":"2026-10-22","type":"厂商发布＋周报分析","fact":"Workday 把工作拆成任务，并与技能和学习关联；周报据此把真实岗位任务作为训练验证单位。","limit":"平台的产品架构和编辑建议都不等于用户使用或买方采购。","source_name":"Workday 发布稿","source":"https://newsroom.workday.com/2026-10-13-Workday-Introduces-Work-Intelligence-to-Help-Customers-Design-Work-for-AI","use":"D01、D02 · 候选机制，不升阶"},
-    {"id":"S002","date":"2026-10-30","issue":"2026-10-30","type":"厂商产品发布","fact":"Docebo 发布 Knowledge 和 Agents，把企业知识检索与课程、练习和工作流连接起来。","limit":"可验证厂商做了什么，不能验证客户会重复使用或扩购。","source_name":"Docebo 发布稿","source":"https://www.docebo.com/company/newsroom/docebo-expands-workforce-readiness-platform-with-launch-of-knowledge-and-agents/","use":"D01 · 产品信号"},
-    {"id":"S003","date":"2026-11-06","issue":"2026-11-06","type":"厂商产品发布","fact":"周报记录销售流程和 AI 角色演练的连接，提供了较具体的岗位场景。","limit":"不代表独立岗位表现或长期效果已获验证。","source_name":"ExaWizards 发布稿","source":"https://prtimes.jp/main/html/rd/p/000000513.000030192.html","use":"D01 · 第二个产品信号，待真实使用证据"},
-    {"id":"S004","date":"2026-11-13","issue":"2026-11-13","type":"从业案例与观点","fact":"周报记录可复用训练交付、可验证判断力和业务价值的设计方法。","limit":"提供设计线索，没有可复核的采购条款或成本对照。","source_name":"学习设计实践","source":"https://trainingindustry.com/articles/content-development/forward-deployed-learning-design-for-changing-training-needs/","use":"D02、D03 · 实施方法，不当作市场证明"},
-    {"id":"S005","date":"2026-11-20","issue":"2026-11-20","type":"产品目录与厂商发布","fact":"Coassemble 可在 Moodle 内从文档起草课程，发布后的学习记录回到 Moodle。","limit":"集成证明创作可以嵌入平台，不证明变更同步、人工审核或持续维护已跑通。","source_name":"Moodle 产品目录","source":"https://marketplace.moodle.com/plugins/mod_coassemble","use":"D03 · 产品信号，待更新闭环证据"},
-    {"id":"S006","date":"2026-11-27","issue":"2026-11-27","type":"工程案例与周报推演","fact":"Uber 分享共享 Agent 技能的测试与维护；周报另建议把 AI 辅助练习与人员独立作答分开。","limit":"工程经验来自单家公司；人员复测是编辑方案，不是训练效果。","source_name":"Uber 工程博客","source":"https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/","use":"D02 · 人员试验设计；Agent 部分横向归到质量规则"},
-    {"id":"S007","date":"2026-12-04","issue":"2026-12-04","type":"厂商委托调查","fact":"Akkodis 调查提示部分员工的 AI 使用与实操支持不同步。","limit":"能说明样本里的支持缺口，不能推断哪个产品入口已有效或买方愿意付费。","source_name":"Akkodis 调查发布稿","source":"https://www.akkodis.com/en/newsroom/press-releases/enterprises-are-not-engineered-for-next-wave-ai-akkodis-report-finds","use":"观察池 · 需求背景，不给方向升阶"},
-    {"id":"S008T","date":"2026-12-11","issue":"2026-12-11","type":"预印本 · 模拟评估","fact":"Tutor 研究用可退出的模拟学员检验引导效果和参与。","limit":"不是企业员工真实迁移，也没有买方采购证据。","source_name":"Tutor 预印本","source":"https://arxiv.org/abs/2612.14193","use":"D02 · 验证方法线索，不是购买理由"},
-    {"id":"S008A","date":"2026-12-11","issue":"2026-12-11","type":"Workshop 论文 · 受控实验","fact":"IBM 针对两类 Agent 技能发现，最终数值通过的实验中仍可能出现工作流检查失败。","limit":"不是线上故障率，也不能推出 L&D 为 Agent 评测单独购买工具。","source_name":"IBM Research","source":"https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills","use":"横向质量规则 · 不作为独立战略方向"}
+    {
+      "id": "S001",
+      "date": "2026-10-22",
+      "issue": "2026-10-22",
+      "type": "厂商发布＋周报分析",
+      "fact": "Workday 把工作拆成任务，并与技能和学习关联；周报据此把真实岗位任务作为训练验证单位。",
+      "limit": "平台的产品架构和编辑建议都不等于用户使用或买方采购。",
+      "source_name": "Workday 发布稿",
+      "source": "https://newsroom.workday.com/2026-10-13-Workday-Introduces-Work-Intelligence-to-Help-Customers-Design-Work-for-AI",
+      "use": "D01、D02 · 候选机制，不升阶"
+    },
+    {
+      "id": "S002",
+      "date": "2026-10-30",
+      "issue": "2026-10-30",
+      "type": "厂商产品发布",
+      "fact": "Docebo 发布 Knowledge 和 Agents，把企业知识检索与课程、练习和工作流连接起来。",
+      "limit": "可验证厂商做了什么，不能验证客户会重复使用或扩购。",
+      "source_name": "Docebo 发布稿",
+      "source": "https://www.docebo.com/company/newsroom/docebo-expands-workforce-readiness-platform-with-launch-of-knowledge-and-agents/",
+      "use": "D01 · 产品信号"
+    },
+    {
+      "id": "S003",
+      "date": "2026-11-06",
+      "issue": "2026-11-06",
+      "type": "厂商产品发布",
+      "fact": "周报记录销售流程和 AI 角色演练的连接，提供了较具体的岗位场景。",
+      "limit": "不代表独立岗位表现或长期效果已获验证。",
+      "source_name": "ExaWizards 发布稿",
+      "source": "https://prtimes.jp/main/html/rd/p/000000513.000030192.html",
+      "use": "D01 · 第二个产品信号，待真实使用证据"
+    },
+    {
+      "id": "S004",
+      "date": "2026-11-13",
+      "issue": "2026-11-13",
+      "type": "从业案例与观点",
+      "fact": "周报记录可复用训练交付、可验证判断力和业务价值的设计方法。",
+      "limit": "提供设计线索，没有可复核的采购条款或成本对照。",
+      "source_name": "学习设计实践",
+      "source": "https://trainingindustry.com/articles/content-development/forward-deployed-learning-design-for-changing-training-needs/",
+      "use": "D02、D03 · 实施方法，不当作市场证明"
+    },
+    {
+      "id": "S005",
+      "date": "2026-11-20",
+      "issue": "2026-11-20",
+      "type": "产品目录与厂商发布",
+      "fact": "Coassemble 可在 Moodle 内从文档起草课程，发布后的学习记录回到 Moodle。",
+      "limit": "集成证明创作可以嵌入平台，不证明变更同步、人工审核或持续维护已跑通。",
+      "source_name": "Moodle 产品目录",
+      "source": "https://marketplace.moodle.com/plugins/mod_coassemble",
+      "use": "D03 · 产品信号，待更新闭环证据"
+    },
+    {
+      "id": "S006",
+      "date": "2026-11-27",
+      "issue": "2026-11-27",
+      "type": "工程案例与周报推演",
+      "fact": "Uber 分享共享 Agent 技能的测试与维护；周报另建议把 AI 辅助练习与人员独立作答分开。",
+      "limit": "工程经验来自单家公司；人员复测是编辑方案，不是训练效果。",
+      "source_name": "Uber 工程博客",
+      "source": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+      "use": "D02 · 人员试验设计；Agent 部分横向归到质量规则"
+    },
+    {
+      "id": "S007",
+      "date": "2026-12-04",
+      "issue": "2026-12-04",
+      "type": "厂商委托调查",
+      "fact": "Akkodis 调查提示部分员工的 AI 使用与实操支持不同步。",
+      "limit": "能说明样本里的支持缺口，不能推断哪个产品入口已有效或买方愿意付费。",
+      "source_name": "Akkodis 调查发布稿",
+      "source": "https://www.akkodis.com/en/newsroom/press-releases/enterprises-are-not-engineered-for-next-wave-ai-akkodis-report-finds",
+      "use": "观察池 · 需求背景，不给方向升阶"
+    },
+    {
+      "id": "S008T",
+      "date": "2026-12-11",
+      "issue": "2026-12-11",
+      "type": "预印本 · 模拟评估",
+      "fact": "Tutor 研究用可退出的模拟学员检验引导效果和参与。",
+      "limit": "不是企业员工真实迁移，也没有买方采购证据。",
+      "source_name": "Tutor 预印本",
+      "source": "https://arxiv.org/abs/2612.14193",
+      "use": "D02 · 验证方法线索，不是购买理由"
+    },
+    {
+      "id": "S008A",
+      "date": "2026-12-11",
+      "issue": "2026-12-11",
+      "type": "Workshop 论文 · 受控实验",
+      "fact": "IBM 针对两类 Agent 技能发现，最终数值通过的实验中仍可能出现工作流检查失败。",
+      "limit": "不是线上故障率，也不能推出 L&D 为 Agent 评测单独购买工具。",
+      "source_name": "IBM Research",
+      "source": "https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills",
+      "use": "横向质量规则 · 不作为独立战略方向"
+    }
   ],
   "reclassify": [
-    {"old":"Agent 过程评测","new":"横向质量规则","why":"它回答功能上线怎么验收。除非发现不同买方为评测单独采购，或它形成独立的交付市场，否则不立方向。"},
-    {"old":"岗位训练与迁移","new":"D02 的验证方法","why":"无 AI 的复测回答培训有没有用；方向是业务方是否拿这些证据来验收、扩展或续约。"},
-    {"old":"内容生产与人工审核","new":"D03 的流程试点","why":"编辑审核本来就存在；真正值得观察的是，客户是否把定期更新、版本和审核责任变成持续经营的内容服务。"}
+    {
+      "old": "Agent 过程评测",
+      "new": "横向质量规则",
+      "why": "它回答功能上线怎么验收。除非发现不同买方为评测单独采购，或它形成独立的交付市场，否则不立方向。"
+    },
+    {
+      "old": "岗位训练与迁移",
+      "new": "D02 的验证方法",
+      "why": "无 AI 的复测回答培训有没有用；方向是业务方是否拿这些证据来验收、扩展或续约。"
+    },
+    {
+      "old": "内容生产与人工审核",
+      "new": "D03 的流程试点",
+      "why": "编辑审核本来就存在；真正值得观察的是，客户是否把定期更新、版本和审核责任变成持续经营的内容服务。"
+    }
   ],
   "intake": {
     "template": "日期 / 周报期次 | 原始来源 | 发生了什么 | 证据类型 | 能证明 / 不能证明 | 主方向 Dxx 或观察池 | 对预测的影响 | 下次验证动作",
     "rules": [
-      ["Signal · 先录事实","同一家公司或同一研究的转载只算一条。能关联就挂一个主方向，不能关联先入观察池，不为凑方向硬套。"],
-      ["Insight · 解释为什么","写出旧做法、推动变化的机制、受影响的人，以及对产品或购买决策的影响。没有新解释就不写新的 insight。"],
-      ["Forecast · 写验收条件","定义时间窗、范围、会观察到的行为和反例。记录增强、维持、减弱或推翻；厂商发布不当成效果或付费证据。"],
-      ["新方向 · 有门槛","只有它会改变入口、交付或买方决策，而且有两个独立信号、至少一个真实使用或买方行为证据，才升为候选新方向。否则留在观察池或试点。"]
+      [
+        "Signal · 先录事实",
+        "同一家公司或同一研究的转载只算一条。能关联就挂一个主方向，不能关联先入观察池，不为凑方向硬套。"
+      ],
+      [
+        "Insight · 解释为什么",
+        "写出旧做法、推动变化的机制、受影响的人，以及对产品或购买决策的影响。没有新解释就不写新的 insight。"
+      ],
+      [
+        "Forecast · 写验收条件",
+        "定义时间窗、范围、会观察到的行为和反例。记录增强、维持、减弱或推翻；厂商发布不当成效果或付费证据。"
+      ],
+      [
+        "新方向 · 有门槛",
+        "只有它会改变入口、交付或买方决策，而且有两个独立信号、至少一个真实使用或买方行为证据，才升为候选新方向。否则留在观察池或试点。"
+      ]
     ],
     "example": "若读到「某 LMS 新增 AI 出题」，先录厂商发布：它只证明有出题功能。除非材料进一步显示源文档改动能定位并更新旧题，否则不改变 D03 的判断。"
   }

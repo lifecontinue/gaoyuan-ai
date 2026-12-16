@@ -20,6 +20,7 @@ W.scrollY=160;get('reading').rect.top=70;events.scroll();frames.shift()();
 assert.equal(get('siteHead').dataset.compact,'true');assert.equal(topNav[1]['aria-current'],'location');
 W.scrollY=0;get('reading').rect.top=700;events.scroll();frames.shift()();
 assert.equal(get('siteHead').dataset.compact,'false');
+loc.hash='#matrix-D02';events.hashchange();assert.equal(get('matrix-full').open,true);
 loc.hash='#matrix-S003';events.hashchange();assert.equal(get('matrix-evidence').open,true);
 loc.hash='#forecast';events.hashchange();assert.equal(get('trialArchive').open,true);
 loc.hash='#archive';
