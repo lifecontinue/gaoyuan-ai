@@ -36,35 +36,34 @@ def render(d):
             assert signal in valid and stage in range(1,5)
             assert signal in r['signals']
             item=valid[signal]
-            checkpoints.append((130+62*issues.index(item['issue']),224-(stage-1)*53,item['issue'][5:].replace('-','/'),signal))
+            checkpoints.append((130+62*issues.index(item['issue']),334-(stage-1)*80,item['issue'][5:].replace('-','/'),signal))
         assert checkpoints and c['target'] in range(1,5)
         checkpoints.sort()
         deadline=f['deadline']
         x=663 if deadline.endswith('Q2') else 740
-        future=(x,224-(c['target']-1)*53,deadline,r['id'])
+        future=(x,334-(c['target']-1)*80,deadline,r['id'])
         def path(pts):
             return ' '.join(('M' if i==0 else 'L')+str(x)+' '+str(y) for i,(x,y,_,_) in enumerate(pts))
         def point(pt,pred=False):
-            x,y,date,ref=pt; title=deadline+' · 待验证' if pred else date+' · '+stages[(224-y)//53]
+            x,y,date,ref=pt; title=deadline+' · 待验证' if pred else date+' · '+stages[(334-y)//80]
             key=('peek-' if pred else 'peek-signal-')+ref
-            return f'<g class="trend-node" tabindex="0" role="button" data-peek="{e(key)}" aria-label="{e(title)}" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="{x}" cy="{y}" r="17"/><circle class="trend-dot" cx="{x}" cy="{y}" r="5.5"/></g>'
-        grid=''.join(f'<line x1="126" x2="758" y1="{224-i*53}" y2="{224-i*53}" class="trend-grid"/><text x="13" y="{228-i*53}">{e(stage)}</text>' for i,stage in enumerate(stages))
-        labels=''.join(f'<text x="{130+62*i}" y="252" text-anchor="middle">{e(date[5:].replace("-","/"))}</text>' for i,date in enumerate(issues))
-        svg=f'<svg viewBox="0 0 780 266" role="group" aria-label="{e(r["title"])}折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text>{grid}{labels}<text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="{path(checkpoints)}" class="trend-line"/><path d="{path([checkpoints[-1],future])}" class="trend-line forecast-dash"/>'+''.join(point(v) for v in checkpoints)+point(future,True)+'</svg>'
-        footer=''.join(peek('peek-signal-'+ref,date,'trend-pill') for _,_,date,ref in checkpoints)+peek('peek-'+r['id'],deadline+' · 看验证条件','trend-pill')
+            return f'<g class="trend-node" tabindex="0" role="button" data-peek="{e(key)}" aria-label="{e(title)}" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="{x}" cy="{y}" r="22"/><circle class="trend-dot" cx="{x}" cy="{y}" r="5.5"/></g>'
+        grid=''.join(f'<line x1="126" x2="758" y1="{334-i*80}" y2="{334-i*80}" class="trend-grid"/><text x="13" y="{338-i*80}">{e(stage)}</text>' for i,stage in enumerate(stages))
+        labels=''.join(f'<text x="{130+62*i}" y="365" text-anchor="middle">{e(date[5:].replace("-","/"))}</text>' for i,date in enumerate(issues))
+        svg=f'<svg viewBox="0 0 780 392" role="group" aria-label="{e(r["title"])}折线"><rect x="604" y="46" width="157" height="302" rx="3" class="trend-future"/><text x="621" y="69">条件性预测</text>{grid}{labels}<text x="663" y="365" text-anchor="middle">27 Q2</text><text x="740" y="365" text-anchor="middle">27 Q3</text><path d="{path(checkpoints)}" class="trend-line"/><path d="{path([checkpoints[-1],future])}" class="trend-line forecast-dash"/>'+''.join(point(v) for v in checkpoints)+point(future,True)+'</svg>'
         hidden=' hidden' if order else ''
         visual=r.get('visual',{})
         status=visual.get('status',r['stance'])
         gap=visual.get('gap',r['gap']).removeprefix('还要看：')
-        legend='<p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p>'
-        left=f'<div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线">{svg}</div><nav class="trend-points" aria-label="证据与预测节点">{footer}</nav>{legend}</div>'
+        legend='<p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>点图上节点看依据。纵轴是证据阶段。</span></p>'
+        left=f'<div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线">{svg}</div>{legend}</div>'
         key=e(r['id'])
         v=r.get('validation')
-        summary=f'<div class="reader-pane" data-reader-page="0"><p>{e(r["shift"])}</p><div class="direction-check"><p><strong>{e(status)}。</strong>{e(gap)}</p><p><strong>{e(deadline)} 看什么</strong><br>{e(f["claim"])}</p></div>{peek("peek-"+r["id"],"证据与改判条件 ↗","direction-peek")}</div>'
+        summary=f'<div class="reader-pane" data-reader-page="0"><p>{e(r["shift"])}</p><div class="direction-check"><p><strong>{e(status)}。</strong>{e(gap)}</p><p><strong>{e(deadline)} 看什么</strong><br>{e(f["claim"])}</p></div></div>'
         if v:
-            controls=f'<nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-{key}">判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-{key}">验证案例</button></nav>'
+            controls=f'<nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-{key}">方向判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-{key}">验证案例</button></nav>'
             study=f'<div class="reader-pane reader-case" data-reader-page="1"><h4>{e(v["title"])}</h4><p>{e(v["scene"])}</p><dl class="case-check"><dt>观察什么</dt><dd>{e(v["measure"])}</dd><dt>什么情况先不做</dt><dd>{e(v["stop"])}</dd></dl></div>'
-            content=controls+f'<div class="reader-strip" id="reader-{key}" tabindex="0" aria-label="左右滑动切换判断和验证案例">{summary}{study}</div>'
+            content=controls+f'<div class="reader-strip" id="reader-{key}" aria-label="左右滑动切换判断和验证案例">{summary}{study}</div>'
         else:
             content=summary
         right=f'<aside class="direction-reader" data-reading-root="{key}" aria-labelledby="direction-title-{key}"><h3 id="direction-title-{key}">{e(r["title"])}</h3>{content}</aside>'

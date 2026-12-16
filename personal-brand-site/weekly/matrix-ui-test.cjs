@@ -32,7 +32,7 @@ const fetch=async url=>{const date=url.match(/(\d{4}-\d{2}-\d{2})\.md$/)?.[1];re
 必须保留`}:{ok:false}};
 const anchor=new E();anchor.dataset.peek='peek-D02';
 get('info-pop').hidden=true;get('peek-D02').dataset.peekTitle='能力验收';get('peek-signal-S003').dataset.peekTitle='外部产品信号';
-let reduce=false;const frames=[];const W={matchMedia:()=>({matches:reduce}),innerWidth:1100,innerHeight:800,scrollY:0,requestAnimationFrame(f){frames.push(f);return frames.length},addEventListener(k,f){(listeners[k]??=[]).push(f);events[k]=()=>listeners[k].forEach(fn=>fn())}};
+let reduce=false;const frames=[],pageMoves=[];const W={scrollBy(o){pageMoves.push(o)},matchMedia:()=>({matches:reduce}),innerWidth:1100,innerHeight:800,scrollY:0,requestAnimationFrame(f){frames.push(f);return frames.length},addEventListener(k,f){(listeners[k]??=[]).push(f);events[k]=()=>listeners[k].forEach(fn=>fn())}};
 vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{document,location:loc,window:W,fetch,setTimeout,clearTimeout});
 const settle=()=>new Promise(r=>setImmediate(r));
 (async()=>{await settle();assert.equal(get('archiveList').children.length,8);
@@ -49,9 +49,10 @@ const toD03=new E();toD03.dataset.trend='D03';toD03.closest=q=>q==='[data-trend]
 docEvents.click({target:toD03});assert.deepEqual(trendPanels.map(p=>p.hidden),[true,true,false]);
 assert.equal(trendList[2]['aria-pressed'],'true');assert.equal(trendPanels[2].animated,1);
 loc.hash='#validation-D03';events.hashchange();assert.equal(strips[2].scrollLeft,420);assert.equal(strips[2].pages[0].inert,true);
-strips[2].events.keydown({key:'ArrowLeft',target:strips[2],preventDefault(){}});assert.equal(strips[2].scrollLeft,0);
+const modeKey=strips[2].tabs[1],modeHost=new E();modeHost.dataset.readingRoot='D03';modeHost.querySelector=()=>modeKey;modeKey.closest=q=>q==='[data-reader-mode]'?modeKey:q==='[data-reading-root]'?modeHost:null;
+docEvents.keydown({key:'ArrowLeft',target:modeKey,preventDefault(){}});assert.equal(strips[2].scrollLeft,0);
 reduce=true;
-strips[2].events.keydown({key:'ArrowRight',target:strips[2],preventDefault(){}});assert.equal(strips[2].scrollBehavior,'instant');
+docEvents.keydown({key:'ArrowRight',target:modeKey,preventDefault(){}});assert.equal(strips[2].scrollBehavior,'instant');
 reduce=false;loc.hash='#archive';
 docEvents.pointerover({pointerType:'mouse',target:anchor});assert.equal(get('info-pop').hidden,false);assert.equal(get('info-pop-title').textContent,'能力验收');assert.equal(get('info-pop').animated,1);
 docEvents.pointerout({pointerType:'mouse',target:anchor,relatedTarget:new E()});
@@ -68,4 +69,9 @@ assert.equal(get('staticForecast').hidden,true);assert.equal(get('switcher').hid
 assert.match(get('article').innerHTML,/附录/);
 assert.doesNotMatch(get('article').innerHTML,/下周追踪|跟踪真实工单使用/);
 assert.match(get('trackingOriginal').innerHTML,/跟踪真实工单使用/);
-assert.equal(get('nextSignals').hidden,false);console.log('Static fallback, template closure, #archive initialization, forecast tab switch, archive selection and return, original document, and Vol. 008 deep link passed.');})().catch(e=>{console.error(e);process.exit(1)});
+assert.equal(get('nextSignals').hidden,false);get('matrix').rect={top:125,bottom:745};
+events.wheel=()=>listeners.wheel.forEach(f=>f({deltaX:0,deltaY:75,target:new E()}));
+events.wheel();events.scroll();await new Promise(r=>setTimeout(r,175));
+assert.equal(pageMoves.length,1);assert.equal(pageMoves[0].top,48);
+events.wheel();events.scroll();await new Promise(r=>setTimeout(r,175));assert.equal(pageMoves.length,1);
+console.log('Static fallback, template closure, #archive initialization, forecast tab switch, archive selection and return, original document, and Vol. 008 deep link passed.');})().catch(e=>{console.error(e);process.exit(1)});
