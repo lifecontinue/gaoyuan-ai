@@ -15,6 +15,8 @@
 @media(max-width:600px){.shell{width:calc(100% - 28px)}.top{height:53px}.top nav{gap:12px}.top a{font-size:12px}.intro{display:block;padding:25px 0 18px}.intro p{margin-top:9px}.forecast{padding:12px}.mobile-hint{display:block}.chart svg{min-width:460px}.sectionhead .eyebrow{font-size:9px}.layout{display:flex;flex-direction:column;gap:24px;padding-top:24px}.archive{position:static;align-self:stretch;order:-1}.archive #archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.archive .summary{display:none}.archive a{font-size:12px}.article h2{font-size:23px}.article h3{font-size:19px}.foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #fullBrief{max-width:72ch;padding-top:25px;overflow-wrap:anywhere}#fullBrief h3{font:650 29px/1.22 var(--serif);margin:.25em 0 .4em}#fullBrief .brief-lead{font-size:18px;line-height:1.6;margin-bottom:17px}#fullBrief p{margin-bottom:.72em}#fullBrief .brief-decisions,#fullBrief ul{padding-left:1.35em}#fullBrief li{margin-bottom:.75em}.brief-details{border:1px solid var(--line);background:var(--panel);margin:12px 0;padding:0 14px}.brief-details summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}.brief-details summary span,.brief-key{font-size:12px;color:var(--muted);font-weight:400}.brief-details summary span{margin-left:.45em}.brief-pane{border-top:1px solid var(--line);padding:11px 0 4px}.brief-pane h4{font:650 20px/1.3 var(--serif);margin:0 0 .24em}#originalLabel{margin-top:25px;border-top:1px solid var(--line);padding-top:13px}
+.archive-jump{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);font-size:13px;text-decoration:none;background:var(--panel)}.archive-jump:hover{background:var(--shade)}.edition-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.reader-end{margin-top:24px}.review-log{margin-top:24px;padding:16px 17px;border-left:2px solid var(--accent);background:var(--panel)}.review-log h3{font:650 23px/1.25 var(--serif);margin:.25em 0 .55em}.review-log ul{padding-left:1.2em;margin:0}.review-log li+li{margin-top:.7em}.chart circle{stroke-width:2}.evidence a{min-height:44px;display:inline-flex;align-items:center}.point-index button{min-width:47px}
+@media(max-width:600px){.chart svg{min-width:570px}.chart text{font-size:14px}.point-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:6px}.point-index button{font-size:12px;min-height:44px}.archive a{display:flex;align-items:center;gap:4px;min-height:44px}.switcher button{min-height:44px}.reader-end{margin-top:18px}}
 </style></head>
 <body>
 <a class="skip" href="#reading">跳到周报正文</a>
@@ -28,20 +30,22 @@
 <div id="switcher" class="switcher" role="group" aria-label="选择预测方向"></div>
 <div class="chart-layout"><div>
 <div class="chart" id="chart" role="region" tabindex="0" aria-label="证据与预测曲线"></div>
-<p class="mobile-hint">可左右滑动查看完整曲线，下方也可逐点选择。</p>
+<p class="mobile-hint">左右滑动看完整曲线，也可以直接点下方期次或预测。</p>
 <div class="legend"><span>回看已见证据</span><span>条件性预测</span></div>
 <div class="point-index" id="pointIndex" role="group" aria-label="选择一个时间点查看证据"></div>
 </div><div class="evidence" id="evidence" aria-live="polite"><div class="eyebrow">判断口径</div><h3>进展阶段，不是概率</h3><p>实线是对历期证据的回看。虚线是带验证条件的预测，不代表市场规模、普及比例或行业事实。</p></div></div>
 <p class="model-note">纵轴是四个有序阶段：「出现信号 → 方法验证 → 流程试点 → 纳入验收」。只画有对应证据的回看节点；横轴左侧是期次，右侧是预测检查点，间距不表示经过时间。后续复盘看验证条件是否成立，不补画不存在的进展。</p>
 </section>
 <div class="layout">
-<div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2><p id="editionSummary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</p><a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md" id="raw">打开原始 Markdown ↗</a></header>
+<div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2><p id="editionSummary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</p><div class="edition-links"><a href="#archive" class="archive-jump" data-archive-jump>↑ 返回往期</a><a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md" id="raw">打开原始 Markdown ↗</a></div></header>
 <section id="fullBrief" aria-label="本期完整版" hidden></section>
 <h3 id="originalLabel" hidden>原刊 · 本周速览</h3>
 <div class="article" id="article"></div><p class="fallback" id="loadStatus" role="status">正在读取原文…</p>
 <section class="notes" id="notes" aria-labelledby="notesTitle" hidden><div class="eyebrow">EDITORIAL ADDENDUM / 2026.12.16</div><h2 id="notesTitle">补充研判</h2><div id="addendum"></div></section>
+<section class="review-log" id="retroReview" aria-labelledby="retroTitle" hidden><div class="eyebrow">2026.12.16 补录 · 非当期原文</div><h3 id="retroTitle">预测复核</h3><ul id="retroEntries"></ul></section>
+<div class="reader-end"><a href="#archive" class="archive-jump" data-archive-jump>↑ 返回往期</a></div>
 </div>
-<aside class="archive" id="archive" aria-labelledby="archiveTitle"><h2 id="archiveTitle">往期周报</h2><div id="archiveList"></div><noscript><p>请开启 JavaScript 在页内读周报，或 <a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md">打开最新原文</a>。</p></noscript></aside>
+<aside class="archive" id="archive" tabindex="-1" aria-labelledby="archiveTitle"><h2 id="archiveTitle">往期周报</h2><div id="archiveList"></div><noscript><p>请开启 JavaScript 在页内读周报，或 <a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md">打开最新原文</a>。</p></noscript></aside>
 </div>
 </main>
 <footer class="shell foot"><span>企业学习与 AI 产品战略研判 · 高源</span><a href="https://gaoyuan-ai.xyz/">个人主页 ↗</a></footer>
@@ -411,7 +415,7 @@ const addenda={
  ['证据','Panopto、Coassemble 的发布支持一种集成路径：在已有学习系统里把企业知识转成训练内容。厂商发布不能给出准确率、审核成本或工作迁移效果。'],
  ['试点','用同一资料和同一受众要求，一组在原流程制作，另一组用 AI 辅助、由业务专家审核。两组按同一审核规则上线。上线一周后，给学员一道未见过的等难度任务。'],
  ['指标与反证','同时记录从资料到发布的耗时、重大事实更正、审核人时、独立通过率。如果只是初稿快，而审核更久或独立成绩下降，就不把它算作效率提升。']
- ],links:[['Panopto 发布稿',srcPanopto],['Coassemble / Moodle 集成发布',srcCo]]},
+ ],links:[['Panopto 官方发布稿','https://www.panopto.com/news/panopto-develop-accelerating-organizations-ability-deliver-high-quality-ai-visual-learning-at-scale/'],['Moodle Marketplace 认证集成','https://marketplace.moodle.com/plugins/mod_coassemble']]},
  '2026-11-27':{title:'让员工训练和 Agent 评测共用任务标准',blocks:[
  ['证据','Uber 的工程实践可用于参考技能复用和测试；不把单公司调用量当市场规模。人员训练还要额外看解释理由和遇到例外时的判断。'],
  ['试点','从一个真实岗位取 10 个可以脱敏的任务，标注目标、可用工具、必须复核的节点和升级条件。让 Agent 执行一轮；让员工练习后，在无 AI 辅助下完成同类新题。'],
@@ -423,6 +427,40 @@ const addenda={
  ['指标与反证','记录证据核查率、必要时的正确升级、冗余升级，以及首次和复测耗时。只看到任务更快但错误放行增加，不算就绪度提升。']
  ],links:[['Akkodis 调查发布稿',srcAkkodis]]}
 };
+const retro={
+ '2026-10-22':[
+  ['岗位训练与迁移 · 建立观察项','把独立完成真实岗位任务定为观察指标。当期是产品方向，不是效果证据。下次：2027 Q1 比较有 AI 练习与无 AI 复测。']],
+ '2026-10-30':[
+  ['Agent 过程评测 · 纳入观察','平台开始把 Agent 连到工作流。这暴露了评测对象，但没提供发布门槛的证据。下次：2027 Q1 看过程检查的有效新增检出。'],
+  ['内容生产与人工审核 · 纳入观察','先把生成内容连回来源和岗位任务；没有审核工时数据，不推断效率。下次：2027 Q1 对比人工审核前后的净工时。']],
+ '2026-11-06':[
+  ['岗位训练与迁移 · 场景更明确','销售工作流与 AI 情境演练的连接，让试点有了具体对象；没有独立表现或延迟复测就不判迁移。下次：2027 Q1 做无 AI 的等难度新题。']],
+ '2026-11-13':[
+  ['岗位训练与迁移 · 维持','判断力和迁移目标更清楚，但评分标准不是训练结果。下次：2027 Q1 检查新情境表现和评分一致性。'],
+  ['内容生产与人工审核 · 方法更具体','学习设计实践提示可复用审核与评价标准，但不是有对照的提效证据。下次：2027 Q1 同一题材比较净工时和重大纠错。']],
+ '2026-11-20':[
+  ['内容生产与人工审核 · 集成路径依据增强，不升阶','Panopto 的发布支持“资料到培训视频”这一端；Moodle 的认证集成说明课程创作可落在现有 LMS。两个信号没有共同证明审核更省或内容更准。下次：2027 Q1 对照同一份材料，从起草到审核通过计时并数重大纠错；只缩短起草不算。']],
+ '2026-11-27':[
+  ['Agent 过程评测 · 方法依据增强，不等于跨企业普及','Uber 按技能范围做分级评审，并把测试与使用反馈连到技能迭代。证据来自单家公司。下次：2027 Q1 比较只看结果与叠加过程检查，记有效新增检出和每次复核成本。'],
+  ['岗位训练与迁移 · 维持','把 AI 辅助练习和独立作答分开，是评估设计，不是学习结果。下次：2027 Q1 比较一周后无 AI 新情境表现，不把辅助表现算作迁移。']],
+ '2026-12-04':[
+  ['Agent 过程评测 · 验收范围更明确，不升阶','周报把复核、暂停与人工升级写成可测试的选择；调查不能替代异常样本或真实验收。下次：2027 Q1 加入有明确升级条件的用例并单记错放、误拦。'],
+  ['岗位训练与迁移 · 试点理由增加，不升阶','Akkodis 两期调查提示部分员工 AI 使用与实操支持不同步。它没有测岗位迁移。下次：2027 Q1 用同岗位前测和延迟新题，先确认本地真实缺口。'],
+  ['内容生产与人工审核 · 维持','培训支持缺口不能验证生成课程的质量或成本。下次：2027 Q1 同题材对照人审净工时和重大纠错。']]
+};
+function drawRetro(slug){
+ const entries=retro[slug]||[], box=$('retroEntries');
+ box.replaceChildren(...entries.map(([label,message])=>{
+  const li=el('li');li.append(el('strong',label+'：'),document.createTextNode(message));return li;
+ }));
+ $('retroReview').hidden=!entries.length;
+}
+for(const a of document.querySelectorAll('[data-archive-jump]')){
+ a.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();$('archive').scrollIntoView({block:'start'});$('archive').focus({preventScroll:true});
+ });
+}
 let issues=[...seed].reverse(), activeTrack=0, selected=0, current=null, loadSeq=0;
 const cache=new Map();
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
@@ -440,7 +478,7 @@ function showEvidence(track,idx) {
   el('h3',title),el('p',desc)
  );
  if(x<8){
-   const issue=seed[x];const a=link('打开这期周报 ↗',issueHash(issue.slug));
+   const issue=seed[x];const a=link('打开这期周报与复核 ↗',issueHash(issue.slug));
    a.addEventListener('click',()=>openFromAnchor(issue.slug));box.append(a);
  }
  if(url)box.append(link('周报所引来源 ↗',url));
@@ -495,7 +533,7 @@ async function openIssue(issue, move){
  $('editionTitle').textContent=issue.title;$('editionSummary').textContent=issue.summary;
  $('raw').href=source(issue.slug);
  const state=$('loadStatus'), body=$('article');
- state.hidden=false;state.textContent='正在读取原文…';body.replaceChildren();drawAddendum(issue.slug);drawArchive(issue.slug);
+ state.hidden=false;state.textContent='正在读取原文…';body.replaceChildren();drawAddendum(issue.slug);drawRetro(issue.slug);drawArchive(issue.slug);
  if(move){$('reading').scrollIntoView({block:'start'});$('reading').focus({preventScroll:true});}
  try{
    let rendered=cache.get(issue.slug);
