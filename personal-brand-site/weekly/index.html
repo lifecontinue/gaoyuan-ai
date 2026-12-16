@@ -31,13 +31,27 @@
 .outlook-rail[data-selected-window=q1] [data-window=q1],.outlook-rail[data-selected-window=q2] [data-window=q2]{border-left-color:#8b4732;background:#fffdf8}
 .static-forecast .outlook{margin:12px 0}
 @media(max-width:600px){.outlook{padding:14px}.outlook p,.outlook dd{font-size:14px}}
+
+.intro{display:block;padding:34px 0 26px}.intro h1{margin:0}
+.edition{padding-bottom:15px}.edition h2{max-width:22ch;text-wrap:balance}
+.article,#fullBrief,.notes,.review-log{max-width:66ch;font-size:16px;line-height:1.8}
+.article p,.article li,#fullBrief p,.notes p,.review-log li{margin-bottom:.85em}
+.article :is(h2,h3),.brief-pane h4{line-height:1.35}
+.chart-layout{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+.outlook h3{text-wrap:balance;margin-bottom:12px}
+.outlook p,.outlook dd,.outlook-rail .evidence p{font-size:15px;line-height:1.72}
+.outlook .outlook-source{font-size:13px;line-height:1.65;color:#59483c}
+.outlook-timeline div{padding:10px 12px}.outlook-timeline dt{font-size:12px}
+.outlook-no{padding-top:10px}.outlook-rail .evidence a{font-size:14px}
+.archive .summary{font-size:13px;line-height:1.42;color:#59483c;flex-basis:100%}
+@media(max-width:960px){.chart-layout{grid-template-columns:1fr}.outlook-rail{max-width:72ch}}
+@media(max-width:600px){.intro{padding:23px 0 20px}.intro h1{font-size:clamp(30px,8.7vw,39px)}.archive a{flex-wrap:wrap;align-content:center;gap:0 4px}.archive .summary{display:block;margin-top:2px}.outlook .outlook-source{font-size:13px}.sectionhead{flex-wrap:wrap}}
 </style></head>
 <body>
 <a class="skip" href="#reading">跳到周报正文</a>
-<header class="top shell"><a class="mark" href="https://gaoyuan-ai.xyz/">Gao Yuan</a><nav aria-label="周报页导航"><a href="#forecast">预测</a><a href="#reading">阅读</a><a href="#archive">往期</a><a href="https://gaoyuan-ai.xyz/essay.html">写作 ↗</a></nav></header>
+<header class="top shell"><a class="mark" href="https://gaoyuan-ai.xyz/">Gao Yuan</a><nav aria-label="周报页导航"><a href="#forecast">预测</a><a href="#reading">阅读</a><a href="#archive" data-archive-jump>往期</a><a href="https://gaoyuan-ai.xyz/essay.html">写作 ↗</a></nav></header>
 <main class="shell"><div class="intro">
-<div><div class="eyebrow">WEEKLY RESEARCH / ENTERPRISE LEARNING</div><h1>企业学习与 AI<br>产品战略研判周报</h1></div>
-<p>每一期是证据的一帧。把它们放在同一条线上，看哪些变化只是功能发布，哪些值得用真实任务验证。</p>
+<h1>企业学习与 AI<br>产品战略研判周报</h1>
 </div>
 <section class="forecast" id="forecast" aria-labelledby="forecastTitle">
 <div class="sectionhead"><h2 id="forecastTitle">方向预测</h2><span class="eyebrow">更新于 2026.12.16 · 基于 VOL. 001–008</span></div>
@@ -45,34 +59,31 @@
 <div class="chart" role="region" tabindex="0" aria-label="Agent 过程评测曲线"><svg viewBox="0 0 624 250" role="img" aria-label="Agent 过程评测：左侧回看已见证据，右侧是条件性预测。也可用下方按钮选择。"><rect class="future" x="448" y="28" width="161" height="190"/><text x="466" y="44">未来 · 待验证</text><line class="grid" x1="85" x2="600" y1="206" y2="206"/><text x="10" y="210">出现信号</text><line class="grid" x1="85" x2="600" y1="156" y2="156"/><text x="10" y="160">方法验证</text><line class="grid" x1="85" x2="600" y1="106" y2="106"/><text x="10" y="110">流程试点</text><line class="grid" x1="85" x2="600" y1="56" y2="56"/><text x="10" y="60">纳入验收</text><path class="actual" d="M133 206 L317 156 L363 156 L409 156"/><path class="prediction" d="M409 156 L503 106 L580 56"/><circle cx="133" cy="206" r="5"></circle><circle cx="317" cy="156" r="5"></circle><circle cx="363" cy="156" r="5"></circle><circle cx="409" cy="156" r="5"></circle><circle cx="503" cy="106" r="6"></circle><circle cx="580" cy="56" r="6"></circle><text text-anchor="middle" x="87" y="234">001</text><text text-anchor="middle" x="133" y="234">002</text><text text-anchor="middle" x="179" y="234">003</text><text text-anchor="middle" x="225" y="234">004</text><text text-anchor="middle" x="271" y="234">005</text><text text-anchor="middle" x="317" y="234">006</text><text text-anchor="middle" x="363" y="234">007</text><text text-anchor="middle" x="409" y="234">008</text><text text-anchor="middle" x="503" y="234">27 Q1</text><text text-anchor="middle" x="580" y="234">27 Q2</text></svg></div>
 <p><strong>最近证据：</strong>结果通过，并不保证步骤合格。第 8 期的 IBM 实验在特定 Agent Skills 上并行检查结果和过程。这支持双维验收的必要性，不能外推成生产故障率。 <a href="/content/weekly/2026-12-11.md">查看对应原刊 ↗</a></p>
 <p><strong>下一验证点：</strong>2027 Q1 · 先试双维验收。预计有团队会在 1–2 个高风险任务中同时记录结果、工具使用、关键步骤和人工升级。验证：至少一个流程指标能在复盘时发现最终分数漏掉的问题。若误报和人工复核成本过高，维持“方法验证”。</p><section class="outlook" aria-label="2027 年上半年预测图景">
-<div class="eyebrow">未来图景 · 2027 年上半年 · 条件性预测</div>
+<div class="eyebrow">2027 年上半年 · 条件性预测</div>
 <h3>Agent 上线，开始像软件发版一样查回归</h3>
-<p class="outlook-scope">预测的是先行团队会把少数关键过程做成发版检查，不是所有 Agent 都要审完每一步。</p>
-<p><strong>到时会看到：</strong>例如内部操作助手给出一个看似正确的答案，但引用的是失效制度，也没在证据冲突时交给人工。旧验收可能判它通过；未来的版本报告会单独列出「答案正确、来源不合格、应升级未升级」，指出失败步骤，并要求修正或暂缓发布。</p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>先在 1–2 类有明确定义的高风险任务上双轨试跑：同一批样本比较只看结果和叠加过程检查。人工复判新增报警，分别记录有效新增检出、误报和每次审核耗时。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>如果相同用例能跨两个版本复用，且确实复现了有后果的漏检，关键失败项才进发布门槛：不通过就人工放行、返修或暂缓上线。低价值过程信号仍只做记录。</dd></div></dl>
-<p class="outlook-no"><strong>什么会让我改判：</strong>若新增报警找不到可复现的实质错误，或者误报和复核时间抵消收益，就保留抽查，不把过程分做成硬门槛。</p>
+<p><strong>答案对了，版本也可能发不了。</strong> 例如，内部操作助手引用了失效制度，还跳过人工复核。发布报告会标出是哪一步出错，团队据此返修或暂缓上线。</p>
+<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>挑 1–2 类高风险任务，用同一批样本对比「只看答案」和「也查关键步骤」。人工确认多发现了哪些真问题，以及多花了多少审核时间。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>同一组用例能跨两个版本复用，并反复抓到会影响业务的漏检，才把关键步骤纳入发布门槛。其他步骤仍抽查。</dd></div></dl>
+<p class="outlook-no"><strong>改判条件：</strong>抓不到实质错误，或复核忙不过来，就只抽查，不设硬门槛。</p>
 <p class="outlook-source">IBM 的受控实验支持“结果正确仍可能漏掉流程异常”，不代表企业生产事故率。 <a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></p>
 </section></details><details><summary>岗位训练与迁移</summary>
 <div class="chart" role="region" tabindex="0" aria-label="岗位训练与迁移曲线"><svg viewBox="0 0 624 250" role="img" aria-label="岗位训练与迁移：左侧回看已见证据，右侧是条件性预测。也可用下方按钮选择。"><rect class="future" x="448" y="28" width="161" height="190"/><text x="466" y="44">未来 · 待验证</text><line class="grid" x1="85" x2="600" y1="206" y2="206"/><text x="10" y="210">出现信号</text><line class="grid" x1="85" x2="600" y1="156" y2="156"/><text x="10" y="160">方法验证</text><line class="grid" x1="85" x2="600" y1="106" y2="106"/><text x="10" y="110">流程试点</text><line class="grid" x1="85" x2="600" y1="56" y2="56"/><text x="10" y="60">纳入验收</text><path class="actual" d="M87 206 L179 156 L225 156 L317 156 L409 156"/><path class="prediction" d="M409 156 L503 106 L580 56"/><circle cx="87" cy="206" r="5"></circle><circle cx="179" cy="156" r="5"></circle><circle cx="225" cy="156" r="5"></circle><circle cx="317" cy="156" r="5"></circle><circle cx="409" cy="156" r="5"></circle><circle cx="503" cy="106" r="6"></circle><circle cx="580" cy="56" r="6"></circle><text text-anchor="middle" x="87" y="234">001</text><text text-anchor="middle" x="133" y="234">002</text><text text-anchor="middle" x="179" y="234">003</text><text text-anchor="middle" x="225" y="234">004</text><text text-anchor="middle" x="271" y="234">005</text><text text-anchor="middle" x="317" y="234">006</text><text text-anchor="middle" x="363" y="234">007</text><text text-anchor="middle" x="409" y="234">008</text><text text-anchor="middle" x="503" y="234">27 Q1</text><text text-anchor="middle" x="580" y="234">27 Q2</text></svg></div>
 <p><strong>最近证据：</strong>参与度和独立完成应与结果并看。第 8 期的 Tutor 预印本主要用模拟学习者观察退出与教学策略。它能启发指标，不足以证明真实员工学习迁移。 <a href="/content/weekly/2026-12-11.md">查看对应原刊 ↗</a></p>
 <p><strong>下一验证点：</strong>2027 Q1 · 用带延迟的实测替代满意度。看真实学员在训练后一至两周，能否独立完成等难度的新任务。先挑一个岗位，比较辅助组与对照组，同时跟踪退出率。</p><section class="outlook" aria-label="2027 年上半年预测图景">
-<div class="eyebrow">未来图景 · 2027 年上半年 · 条件性预测</div>
+<div class="eyebrow">2027 年上半年 · 条件性预测</div>
 <h3>培训验收开始看脱离 AI 后能不能独立做事</h3>
-<p class="outlook-scope">预测的是少数边界清楚、可评分的岗位先改验收，不是对所有培训取消完成率和满意度。</p>
-<p><strong>到时会看到：</strong>例如客服新人在 AI 陪练中学处理投诉。一周后面对没见过的案例，AI 不给提示：新人要自己核对规则、判断例外并在必要时升级。培训负责人看到的不是“对话聊了多久”，而是“哪些人能独立完成，哪些环节仍需教练”。</p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>选一个岗位，比较 AI 引导练习与现有训练。1–2 周后用等难度新题盲评，无提示独立完成率作为主指标，同时记录退出、题目难度和评分差异。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>若两批真实学员的方向一致、不同评分员对关键动作判分稳定，且增益出现在无 AI 的新题上，才预测该岗位会保留复测，并把迁移结果用于培训验收和补练分流。</dd></div></dl>
-<p class="outlook-no"><strong>什么会让我改判：</strong>如果即时分数或使用时长提高，延迟独立表现却不变，或者效果只来自原题记忆，就把它当陪练体验改进，不称岗位能力提升。</p>
+<p><strong>培训看能不能独立做事。</strong> 例如，客服新人陪练一周后，不靠 AI 处理一宗没见过的投诉。负责人能看到他是否会查规则、识别例外和升级，而不只看到练了多久。</p>
+<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>选一个岗位，对比 AI 陪练和现有训练。1–2 周后用等难度新题盲评，主看无提示独立完成率，同时记录退出和评分差异。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>两批学员都能在无 AI 的新题上表现更好，且不同评分员判分一致，才把复测纳入岗位验收，用结果安排补练。</dd></div></dl>
+<p class="outlook-no"><strong>改判条件：</strong>只提高练习分或时长，没有改善隔周的独立表现，就只算陪练体验改善。</p>
 <p class="outlook-source">Tutor 预印本提供参与度和提示策略的设计线索；模拟学员的结果不能证明真实员工迁移。 <a href="https://arxiv.org/abs/2612.14193">arXiv 原文 ↗</a></p>
 </section></details><details><summary>内容生产与人工审核</summary>
 <div class="chart" role="region" tabindex="0" aria-label="内容生产与人工审核曲线"><svg viewBox="0 0 624 250" role="img" aria-label="内容生产与人工审核：左侧回看已见证据，右侧是条件性预测。也可用下方按钮选择。"><rect class="future" x="448" y="28" width="161" height="190"/><text x="466" y="44">未来 · 待验证</text><line class="grid" x1="85" x2="600" y1="206" y2="206"/><text x="10" y="210">出现信号</text><line class="grid" x1="85" x2="600" y1="156" y2="156"/><text x="10" y="160">方法验证</text><line class="grid" x1="85" x2="600" y1="106" y2="106"/><text x="10" y="110">流程试点</text><line class="grid" x1="85" x2="600" y1="56" y2="56"/><text x="10" y="60">纳入验收</text><path class="actual" d="M133 206 L225 156 L271 156 L363 156"/><path class="prediction" d="M363 156 L503 106 L580 56"/><circle cx="133" cy="206" r="5"></circle><circle cx="225" cy="156" r="5"></circle><circle cx="271" cy="156" r="5"></circle><circle cx="363" cy="156" r="5"></circle><circle cx="503" cy="106" r="6"></circle><circle cx="580" cy="56" r="6"></circle><text text-anchor="middle" x="87" y="234">001</text><text text-anchor="middle" x="133" y="234">002</text><text text-anchor="middle" x="179" y="234">003</text><text text-anchor="middle" x="225" y="234">004</text><text text-anchor="middle" x="271" y="234">005</text><text text-anchor="middle" x="317" y="234">006</text><text text-anchor="middle" x="363" y="234">007</text><text text-anchor="middle" x="409" y="234">008</text><text text-anchor="middle" x="503" y="234">27 Q1</text><text text-anchor="middle" x="580" y="234">27 Q2</text></svg></div>
 <p><strong>最近证据：</strong>培训支持是否跟上仍是约束。第 7 期报告的调查提示部分样本中 AI 使用和实操培训并不同步。该调查是背景信号，不代表所有企业都缺同样的培训。 <a href="/content/weekly/2026-12-04.md">查看对应原刊 ↗</a></p>
 <p><strong>下一验证点：</strong>2027 Q1 · 从生成器到可审核工作流。预计团队会优先试点“用资料起草、专家审核、回写原平台”，而不是另开一个创作工具。验证：同题材比较发布时间、重大纠错率和专家审核分钟数。</p><section class="outlook" aria-label="2027 年上半年预测图景">
-<div class="eyebrow">未来图景 · 2027 年上半年 · 条件性预测</div>
+<div class="eyebrow">2027 年上半年 · 条件性预测</div>
 <h3>AI 起草，专家审核；制度一变，知道改哪些课</h3>
-<p class="outlook-scope">预测优先出现在制度更新频繁、原始材料明确的企业课程，不是课程生产全面无人化。</p>
-<p><strong>到时会看到：</strong>例如差旅政策更新后，培训运营看到受影响的入职课和测验题。AI 按新旧条款起草差异，专家逐条点回来源并签审，确认后仍发到原学习平台。下次修订可以回看谁审过、哪版生效，有问题也能回到上一版。</p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>先用同一份制度跑两条流程：现有制作 vs. AI 起草加人工审核。算从接稿到可发布的净工时，单列专家审核分钟数和重大事实纠错，不只比较初稿速度。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>若连续两个变更周期都能追到来源、定位受影响内容和责任人，并且净工时下降、不增加重大错误，才预测版本、溯源和签审会进入这类内容的发布检查。</dd></div></dl>
-<p class="outlook-no"><strong>什么会让我改判：</strong>如果审稿比重写更慢、课程追不到生效条款，或重大错误增加，就把 AI 限在草稿，不自动更新或发布正式课程。</p>
+<p><strong>制度更新后，先知道哪几堂课要改。</strong> 例如，差旅政策一变，系统列出受影响的入职课和题目。AI 按新旧条款起草差异，专家核对来源并签审，再发到原学习平台。</p>
+<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>用同一份制度，对比现有制作和 AI 起草加人工审核。比较从接稿到可发布的总工时、专家审核时间和重大纠错，不只比初稿速度。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>两个更新周期都能定位来源、受影响课程和审核人，而且确实省时、不增加重大错误，才把溯源和审批纳入发布检查。</dd></div></dl>
+<p class="outlook-no"><strong>改判条件：</strong>如果审核更慢、课程找不到有效条款，或重大错误变多，就只让 AI 起草，不让它更新正式课程。</p>
 <p class="outlook-source">Moodle 的认证集成表明 AI 创作可嵌入原平台，不证明审核成本下降或内容更准。 <a href="https://marketplace.moodle.com/plugins/mod_coassemble">Moodle Marketplace ↗</a></p>
 </section></details></div>
 <div id="switcher" class="switcher" hidden role="group" aria-label="选择预测方向"></div>
@@ -82,34 +93,31 @@
 <div class="legend"><span>回看已见证据</span><span>条件性预测</span></div>
 <div class="point-index" id="pointIndex" role="group" aria-label="选择一个时间点查看证据"></div>
 </div><div class="outlook-rail" id="outlookRail"><section class="outlook" id="outlook0" aria-label="2027 年上半年预测图景">
-<div class="eyebrow">未来图景 · 2027 年上半年 · 条件性预测</div>
+<div class="eyebrow">2027 年上半年 · 条件性预测</div>
 <h3>Agent 上线，开始像软件发版一样查回归</h3>
-<p class="outlook-scope">预测的是先行团队会把少数关键过程做成发版检查，不是所有 Agent 都要审完每一步。</p>
-<p><strong>到时会看到：</strong>例如内部操作助手给出一个看似正确的答案，但引用的是失效制度，也没在证据冲突时交给人工。旧验收可能判它通过；未来的版本报告会单独列出「答案正确、来源不合格、应升级未升级」，指出失败步骤，并要求修正或暂缓发布。</p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>先在 1–2 类有明确定义的高风险任务上双轨试跑：同一批样本比较只看结果和叠加过程检查。人工复判新增报警，分别记录有效新增检出、误报和每次审核耗时。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>如果相同用例能跨两个版本复用，且确实复现了有后果的漏检，关键失败项才进发布门槛：不通过就人工放行、返修或暂缓上线。低价值过程信号仍只做记录。</dd></div></dl>
-<p class="outlook-no"><strong>什么会让我改判：</strong>若新增报警找不到可复现的实质错误，或者误报和复核时间抵消收益，就保留抽查，不把过程分做成硬门槛。</p>
+<p><strong>答案对了，版本也可能发不了。</strong> 例如，内部操作助手引用了失效制度，还跳过人工复核。发布报告会标出是哪一步出错，团队据此返修或暂缓上线。</p>
+<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>挑 1–2 类高风险任务，用同一批样本对比「只看答案」和「也查关键步骤」。人工确认多发现了哪些真问题，以及多花了多少审核时间。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>同一组用例能跨两个版本复用，并反复抓到会影响业务的漏检，才把关键步骤纳入发布门槛。其他步骤仍抽查。</dd></div></dl>
+<p class="outlook-no"><strong>改判条件：</strong>抓不到实质错误，或复核忙不过来，就只抽查，不设硬门槛。</p>
 <p class="outlook-source">IBM 的受控实验支持“结果正确仍可能漏掉流程异常”，不代表企业生产事故率。 <a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></p>
 </section><section class="outlook" id="outlook1" hidden aria-label="2027 年上半年预测图景">
-<div class="eyebrow">未来图景 · 2027 年上半年 · 条件性预测</div>
+<div class="eyebrow">2027 年上半年 · 条件性预测</div>
 <h3>培训验收开始看脱离 AI 后能不能独立做事</h3>
-<p class="outlook-scope">预测的是少数边界清楚、可评分的岗位先改验收，不是对所有培训取消完成率和满意度。</p>
-<p><strong>到时会看到：</strong>例如客服新人在 AI 陪练中学处理投诉。一周后面对没见过的案例，AI 不给提示：新人要自己核对规则、判断例外并在必要时升级。培训负责人看到的不是“对话聊了多久”，而是“哪些人能独立完成，哪些环节仍需教练”。</p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>选一个岗位，比较 AI 引导练习与现有训练。1–2 周后用等难度新题盲评，无提示独立完成率作为主指标，同时记录退出、题目难度和评分差异。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>若两批真实学员的方向一致、不同评分员对关键动作判分稳定，且增益出现在无 AI 的新题上，才预测该岗位会保留复测，并把迁移结果用于培训验收和补练分流。</dd></div></dl>
-<p class="outlook-no"><strong>什么会让我改判：</strong>如果即时分数或使用时长提高，延迟独立表现却不变，或者效果只来自原题记忆，就把它当陪练体验改进，不称岗位能力提升。</p>
+<p><strong>培训看能不能独立做事。</strong> 例如，客服新人陪练一周后，不靠 AI 处理一宗没见过的投诉。负责人能看到他是否会查规则、识别例外和升级，而不只看到练了多久。</p>
+<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>选一个岗位，对比 AI 陪练和现有训练。1–2 周后用等难度新题盲评，主看无提示独立完成率，同时记录退出和评分差异。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>两批学员都能在无 AI 的新题上表现更好，且不同评分员判分一致，才把复测纳入岗位验收，用结果安排补练。</dd></div></dl>
+<p class="outlook-no"><strong>改判条件：</strong>只提高练习分或时长，没有改善隔周的独立表现，就只算陪练体验改善。</p>
 <p class="outlook-source">Tutor 预印本提供参与度和提示策略的设计线索；模拟学员的结果不能证明真实员工迁移。 <a href="https://arxiv.org/abs/2612.14193">arXiv 原文 ↗</a></p>
 </section><section class="outlook" id="outlook2" hidden aria-label="2027 年上半年预测图景">
-<div class="eyebrow">未来图景 · 2027 年上半年 · 条件性预测</div>
+<div class="eyebrow">2027 年上半年 · 条件性预测</div>
 <h3>AI 起草，专家审核；制度一变，知道改哪些课</h3>
-<p class="outlook-scope">预测优先出现在制度更新频繁、原始材料明确的企业课程，不是课程生产全面无人化。</p>
-<p><strong>到时会看到：</strong>例如差旅政策更新后，培训运营看到受影响的入职课和测验题。AI 按新旧条款起草差异，专家逐条点回来源并签审，确认后仍发到原学习平台。下次修订可以回看谁审过、哪版生效，有问题也能回到上一版。</p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>先用同一份制度跑两条流程：现有制作 vs. AI 起草加人工审核。算从接稿到可发布的净工时，单列专家审核分钟数和重大事实纠错，不只比较初稿速度。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>若连续两个变更周期都能追到来源、定位受影响内容和责任人，并且净工时下降、不增加重大错误，才预测版本、溯源和签审会进入这类内容的发布检查。</dd></div></dl>
-<p class="outlook-no"><strong>什么会让我改判：</strong>如果审稿比重写更慢、课程追不到生效条款，或重大错误增加，就把 AI 限在草稿，不自动更新或发布正式课程。</p>
+<p><strong>制度更新后，先知道哪几堂课要改。</strong> 例如，差旅政策一变，系统列出受影响的入职课和题目。AI 按新旧条款起草差异，专家核对来源并签审，再发到原学习平台。</p>
+<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>用同一份制度，对比现有制作和 AI 起草加人工审核。比较从接稿到可发布的总工时、专家审核时间和重大纠错，不只比初稿速度。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>两个更新周期都能定位来源、受影响课程和审核人，而且确实省时、不增加重大错误，才把溯源和审批纳入发布检查。</dd></div></dl>
+<p class="outlook-no"><strong>改判条件：</strong>如果审核更慢、课程找不到有效条款，或重大错误变多，就只让 AI 起草，不让它更新正式课程。</p>
 <p class="outlook-source">Moodle 的认证集成表明 AI 创作可嵌入原平台，不证明审核成本下降或内容更准。 <a href="https://marketplace.moodle.com/plugins/mod_coassemble">Moodle Marketplace ↗</a></p>
 </section><div class="evidence" id="evidence" aria-live="polite"><div class="eyebrow">判断口径</div><h3>进展阶段，不是概率</h3><p>实线是对历期证据的回看。虚线是带验证条件的预测，不代表市场规模、普及比例或行业事实。</p></div></div></div>
-<p class="model-note">纵轴是四个有序阶段：「出现信号 → 方法验证 → 流程试点 → 纳入验收」。只画有对应证据的回看节点；横轴左侧是期次，右侧是预测检查点，间距不表示经过时间。后续复盘看验证条件是否成立，不补画不存在的进展。</p>
+<p class="model-note">实线回看往期证据，虚线是条件性预测。纵轴是进展阶段，不是概率；横轴间距不代表时间长短。</p>
 </section>
 <div class="layout">
-<div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2><p id="editionSummary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</p><div class="edition-links"><a href="#archive" class="archive-jump" data-archive-jump>↑ 返回往期</a><a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md" id="raw">打开原始 Markdown ↗</a></div></header>
+<div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2></header>
 <section id="fullBrief" aria-label="本期完整版">
 <div class="eyebrow">VOL. 008 · 12 月 5–11 日 · 12 月 16 日补编</div>
 <h3>管理层速读</h3>
@@ -164,10 +172,10 @@
 
 </section>
 <h3 id="originalLabel" hidden>原刊 · 本周速览</h3>
-<div class="article" id="article"></div><p class="fallback" id="loadStatus" role="status"><a href="/content/weekly/2026-12-11.md">阅读 12 月 11 日原刊 ↗</a></p>
+<div class="article" id="article"></div><p class="fallback" id="loadStatus" role="status" hidden></p>
 <section class="notes" id="notes" aria-labelledby="notesTitle" hidden><div class="eyebrow">EDITORIAL ADDENDUM / 2026.12.16</div><h2 id="notesTitle">补充研判</h2><div id="addendum"></div></section>
 <section class="review-log" id="retroReview" aria-labelledby="retroTitle" hidden><div class="eyebrow">2026.12.16 补录 · 非当期原文</div><h3 id="retroTitle">预测复核</h3><ul id="retroEntries"></ul></section>
-<div class="reader-end"><a href="#archive" class="archive-jump" data-archive-jump>↑ 返回往期</a></div>
+
 </div>
 <aside class="archive" id="archive" tabindex="-1" aria-labelledby="archiveTitle"><h2 id="archiveTitle">往期周报</h2><div id="archiveList"><a href="/content/weekly/2026-12-11.md"><span class="number">Vol. 008</span> 2026-12-11<span class="summary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</span></a><a href="/content/weekly/2026-12-04.md"><span class="number">Vol. 007</span> 2026-12-04<span class="summary">AI 使用增长快于部分培训与指导，先用真实任务判断能力缺口。</span></a><a href="/content/weekly/2026-11-27.md"><span class="number">Vol. 006</span> 2026-11-27<span class="summary">同一套岗位任务标准，也可以用于员工训练和 Agent 评价。</span></a><a href="/content/weekly/2026-11-20.md"><span class="number">Vol. 005</span> 2026-11-20<span class="summary">看知识转内容有没有提速，也看岗位能力有没有改善。</span></a><a href="/content/weekly/2026-11-13.md"><span class="number">Vol. 004</span> 2026-11-13<span class="summary">快速交付之外，还要验证判断力、培训迁移和业务价值。</span></a><a href="/content/weekly/2026-11-06.md"><span class="number">Vol. 003</span> 2026-11-06<span class="summary">情境模拟开始连接工作任务；长期工作表现还需要验证。</span></a><a href="/content/weekly/2026-10-30.md"><span class="number">Vol. 002</span> 2026-10-30<span class="summary">竞争不只是生成课程，更是连接企业知识、岗位能力和真实工作表现。</span></a><a href="/content/weekly/2026-10-22.md"><span class="number">Vol. 001</span> 2026-10-22<span class="summary">优先验证岗位任务上的训练效果，语音体验与模型成本同时看。</span></a></div></aside>
 </div>
@@ -641,7 +649,7 @@ function openFromAnchor(slug){
 function drawArchive(slug){
  $('archiveList').replaceChildren(...issues.map(issue=>{
   const a=link('',issueHash(issue.slug));
-  const label=el('span',issue.volume,'number');a.append(label,document.createTextNode(' '+issue.slug),el('span',issue.summary,'summary'));
+  const label=el('span',issue.volume,'number');a.append(label,document.createTextNode(' '+issue.slug),el('span',issue.title,'summary'));
   if(slug===issue.slug)a.setAttribute('aria-current','true');
   a.addEventListener('click',()=>openFromAnchor(issue.slug));return a;
  }));
@@ -661,8 +669,7 @@ async function openIssue(issue, move){
  $('originalLabel').hidden=!isExpanded;
  if(isExpanded){full.append($('full-008').content.cloneNode(true));}
  $('editionVolume').textContent=issue.volume+(issue.period?' / '+issue.period:' / '+issue.slug);
- $('editionTitle').textContent=issue.title;$('editionSummary').textContent=issue.summary;
- $('raw').href=source(issue.slug);
+ $('editionTitle').textContent=issue.title;
  const state=$('loadStatus'), body=$('article');
  state.hidden=false;state.textContent='正在读取原文…';body.replaceChildren();drawAddendum(issue.slug);drawRetro(issue.slug);drawArchive(issue.slug);
  if(move){$('reading').scrollIntoView({block:'start'});$('reading').focus({preventScroll:true});}
@@ -682,7 +689,7 @@ async function openIssue(issue, move){
    body.innerHTML=rendered;state.hidden=true;
  }catch{
    if(seq!==loadSeq)return;
-   state.textContent='暂时读不到周报原文。可用上方「打开原始 Markdown」，本页的补充研判和预测仍可阅读。';
+   state.replaceChildren(document.createTextNode('暂时读不到原刊。'),link('单独打开原刊 ↗',source(issue.slug)));
  }
 }
 const slugFromHash=()=>/^#\/(\d{4}-\d{2}-\d{2})$/.exec(location.hash)?.[1]??null;
