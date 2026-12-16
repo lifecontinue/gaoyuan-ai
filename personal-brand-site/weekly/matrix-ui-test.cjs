@@ -8,7 +8,9 @@ const ids=new Set([...html.matchAll(/\bid="([\w-]+)"/g)].map(x=>x[1]));
 class E{constructor(){this.dataset={};this.style={};this.tagName='BUTTON';this.offsetHeight=68;this.rect={top:700,bottom:1000,left:45,width:390,height:300};this.scrollLeft=0;this.clientWidth=420;this.children=[];this.classList={toggle(){}};this.events={};this.content={cloneNode:()=>({cloned:true})}} replaceChildren(...c){this.children=c;this.innerHTML=''} append(...c){this.children.push(...c)} querySelectorAll(s){return s==='button'?this.children:[]} addEventListener(k,f){this.events[k]=f} setAttribute(k,v){this[k]=v} removeAttribute(k){delete this[k]} get childNodes(){return this.children} contains(t){return t===this} matches(){return false} closest(q){return q==="[data-peek]"&&this.dataset.peek?this:null} getBoundingClientRect(){return this.rect} scrollTo(v){this.scrollLeft=v.left;this.scrollBehavior=v.behavior} scrollIntoView(){} focus(){this.focused=true}}
 const map=new Map(),get=id=>{assert.ok(ids.has(id),id);if(!map.has(id))map.set(id,new E());return map.get(id)};
 const jump=new E(),insightNav=[new E(),new E(),new E()],topNav=["matrix","reading","archive"].map(x=>{const e=new E();e.dataset.topNav=x;return e}),events={},listeners={},docEvents={}, loc={hash:'#archive',origin:'https://gaoyuan-ai.xyz',hostname:'gaoyuan-ai.xyz'};
-const document={addEventListener(k,f){docEvents[k]=f},querySelector:()=>anchor,getElementById:get,createElement:()=>new E(),createTextNode:t=>t,querySelectorAll:s=>s==='[data-insight-nav]'?insightNav:s==='[data-top-nav]'?topNav:[jump]};
+const trendList=["D01","D02","D03"].map(id=>{const b=new E();b.dataset.trend=id;return b});
+const trendPanels=trendList.map(x=>get("trend-"+x.dataset.trend));
+const document={addEventListener(k,f){docEvents[k]=f},querySelector:()=>anchor,getElementById:get,createElement:()=>new E(),createTextNode:t=>t,querySelectorAll:s=>s==='[data-insight-nav]'?insightNav:s==='[data-top-nav]'?topNav:s==='[data-trend]'?trendList:s==='.trend-panel'?trendPanels:[jump]};
 const fetch=async url=>{const date=url.match(/(\d{4}-\d{2}-\d{2})\.md$/)?.[1];return date?{ok:true,text:async()=>`---\nslug: ${date}\n---\n## 原刊\n\n正文`}:{ok:false}};
 for(let i=0;i<3;i++)get('insight-'+i).offsetLeft=420*i;
 const anchor=new E();anchor.dataset.peek='peek-D02';
@@ -23,6 +25,12 @@ assert.equal(get('siteHead').dataset.compact,'true');assert.equal(topNav[1]['ari
 W.scrollY=0;get('reading').rect.top=700;events.scroll();frames.shift()();
 assert.equal(get('siteHead').dataset.compact,'false');
 assert.equal(get('info-pop').hidden,true);
+loc.hash='#direction-D02';events.hashchange();
+assert.deepEqual(trendPanels.map(p=>p.hidden),[true,false,true]);
+assert.equal(trendList[1]['aria-pressed'],'true');
+const toD03=new E();toD03.dataset.trend='D03';toD03.closest=q=>q==='[data-trend]'?toD03:null;
+docEvents.click({target:toD03});assert.deepEqual(trendPanels.map(p=>p.hidden),[true,true,false]);
+assert.equal(trendList[2]['aria-pressed'],'true');loc.hash='#archive';
 docEvents.pointerover({pointerType:'mouse',target:anchor});assert.equal(get('info-pop').hidden,false);assert.equal(get('info-pop-title').textContent,'能力验收');
 docEvents.pointerout({pointerType:'mouse',target:anchor,relatedTarget:new E()});
 await new Promise(r=>setTimeout(r,310));assert.equal(get('info-pop').hidden,true);

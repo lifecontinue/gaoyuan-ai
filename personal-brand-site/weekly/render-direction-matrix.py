@@ -21,7 +21,7 @@ def render(d):
     valid={s['id']:s for s in ss}
     assert len(valid)==len(ss) and len({i['id'] for i in ds})==len(ds), 'duplicate IDs'
     assert all(re.fullmatch(r'S[0-9]{3}[A-Z]?',s['id']) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',s['issue']) and urlsplit(s['source']).scheme=='https' for s in ss), 'invalid signal'
-    out=['<section class="strategy-matrix" id="matrix" aria-labelledby="matrix-title">', '<header><h2 id="matrix-title">方向研判矩阵</h2>',f'<p class="matrix-goal">{e(d["goal"])}</p></header>', '<div class="matrix-frame"><table class="matrix-table" aria-label="企业学习方向、证据、预测和产品决策"><thead><tr><th scope="col">战略方向</th><th scope="col">证据与缺口</th><th scope="col">到期看什么</th><th scope="col">产品决策</th></tr></thead><tbody>']
+    out=['<section class="strategy-matrix" id="matrix" aria-labelledby="matrix-title">', '<header><h2 id="matrix-title">方向预测</h2>',f'<p class="matrix-goal">{e(d["goal"])}</p></header>', '<div class="matrix-frame"><table class="matrix-table" aria-label="企业学习方向、证据、预测和产品决策"><thead><tr><th scope="col">战略方向</th><th scope="col">证据与缺口</th><th scope="col">到期看什么</th><th scope="col">产品决策</th></tr></thead><tbody>']
     def panel(id,title,body,wide=False):
         return f'<section id="{e(id)}" data-peek-title="{e(title)}" data-peek-wide="{str(wide).lower()}" hidden>{body}</section>'
     def peek(id,label,cls=''):
@@ -53,36 +53,22 @@ def render(d):
         svg=f'<svg viewBox="0 0 780 266" role="group" aria-label="{e(r["title"])}折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text>{grid}{labels}<text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="{path(checkpoints)}" class="trend-line"/><path d="{path([checkpoints[-1],future])}" class="trend-line forecast-dash"/>'+''.join(point(v) for v in checkpoints)+point(future,True)+'</svg>'
         footer=''.join(peek('peek-signal-'+ref,date,'trend-pill') for _,_,date,ref in checkpoints)+peek('peek-'+r['id'],deadline+' · 看验证条件','trend-pill')
         hidden=' hidden' if order else ''
-        return f'<section class="trend-panel" id="trend-{e(r["id"])}"{hidden}><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线">{svg}</div><nav class="trend-points" aria-label="证据与预测节点">{footer}</nav></section>'
+        visual=r.get('visual',{})
+        status=visual.get('status',r['stance'])
+        gap=visual.get('gap',r['gap']).removeprefix('还要看：')
+        legend='<p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p>'
+        left=f'<div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线">{svg}</div><nav class="trend-points" aria-label="证据与预测节点">{footer}</nav>{legend}</div>'
+        right=f'<aside class="direction-reader" aria-labelledby="direction-title-{e(r["id"])}"><h3 id="direction-title-{e(r["id"])}">{e(r["title"])}</h3><p>{e(r["shift"])}</p><div class="direction-check"><p><strong>{e(status)}。</strong>{e(gap)}</p><p><strong>{e(deadline)} 看什么</strong><br>{e(f["claim"])}</p></div>{peek("peek-"+r["id"],"证据与改判条件 ↗","direction-peek")}</aside>'
+        return f'<section class="trend-panel" id="trend-{e(r["id"])}" aria-labelledby="direction-title-{e(r["id"])}"{hidden}>{left}{right}</section>'
     table_open=out.pop()
-    icons={
-      'book':'<path d="M8 7h12a3 3 0 0 1 3 3v17H11a3 3 0 0 0-3 3V7Zm19 20V10a3 3 0 0 1 3-3h12v23a3 3 0 0 0-3-3H27ZM13 13h6m-6 5h6m13-5h5m-5 5h5"/>',
-      'work':'<rect x="8" y="9" width="34" height="25" rx="4"/><path d="M8 17h34m-26 6h8m-8 5h7m8-5 6 3-6 3V23Z"/><circle cx="13" cy="13" r=".6"/><circle cx="17" cy="13" r=".6"/>',
-      'list':'<rect x="13" y="9" width="26" height="30" rx="3"/><path d="M21 9V6h10v3m-13 8 2 2 4-4m-6 11 2 2 4-4m5-6h5m-5 9h5"/>',
-      'target':'<circle cx="24" cy="23" r="14"/><circle cx="24" cy="23" r="8"/><path d="m23 24 13-13m-2 2V7l4-4v6h6l-4 4h-6Z"/>',
-      'file':'<path d="M15 7h16l8 8v23H15zM31 7v8h8m-18 7h12m-12 6h12m-12 5h7"/>',
-      'refresh':'<path d="M17 11h12l5 5v12H17zM29 11v6h5m-12 3h7m-7 4h7M9 21a16 16 0 0 1 16-16m16 21a16 16 0 0 1-16 15M7 16l2 6 6-2m28 11-2-6-6 2"/>'
-    }
-    def badge(kind,label):
-        assert kind in icons
-        return f'<div class="visual-step"><svg viewBox="0 0 50 44" aria-hidden="true" focusable="false">{icons[kind]}</svg><span>{e(label)}</span></div>'
-    out.append('<section class="strategy-chart" id="forecast" aria-labelledby="strategy-chart-title"><h3 id="strategy-chart-title">方向预测</h3><nav class="trend-switch" aria-label="切换方向折线">')
+    out.append('<section class="strategy-chart" id="forecast" aria-label="选择一个方向查看"><nav class="trend-switch" aria-label="切换预测方向">')
     shown=[r for r in ds if 'chart' in r]
     for i,r in enumerate(shown):
         pressed='true' if i==0 else 'false'
         out.append(f'<button type="button" data-trend="{e(r["id"])}" aria-pressed="{pressed}" aria-controls="trend-{e(r["id"])}">{e(r["chart"]["label"])}</button>')
-    out.append('</nav>')
+    out.append('</nav><div class="trend-stack">')
     out.extend(chart(r,i) for i,r in enumerate(shown))
-    out.append('<p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率，也不代表必然上升。</span></p></section><div class="visual-directions">')
-    for r in ds:
-        v=r.get('visual',{'from':['list',r['axis']],'to':['target',r['title']],'gap':r['gap'],'status':r['stance'],'tone':'clay'})
-        assert v['tone'] in ('clay','olive','slate')
-        out.extend([f'<article class="visual-direction" data-tone="{e(v["tone"])}" aria-labelledby="card-{e(r["id"])}">',
-          f'<span class="visual-axis">{e(r["axis"])}</span><h3 id="card-{e(r["id"])}">{e(r["title"])}</h3>',
-          '<div class="visual-figure" role="group" aria-label="从旧做法到假设中的新做法">'+badge(*v['from'])+'<span class="visual-arrow" aria-hidden="true">→</span>'+badge(*v['to'])+'</div>',
-          f'<p class="visual-gap"><strong>{e(v["status"])}</strong><br>{e(v["gap"])}</p>',
-          f'<footer class="visual-footer"><span>{e(r["forecast"]["deadline"])} 复核</span>{peek("peek-"+r["id"],"证据与条件 ↗")}</footer></article>'])
-    out.extend(['</div>','<nav class="matrix-tools" aria-label="研判参考资料">',peek('matrix-full','完整矩阵'),peek('matrix-evidence','证据台账'),peek('matrix-why','原来三条怎么归位'),peek('matrix-intake','新内容怎么入库'),'</nav>', '<section id="matrix-full" data-peek-title="完整对照矩阵" data-peek-wide="true" hidden>',table_open])
+    out.extend(['</div></section>','<nav class="matrix-tools" aria-label="研究资料">',peek('matrix-evidence','证据台账'),peek('matrix-intake','新内容怎么入库'),'</nav>', '<section id="matrix-full" data-peek-title="完整对照矩阵" data-peek-wide="true" hidden>',table_open])
     for r in ds:
         assert re.fullmatch(r'D[0-9]{2}',r['id']), 'invalid direction ID'
         assert len(r['signals'])>=1 and set(r['signals'])<=valid.keys(), f'unmapped evidence for {r["id"]}'
