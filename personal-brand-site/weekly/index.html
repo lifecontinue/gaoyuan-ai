@@ -139,6 +139,44 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 .matrix-full{border-top:1px solid var(--line);margin-top:12px}.matrix-full>summary{min-height:44px;padding:8px 0;cursor:pointer;font-weight:650}
 .matrix-full table tr[id]{scroll-margin-top:10px}
 @media(max-width:750px){.visual-directions{grid-template-columns:1fr}.visual-direction h3{font-size:22px}.visual-footer a{min-height:40px}.visual-figure{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)}}
+
+.strategy-chart{margin:16px 0 20px;scroll-margin-top:12px}
+.strategy-chart h3{font:650 24px/1.3 var(--serif);margin:0 0 6px}
+.trend-switch,.trend-points,.matrix-tools{display:flex;gap:6px;align-items:center}
+.trend-switch,.matrix-tools{flex-wrap:wrap}.trend-switch{margin:8px 0}
+.trend-switch button,.trend-pill{padding:6px 10px;min-height:36px;border:1px solid var(--line);background:none;border-radius:2px}
+.trend-switch button[aria-pressed=true]{background:#332820;color:#fff8ea;border-color:#332820}
+.trend-points{overflow-x:auto;white-space:nowrap;margin-top:6px}.trend-viewport{overflow-x:auto;border:1px solid var(--line);background:#fbf8f0}
+.trend-viewport svg{display:block;width:100%;min-width:570px;height:auto;max-height:370px}
+.trend-viewport text{font:12px system-ui,sans-serif;fill:#41362c}
+.trend-grid{stroke:#d9ccb9;stroke-width:1}.trend-future{fill:#efe5d3}
+.trend-line{fill:none;stroke:#8b4732;stroke-width:2.5}.forecast-dash{stroke-dasharray:6 5}
+.trend-node{cursor:pointer;outline:none}.trend-hit{fill:transparent}.trend-dot{fill:#fbf8f0;stroke:#8b4732;stroke-width:2.3;pointer-events:none}
+.trend-node:focus .trend-dot,.trend-node:hover .trend-dot,.trend-node[aria-expanded=true] .trend-dot{fill:#8b4732}
+.trend-key{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:7px;color:var(--muted);font-size:12px}
+.trend-key span:nth-child(-n+2):before{content:"";display:inline-block;vertical-align:middle;width:17px;margin-right:5px;border-top:2px solid #8b4732}
+.trend-key span:nth-child(2):before{border-top-style:dashed}
+.visual-directions{column-gap:12px;row-gap:9px}
+.visual-direction{display:grid;grid-template-rows:auto minmax(2.56em,auto) auto 1fr auto;gap:9px}
+.visual-direction h3,.visual-direction .visual-gap{margin:0}
+.visual-direction .visual-footer{margin:0}
+@supports(grid-template-rows:subgrid){@media(min-width:751px){.visual-direction{grid-row:span 5;grid-template-rows:subgrid}}}
+.peek-trigger{font:inherit;color:#713d2b;cursor:pointer;text-underline-offset:3px}
+.peek-trigger:not(.trend-pill){border:0;background:none;text-decoration:underline;padding:4px 0;text-align:left}
+.visual-footer .peek-trigger{min-height:30px}
+.matrix-tools{border-top:1px solid var(--line);padding-top:10px;gap:8px 19px;font-size:13px}
+.matrix-tools .peek-trigger{min-height:34px}
+.article-peek{display:inline-block;margin:2px 18px 2px 0;min-height:44px}
+.info-pop{position:fixed;z-index:95;width:min(475px,calc(100vw - 28px));background:#fcf9f0;color:var(--ink);border:1px solid #ae8e78;border-radius:5px;box-shadow:0 14px 36px #3a241d32;max-height:min(78vh,650px);overflow:auto;overscroll-behavior:contain}
+.info-pop[data-wide=true]{width:min(900px,calc(100vw - 28px))}
+.info-pop>header{position:sticky;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;background:#f6eee0;padding:12px 15px;border-bottom:1px solid var(--line);z-index:1}
+.info-pop h2{font:650 21px/1.3 var(--serif);margin:3px 0 0}
+.info-pop>header button{font-size:22px;background:none;border:0;min-width:34px;min-height:34px}
+#info-pop-body{padding:14px 16px;font-size:14px;line-height:1.66;overflow-wrap:anywhere}
+#info-pop-body :is(p,ul,ol,dd){margin-bottom:8px}#info-pop-body dd{margin-left:0}
+.popup-fields dt{font-weight:650;color:#763d2c;margin-top:8px}
+#info-pop[data-mobile=true]{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;width:auto;max-height:76vh}
+@media(max-width:750px){.visual-direction{grid-template-rows:auto;gap:9px}.trend-points button,.trend-switch button,.matrix-tools button{min-height:44px}.trend-viewport svg{max-height:none}}
 </style></head>
 <body>
 <a class="skip" href="#reading">跳到周报正文</a>
@@ -150,40 +188,54 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <section class="strategy-matrix" id="matrix" aria-labelledby="matrix-title">
 <header><h2 id="matrix-title">方向研判矩阵</h2>
 <p class="matrix-goal">判断未来 6–12 个月，企业学习产品值得改变哪一项决策：从哪里进入员工的工作、用什么交付结果，以及靠什么持续创造价值。</p></header>
-<div class="visual-directions">
+<section class="strategy-chart" id="forecast" aria-labelledby="strategy-chart-title"><h3 id="strategy-chart-title">方向预测</h3><nav class="trend-switch" aria-label="切换方向折线">
+<button type="button" data-trend="D01" aria-pressed="true" aria-controls="trend-D01">工作现场</button>
+<button type="button" data-trend="D02" aria-pressed="false" aria-controls="trend-D02">能力验收</button>
+<button type="button" data-trend="D03" aria-pressed="false" aria-controls="trend-D03">持续更新</button>
+</nav>
+<section class="trend-panel" id="trend-D01"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="学习从课程入口走到工作现场折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M130 224 L192 171 L254 171" class="trend-line"/><path d="M254 171 L663 118" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="224" r="17"/><circle class="trend-dot" cx="130" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S002" aria-label="10/30 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="192" cy="171" r="17"/><circle class="trend-dot" cx="192" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S003" aria-label="11/06 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="254" cy="171" r="17"/><circle class="trend-dot" cx="254" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D01" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="118" r="17"/><circle class="trend-dot" cx="663" cy="118" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S002" aria-controls="info-pop" aria-expanded="false">10/30</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S003" aria-controls="info-pop" aria-expanded="false">11/06</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D01" aria-controls="info-pop" aria-expanded="false">2027 Q2 · 看验证条件</button></nav></section>
+<section class="trend-panel" id="trend-D02" hidden><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="培训交付从完成率走向能力证据折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M130 224 L316 171 L440 171 L564 171" class="trend-line"/><path d="M564 171 L740 65" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="224" r="17"/><circle class="trend-dot" cx="130" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="171" r="17"/><circle class="trend-dot" cx="316" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S006" aria-label="11/27 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="440" cy="171" r="17"/><circle class="trend-dot" cx="440" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S008T" aria-label="12/11 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="564" cy="171" r="17"/><circle class="trend-dot" cx="564" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D02" aria-label="2027 Q3 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="740" cy="65" r="17"/><circle class="trend-dot" cx="740" cy="65" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S006" aria-controls="info-pop" aria-expanded="false">11/27</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S008T" aria-controls="info-pop" aria-expanded="false">12/11</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D02" aria-controls="info-pop" aria-expanded="false">2027 Q3 · 看验证条件</button></nav></section>
+<section class="trend-panel" id="trend-D03" hidden><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="课程生产从一次性交付走向持续更新折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M316 224 L378 171" class="trend-line"/><path d="M378 171 L663 118" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="224" r="17"/><circle class="trend-dot" cx="316" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S005" aria-label="11/20 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="378" cy="171" r="17"/><circle class="trend-dot" cx="378" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D03" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="118" r="17"/><circle class="trend-dot" cx="663" cy="118" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S005" aria-controls="info-pop" aria-expanded="false">11/20</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D03" aria-controls="info-pop" aria-expanded="false">2027 Q2 · 看验证条件</button></nav></section>
+<p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率，也不代表必然上升。</span></p></section><div class="visual-directions">
 <article class="visual-direction" data-tone="clay" aria-labelledby="card-D01">
 <span class="visual-axis">入口与产品边界</span><h3 id="card-D01">学习从课程入口走到工作现场</h3>
 <div class="visual-figure" role="group" aria-label="从旧做法到假设中的新做法"><div class="visual-step"><svg viewBox="0 0 50 44" aria-hidden="true" focusable="false"><path d="M8 7h12a3 3 0 0 1 3 3v17H11a3 3 0 0 0-3 3V7Zm19 20V10a3 3 0 0 1 3-3h12v23a3 3 0 0 0-3-3H27ZM13 13h6m-6 5h6m13-5h5m-5 5h5"/></svg><span>去课程页找课</span></div><span class="visual-arrow" aria-hidden="true">→</span><div class="visual-step"><svg viewBox="0 0 50 44" aria-hidden="true" focusable="false"><rect x="8" y="9" width="34" height="25" rx="4"/><path d="M8 17h34m-26 6h8m-8 5h7m8-5 6 3-6 3V23Z"/><circle cx="13" cy="13" r=".6"/><circle cx="17" cy="13" r=".6"/></svg><span>遇到任务就能学</span></div></div>
 <p class="visual-gap"><strong>已见产品入口</strong><br>还要看：员工不被催，也会回来用吗？</p>
-<footer class="visual-footer"><span>2027 Q2 复核</span><a href="#matrix-D01">看证据与条件 ↗</a></footer></article>
+<footer class="visual-footer"><span>2027 Q2 复核</span><button class="peek-trigger " type="button" data-peek="peek-D01" aria-controls="info-pop" aria-expanded="false">证据与条件 ↗</button></footer></article>
 <article class="visual-direction" data-tone="olive" aria-labelledby="card-D02">
 <span class="visual-axis">验收与购买理由</span><h3 id="card-D02">培训交付从完成率走向能力证据</h3>
 <div class="visual-figure" role="group" aria-label="从旧做法到假设中的新做法"><div class="visual-step"><svg viewBox="0 0 50 44" aria-hidden="true" focusable="false"><rect x="13" y="9" width="26" height="30" rx="3"/><path d="M21 9V6h10v3m-13 8 2 2 4-4m-6 11 2 2 4-4m5-6h5m-5 9h5"/></svg><span>统计谁学过</span></div><span class="visual-arrow" aria-hidden="true">→</span><div class="visual-step"><svg viewBox="0 0 50 44" aria-hidden="true" focusable="false"><circle cx="24" cy="23" r="14"/><circle cx="24" cy="23" r="8"/><path d="m23 24 13-13m-2 2V7l4-4v6h6l-4 4h-6Z"/></svg><span>看谁能独立完成</span></div></div>
 <p class="visual-gap"><strong>有评测方法</strong><br>还要看：买方会拿结果决定扩展或续约吗？</p>
-<footer class="visual-footer"><span>2027 Q3 复核</span><a href="#matrix-D02">看证据与条件 ↗</a></footer></article>
+<footer class="visual-footer"><span>2027 Q3 复核</span><button class="peek-trigger " type="button" data-peek="peek-D02" aria-controls="info-pop" aria-expanded="false">证据与条件 ↗</button></footer></article>
 <article class="visual-direction" data-tone="slate" aria-labelledby="card-D03">
 <span class="visual-axis">内容架构与服务模式</span><h3 id="card-D03">课程生产从一次性交付走向持续更新</h3>
 <div class="visual-figure" role="group" aria-label="从旧做法到假设中的新做法"><div class="visual-step"><svg viewBox="0 0 50 44" aria-hidden="true" focusable="false"><path d="M15 7h16l8 8v23H15zM31 7v8h8m-18 7h12m-12 6h12m-12 5h7"/></svg><span>发布一版课程</span></div><span class="visual-arrow" aria-hidden="true">→</span><div class="visual-step"><svg viewBox="0 0 50 44" aria-hidden="true" focusable="false"><path d="M17 11h12l5 5v12H17zM29 11v6h5m-12 3h7m-7 4h7M9 21a16 16 0 0 1 16-16m16 21a16 16 0 0 1-16 15M7 16l2 6 6-2m28 11-2-6-6 2"/></svg><span>制度变了，课程跟着改</span></div></div>
 <p class="visual-gap"><strong>已有平台内创作</strong><br>还要看：把审核也算进去，更新真的省时吗？</p>
-<footer class="visual-footer"><span>2027 Q2 复核</span><a href="#matrix-D03">看证据与条件 ↗</a></footer></article>
+<footer class="visual-footer"><span>2027 Q2 复核</span><button class="peek-trigger " type="button" data-peek="peek-D03" aria-controls="info-pop" aria-expanded="false">证据与条件 ↗</button></footer></article>
 </div>
-<details class="matrix-full" id="matrix-full"><summary>展开完整对照矩阵</summary>
+<nav class="matrix-tools" aria-label="研判参考资料">
+<button class="peek-trigger " type="button" data-peek="matrix-full" aria-controls="info-pop" aria-expanded="false">完整矩阵</button>
+<button class="peek-trigger " type="button" data-peek="matrix-evidence" aria-controls="info-pop" aria-expanded="false">证据台账</button>
+<button class="peek-trigger " type="button" data-peek="matrix-why" aria-controls="info-pop" aria-expanded="false">原来三条怎么归位</button>
+<button class="peek-trigger " type="button" data-peek="matrix-intake" aria-controls="info-pop" aria-expanded="false">新内容怎么入库</button>
+</nav>
+<section id="matrix-full" data-peek-title="完整对照矩阵" data-peek-wide="true" hidden>
 <div class="matrix-frame"><table class="matrix-table" aria-label="企业学习方向、证据、预测和产品决策"><thead><tr><th scope="col">战略方向</th><th scope="col">证据与缺口</th><th scope="col">到期看什么</th><th scope="col">产品决策</th></tr></thead><tbody>
 <tr id="matrix-D01"><th scope="row"><span class="matrix-kicker">D01 · 入口与产品边界</span><h3>学习从课程入口走到工作现场</h3><p>员工不是等排课才学，而是在一笔商机、一张工单或一次新操作出现时，直接得到相关的指导与短练习。学习平台仍保留记录，前台入口不必是课程页。</p></th>
 <td data-label="证据与缺口"><p><strong>判断：</strong>如果任务本身能触发学习，产品竞争就不只是课程库大小，还在于能不能接到业务事件、识别需要练什么。</p><p class="matrix-muted">已看到产品入口发生变化；缺少真实员工持续回访、表现改善和跨客户复用的证据。</p><p class="matrix-links"><a href="#matrix-S001">10/22</a> · <a href="#matrix-S002">10/30</a> · <a href="#matrix-S003">11/06</a></p></td>
-<td data-label="到期看什么"><p class="matrix-kicker">2027 Q2 · 待验证</p><p>在销售新人等少数岗位，会先出现由业务事件触发、可在日常工作中重复使用的学习入口；不会先替换整套 LMS。</p><details class="matrix-conditions"><summary>成立与改判条件</summary><p><strong>成立：</strong>至少两个独立试点，在不靠培训打卡要求时仍重复使用；和原课程入口相比，任务完成或所需支持有改善。</p><p><strong>改判：</strong>如果仅在培训启动周被用过，或接每个客户都要做大量定制，则保留为特定场景，不押通用入口。</p></details></td>
+<td data-label="到期看什么"><p class="matrix-kicker">2027 Q2 · 待验证</p><p>在销售新人等少数岗位，会先出现由业务事件触发、可在日常工作中重复使用的学习入口；不会先替换整套 LMS。</p><button class="peek-trigger " type="button" data-peek="peek-D01" aria-controls="info-pop" aria-expanded="false">成立与改判条件</button></td>
 <td data-label="产品决策"><p class="matrix-stance">Explore · 优先验证</p><p>先做销售或客服的一种高频任务：事件触发短练习，结果回到现有学习记录。先验证入口，不先重建平台。</p></td></tr>
 <tr id="matrix-D02"><th scope="row"><span class="matrix-kicker">D02 · 验收与购买理由</span><h3>培训交付从完成率走向能力证据</h3><p>完成率告诉培训部门有多少人学过，却不能告诉业务主管谁能独立做事。如果后者开始用岗位表现验收，供应商交付的就不只是课程与席位，还要交能复测的能力证据。</p></th>
 <td data-label="证据与缺口"><p><strong>判断：</strong>这是买方怎么定义成功的问题，不是系统多加一个评分项。延迟复测、盲评只是取证手段。</p><p class="matrix-muted">有方法和研究线索；还没有足够证据表明真实企业把这类结果写进采购或续约，更不能据此预测按效果付费。</p><p class="matrix-links"><a href="#matrix-S001">10/22</a> · <a href="#matrix-S004">11/13</a> · <a href="#matrix-S006">11/27</a> · <a href="#matrix-S008T">12/11</a></p></td>
-<td data-label="到期看什么"><p class="matrix-kicker">2027 Q3 · 待验证</p><p>部分有明确岗位标准的训练项目会把独立表现写入验收，与完成率并存；短期先改变验收，还不能断言改变收费方式。</p><details class="matrix-conditions"><summary>成立与改判条件</summary><p><strong>成立：</strong>看到至少两家独立买方把无辅助任务或主管观察写入正式试点、招采或续约条件，并实际据此决定是否扩展。</p><p><strong>改判：</strong>如果业务方赞成测量，却从不据此作决策，先把能力报告作为服务增项，不把它当主购买理由。</p></details></td>
+<td data-label="到期看什么"><p class="matrix-kicker">2027 Q3 · 待验证</p><p>部分有明确岗位标准的训练项目会把独立表现写入验收，与完成率并存；短期先改变验收，还不能断言改变收费方式。</p><button class="peek-trigger " type="button" data-peek="peek-D02" aria-controls="info-pop" aria-expanded="false">成立与改判条件</button></td>
 <td data-label="产品决策"><p class="matrix-stance">Watch · 重点看买方</p><p>先拿同一岗位的两份验收方案做客户访谈：一份按完成率，一份带独立任务证据。问谁签字、结果差了会不会影响扩展。</p></td></tr>
 <tr id="matrix-D03"><th scope="row"><span class="matrix-kicker">D03 · 内容架构与服务模式</span><h3>课程生产从一次性交付走向持续更新</h3><p>制度和业务流程一变，已经发布的课程也要跟着变。价值不只在更快生成草稿，而在能不能从源文件找齐受影响的课程，审完之后改对版本。</p></th>
 <td data-label="证据与缺口"><p><strong>判断：</strong>一次生成是工具能力；把来源、内容版本和审核人连起来，才可能形成客户持续使用的内容维护服务。</p><p class="matrix-muted">已有创作能力嵌入学习平台的例子；尚无足够证据证明自动定位旧内容、持续审阅和换版能省下总工时。</p><p class="matrix-links"><a href="#matrix-S005">11/20</a> · <a href="#matrix-S004">11/13</a></p></td>
-<td data-label="到期看什么"><p class="matrix-kicker">2027 Q2 · 待验证</p><p>在制度更新频繁的课程里，先行客户会先把“源变更 → 找到受影响内容 → 人审 → 重发”接起来，而不只买更快的生成入口。</p><details class="matrix-conditions"><summary>成立与改判条件</summary><p><strong>成立：</strong>至少两轮真实制度更新能追溯到来源和审批人，漏改和重大错误不增，含人工审核的总工时下降；再看是否有持续使用意愿。</p><p><strong>改判：</strong>如果重做一遍仍比维护映射更快，或作者没有源文档权限，就把能力留在辅助起草，不承诺持续更新。</p></details></td>
+<td data-label="到期看什么"><p class="matrix-kicker">2027 Q2 · 待验证</p><p>在制度更新频繁的课程里，先行客户会先把“源变更 → 找到受影响内容 → 人审 → 重发”接起来，而不只买更快的生成入口。</p><button class="peek-trigger " type="button" data-peek="peek-D03" aria-controls="info-pop" aria-expanded="false">成立与改判条件</button></td>
 <td data-label="产品决策"><p class="matrix-stance">Explore · 用成本验证</p><p>先接一个更新频繁、有明确负责人的制度源和一组课程。用变更命中率、漏改与审核工时决定是否做成平台能力。</p></td></tr>
-</tbody></table></div></details>
+</tbody></table></div></section>
 <div class="matrix-notes">
-<details id="matrix-evidence"><summary>证据台账 · 8 期</summary><ul class="signal-list">
+<section id="matrix-evidence" data-peek-title="证据台账 · 8 期" data-peek-wide="true" hidden><ul class="signal-list">
 <li id="matrix-S001"><strong>S001 · <a href="#/2026-10-22">2026-10-22</a> · 厂商发布＋周报分析</strong><p>Workday 把工作拆成任务，并与技能和学习关联；周报据此把真实岗位任务作为训练验证单位。 <a href="https://newsroom.workday.com/2026-10-13-Workday-Introduces-Work-Intelligence-to-Help-Customers-Design-Work-for-AI">Workday 发布稿 ↗</a></p><p class="matrix-muted">平台的产品架构和编辑建议都不等于用户使用或买方采购。 <em>D01、D02 · 候选机制，不升阶</em></p></li>
 <li id="matrix-S002"><strong>S002 · <a href="#/2026-10-30">2026-10-30</a> · 厂商产品发布</strong><p>Docebo 发布 Knowledge 和 Agents，把企业知识检索与课程、练习和工作流连接起来。 <a href="https://www.docebo.com/company/newsroom/docebo-expands-workforce-readiness-platform-with-launch-of-knowledge-and-agents/">Docebo 发布稿 ↗</a></p><p class="matrix-muted">可验证厂商做了什么，不能验证客户会重复使用或扩购。 <em>D01 · 产品信号</em></p></li>
 <li id="matrix-S003"><strong>S003 · <a href="#/2026-11-06">2026-11-06</a> · 厂商产品发布</strong><p>周报记录销售流程和 AI 角色演练的连接，提供了较具体的岗位场景。 <a href="https://prtimes.jp/main/html/rd/p/000000513.000030192.html">ExaWizards 发布稿 ↗</a></p><p class="matrix-muted">不代表独立岗位表现或长期效果已获验证。 <em>D01 · 第二个产品信号，待真实使用证据</em></p></li>
@@ -193,24 +245,36 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <li id="matrix-S007"><strong>S007 · <a href="#/2026-12-04">2026-12-04</a> · 厂商委托调查</strong><p>Akkodis 调查提示部分员工的 AI 使用与实操支持不同步。 <a href="https://www.akkodis.com/en/newsroom/press-releases/enterprises-are-not-engineered-for-next-wave-ai-akkodis-report-finds">Akkodis 调查发布稿 ↗</a></p><p class="matrix-muted">能说明样本里的支持缺口，不能推断哪个产品入口已有效或买方愿意付费。 <em>观察池 · 需求背景，不给方向升阶</em></p></li>
 <li id="matrix-S008T"><strong>S008T · <a href="#/2026-12-11">2026-12-11</a> · 预印本 · 模拟评估</strong><p>Tutor 研究用可退出的模拟学员检验引导效果和参与。 <a href="https://arxiv.org/abs/2612.14193">Tutor 预印本 ↗</a></p><p class="matrix-muted">不是企业员工真实迁移，也没有买方采购证据。 <em>D02 · 验证方法线索，不是购买理由</em></p></li>
 <li id="matrix-S008A"><strong>S008A · <a href="#/2026-12-11">2026-12-11</a> · Workshop 论文 · 受控实验</strong><p>IBM 针对两类 Agent 技能发现，最终数值通过的实验中仍可能出现工作流检查失败。 <a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></p><p class="matrix-muted">不是线上故障率，也不能推出 L&amp;D 为 Agent 评测单独购买工具。 <em>横向质量规则 · 不作为独立战略方向</em></p></li>
-</ul></details>
-<details><summary>原来三条怎么归位</summary><dl>
+</ul></section>
+<section id="matrix-why" data-peek-title="原来三条怎么归位" hidden><dl>
 <dt>Agent 过程评测 → 横向质量规则</dt><dd>它回答功能上线怎么验收。除非发现不同买方为评测单独采购，或它形成独立的交付市场，否则不立方向。</dd>
 <dt>岗位训练与迁移 → D02 的验证方法</dt><dd>无 AI 的复测回答培训有没有用；方向是业务方是否拿这些证据来验收、扩展或续约。</dd>
 <dt>内容生产与人工审核 → D03 的流程试点</dt><dd>编辑审核本来就存在；真正值得观察的是，客户是否把定期更新、版本和审核责任变成持续经营的内容服务。</dd>
-</dl></details>
-<details id="matrix-intake"><summary>新内容怎么进矩阵</summary>
+</dl></section>
+<section id="matrix-intake" data-peek-title="新内容怎么进矩阵" hidden>
 <p class="intake-template">日期 / 周报期次 | 原始来源 | 发生了什么 | 证据类型 | 能证明 / 不能证明 | 主方向 Dxx 或观察池 | 对预测的影响 | 下次验证动作</p><dl>
 <dt>Signal · 先录事实</dt><dd>同一家公司或同一研究的转载只算一条。能关联就挂一个主方向，不能关联先入观察池，不为凑方向硬套。</dd>
 <dt>Insight · 解释为什么</dt><dd>写出旧做法、推动变化的机制、受影响的人，以及对产品或购买决策的影响。没有新解释就不写新的 insight。</dd>
 <dt>Forecast · 写验收条件</dt><dd>定义时间窗、范围、会观察到的行为和反例。记录增强、维持、减弱或推翻；厂商发布不当成效果或付费证据。</dd>
 <dt>新方向 · 有门槛</dt><dd>只有它会改变入口、交付或买方决策，而且有两个独立信号、至少一个真实使用或买方行为证据，才升为候选新方向。否则留在观察池或试点。</dd>
-</dl><p><strong>示例：</strong>若读到「某 LMS 新增 AI 出题」，先录厂商发布：它只证明有出题功能。除非材料进一步显示源文档改动能定位并更新旧题，否则不改变 D03 的判断。</p></details>
+</dl><p><strong>示例：</strong>若读到「某 LMS 新增 AI 出题」，先录厂商发布：它只证明有出题功能。除非材料进一步显示源文档改动能定位并更新旧题，否则不改变 D03 的判断。</p></section>
 </div>
+<section id="peek-D01" data-peek-title="学习从课程入口走到工作现场" data-peek-wide="false" hidden><p>员工不是等排课才学，而是在一笔商机、一张工单或一次新操作出现时，直接得到相关的指导与短练习。学习平台仍保留记录，前台入口不必是课程页。</p><dl class="popup-fields"><dt>已有证据与缺口</dt><dd>已看到产品入口发生变化；缺少真实员工持续回访、表现改善和跨客户复用的证据。<div><button class="peek-trigger " type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button>　<button class="peek-trigger " type="button" data-peek="peek-signal-S002" aria-controls="info-pop" aria-expanded="false">10/30</button>　<button class="peek-trigger " type="button" data-peek="peek-signal-S003" aria-controls="info-pop" aria-expanded="false">11/06</button></div></dd><dt>2027 Q2 · 什么会发生</dt><dd>在销售新人等少数岗位，会先出现由业务事件触发、可在日常工作中重复使用的学习入口；不会先替换整套 LMS。</dd><dt>如何验证</dt><dd>至少两个独立试点，在不靠培训打卡要求时仍重复使用；和原课程入口相比，任务完成或所需支持有改善。</dd><dt>何时改判</dt><dd>如果仅在培训启动周被用过，或接每个客户都要做大量定制，则保留为特定场景，不押通用入口。</dd><dt>产品下一步</dt><dd>先做销售或客服的一种高频任务：事件触发短练习，结果回到现有学习记录。先验证入口，不先重建平台。</dd></dl></section>
+<section id="peek-D02" data-peek-title="培训交付从完成率走向能力证据" data-peek-wide="false" hidden><p>完成率告诉培训部门有多少人学过，却不能告诉业务主管谁能独立做事。如果后者开始用岗位表现验收，供应商交付的就不只是课程与席位，还要交能复测的能力证据。</p><dl class="popup-fields"><dt>已有证据与缺口</dt><dd>有方法和研究线索；还没有足够证据表明真实企业把这类结果写进采购或续约，更不能据此预测按效果付费。<div><button class="peek-trigger " type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button>　<button class="peek-trigger " type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button>　<button class="peek-trigger " type="button" data-peek="peek-signal-S006" aria-controls="info-pop" aria-expanded="false">11/27</button>　<button class="peek-trigger " type="button" data-peek="peek-signal-S008T" aria-controls="info-pop" aria-expanded="false">12/11</button></div></dd><dt>2027 Q3 · 什么会发生</dt><dd>部分有明确岗位标准的训练项目会把独立表现写入验收，与完成率并存；短期先改变验收，还不能断言改变收费方式。</dd><dt>如何验证</dt><dd>看到至少两家独立买方把无辅助任务或主管观察写入正式试点、招采或续约条件，并实际据此决定是否扩展。</dd><dt>何时改判</dt><dd>如果业务方赞成测量，却从不据此作决策，先把能力报告作为服务增项，不把它当主购买理由。</dd><dt>产品下一步</dt><dd>先拿同一岗位的两份验收方案做客户访谈：一份按完成率，一份带独立任务证据。问谁签字、结果差了会不会影响扩展。</dd></dl></section>
+<section id="peek-D03" data-peek-title="课程生产从一次性交付走向持续更新" data-peek-wide="false" hidden><p>制度和业务流程一变，已经发布的课程也要跟着变。价值不只在更快生成草稿，而在能不能从源文件找齐受影响的课程，审完之后改对版本。</p><dl class="popup-fields"><dt>已有证据与缺口</dt><dd>已有创作能力嵌入学习平台的例子；尚无足够证据证明自动定位旧内容、持续审阅和换版能省下总工时。<div><button class="peek-trigger " type="button" data-peek="peek-signal-S005" aria-controls="info-pop" aria-expanded="false">11/20</button>　<button class="peek-trigger " type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button></div></dd><dt>2027 Q2 · 什么会发生</dt><dd>在制度更新频繁的课程里，先行客户会先把“源变更 → 找到受影响内容 → 人审 → 重发”接起来，而不只买更快的生成入口。</dd><dt>如何验证</dt><dd>至少两轮真实制度更新能追溯到来源和审批人，漏改和重大错误不增，含人工审核的总工时下降；再看是否有持续使用意愿。</dd><dt>何时改判</dt><dd>如果重做一遍仍比维护映射更快，或作者没有源文档权限，就把能力留在辅助起草，不承诺持续更新。</dd><dt>产品下一步</dt><dd>先接一个更新频繁、有明确负责人的制度源和一组课程。用变更命中率、漏改与审核工时决定是否做成平台能力。</dd></dl></section>
+<section id="peek-signal-S001" data-peek-title="2026-10-22 · 厂商发布＋周报分析" data-peek-wide="false" hidden><p>Workday 把工作拆成任务，并与技能和学习关联；周报据此把真实岗位任务作为训练验证单位。</p><p>平台的产品架构和编辑建议都不等于用户使用或买方采购。</p><p><a href="#/2026-10-22">看当期周报</a> · <a href="https://newsroom.workday.com/2026-10-13-Workday-Introduces-Work-Intelligence-to-Help-Customers-Design-Work-for-AI">Workday 发布稿 ↗</a></p></section>
+<section id="peek-signal-S002" data-peek-title="2026-10-30 · 厂商产品发布" data-peek-wide="false" hidden><p>Docebo 发布 Knowledge 和 Agents，把企业知识检索与课程、练习和工作流连接起来。</p><p>可验证厂商做了什么，不能验证客户会重复使用或扩购。</p><p><a href="#/2026-10-30">看当期周报</a> · <a href="https://www.docebo.com/company/newsroom/docebo-expands-workforce-readiness-platform-with-launch-of-knowledge-and-agents/">Docebo 发布稿 ↗</a></p></section>
+<section id="peek-signal-S003" data-peek-title="2026-11-06 · 厂商产品发布" data-peek-wide="false" hidden><p>周报记录销售流程和 AI 角色演练的连接，提供了较具体的岗位场景。</p><p>不代表独立岗位表现或长期效果已获验证。</p><p><a href="#/2026-11-06">看当期周报</a> · <a href="https://prtimes.jp/main/html/rd/p/000000513.000030192.html">ExaWizards 发布稿 ↗</a></p></section>
+<section id="peek-signal-S004" data-peek-title="2026-11-13 · 从业案例与观点" data-peek-wide="false" hidden><p>周报记录可复用训练交付、可验证判断力和业务价值的设计方法。</p><p>提供设计线索，没有可复核的采购条款或成本对照。</p><p><a href="#/2026-11-13">看当期周报</a> · <a href="https://trainingindustry.com/articles/content-development/forward-deployed-learning-design-for-changing-training-needs/">学习设计实践 ↗</a></p></section>
+<section id="peek-signal-S005" data-peek-title="2026-11-20 · 产品目录与厂商发布" data-peek-wide="false" hidden><p>Coassemble 可在 Moodle 内从文档起草课程，发布后的学习记录回到 Moodle。</p><p>集成证明创作可以嵌入平台，不证明变更同步、人工审核或持续维护已跑通。</p><p><a href="#/2026-11-20">看当期周报</a> · <a href="https://marketplace.moodle.com/plugins/mod_coassemble">Moodle 产品目录 ↗</a></p></section>
+<section id="peek-signal-S006" data-peek-title="2026-11-27 · 工程案例与周报推演" data-peek-wide="false" hidden><p>Uber 分享共享 Agent 技能的测试与维护；周报另建议把 AI 辅助练习与人员独立作答分开。</p><p>工程经验来自单家公司；人员复测是编辑方案，不是训练效果。</p><p><a href="#/2026-11-27">看当期周报</a> · <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/">Uber 工程博客 ↗</a></p></section>
+<section id="peek-signal-S007" data-peek-title="2026-12-04 · 厂商委托调查" data-peek-wide="false" hidden><p>Akkodis 调查提示部分员工的 AI 使用与实操支持不同步。</p><p>能说明样本里的支持缺口，不能推断哪个产品入口已有效或买方愿意付费。</p><p><a href="#/2026-12-04">看当期周报</a> · <a href="https://www.akkodis.com/en/newsroom/press-releases/enterprises-are-not-engineered-for-next-wave-ai-akkodis-report-finds">Akkodis 调查发布稿 ↗</a></p></section>
+<section id="peek-signal-S008T" data-peek-title="2026-12-11 · 预印本 · 模拟评估" data-peek-wide="false" hidden><p>Tutor 研究用可退出的模拟学员检验引导效果和参与。</p><p>不是企业员工真实迁移，也没有买方采购证据。</p><p><a href="#/2026-12-11">看当期周报</a> · <a href="https://arxiv.org/abs/2612.14193">Tutor 预印本 ↗</a></p></section>
+<section id="peek-signal-S008A" data-peek-title="2026-12-11 · Workshop 论文 · 受控实验" data-peek-wide="false" hidden><p>IBM 针对两类 Agent 技能发现，最终数值通过的实验中仍可能出现工作流检查失败。</p><p>不是线上故障率，也不能推出 L&amp;D 为 Agent 评测单独购买工具。</p><p><a href="#/2026-12-11">看当期周报</a> · <a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></p></section>
 </section>
 <!-- DIRECTION-MATRIX:END -->
-<details class="trial-archive" id="trialArchive"><summary>查看原试点曲线</summary>
-<section class="forecast" id="forecast" aria-labelledby="forecastTitle">
+<div class="trial-archive" id="trialArchive" hidden>
+<section class="forecast" id="trialChart" aria-labelledby="forecastTitle">
 <div class="sectionhead"><h2 id="forecastTitle">三条验证路径</h2><span class="eyebrow">更新于 2026.12.16 · 基于 VOL. 001–008</span></div>
 <div id="staticForecast" class="static-forecast"><details open><summary>Agent 过程评测</summary>
 <div class="chart" role="region" tabindex="0" aria-label="Agent 过程评测曲线"><svg viewBox="0 0 624 250" role="img" aria-label="Agent 过程评测：左侧回看已见证据，右侧是条件性预测。也可用下方按钮选择。"><rect class="future" x="448" y="28" width="161" height="190"/><text x="466" y="44">未来 · 待验证</text><line class="grid" x1="85" x2="600" y1="206" y2="206"/><text x="10" y="210">出现信号</text><line class="grid" x1="85" x2="600" y1="156" y2="156"/><text x="10" y="160">方法验证</text><line class="grid" x1="85" x2="600" y1="106" y2="106"/><text x="10" y="110">流程试点</text><line class="grid" x1="85" x2="600" y1="56" y2="56"/><text x="10" y="60">纳入验收</text><path class="actual" d="M133 206 L317 156 L363 156 L409 156"/><path class="prediction" d="M409 156 L503 106 L580 56"/><circle cx="133" cy="206" r="5"></circle><circle cx="317" cy="156" r="5"></circle><circle cx="363" cy="156" r="5"></circle><circle cx="409" cy="156" r="5"></circle><circle cx="503" cy="106" r="6"></circle><circle cx="580" cy="56" r="6"></circle><text text-anchor="middle" x="87" y="234">001</text><text text-anchor="middle" x="133" y="234">002</text><text text-anchor="middle" x="179" y="234">003</text><text text-anchor="middle" x="225" y="234">004</text><text text-anchor="middle" x="271" y="234">005</text><text text-anchor="middle" x="317" y="234">006</text><text text-anchor="middle" x="363" y="234">007</text><text text-anchor="middle" x="409" y="234">008</text><text text-anchor="middle" x="503" y="234">27 Q1</text><text text-anchor="middle" x="580" y="234">27 Q2</text></svg></div>
@@ -297,7 +361,7 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 </section><div class="evidence" id="evidence" aria-live="polite" hidden></div><footer class="outlook-footer"><a id="outlookReadMore" href="#insight-0">看验证案例 ↗</a></footer></div></div>
 <p class="model-note">实线回看往期证据，虚线是条件性预测。纵轴是进展阶段，不是概率；横轴间距不代表时间长短。</p>
 </section>
-</details>
+</div>
 <div class="layout">
 <div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2></header>
 <section id="fullBrief" aria-label="本期完整版">
@@ -310,47 +374,8 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <li><strong>Explore · 企业规模化卡在运营，不只卡在模型</strong><p>HPE 调查里，近九成受访组织有正式 AI 战略，约一半将其与明确的企业运营模式相连；Gartner 另一样本中，35% 仍仅在少数生产环节使用 AI。两个样本不可合并，也不能证明因果。商业上先验证客户是否愿为能交付验收证据的试点付费，再考虑规模定价。<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">HPE</a> · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">Gartner</a></p></li>
 </ol>
 <p><strong>本期建议：</strong>选一个低风险、有复核记录的流程，先比较只看答案和加查步骤的差别。再选一个常见岗位任务，让学员练习后一周独立做新题。前一个试点看多抓了多少真问题，后一个看学员离开 AI 后能不能完成。</p>
-<details class="brief-details"><summary>研发详读 <span>5 个方向 · 可执行试点</span></summary>
-<p class="brief-key">证据评分为编辑判断，1–5 分，依次是可信度／相关性／新颖性／可行动性，不代表预测概率。B＝有明确方法或样本，但外推有限；C＝模拟或间接证据，需实测。</p>
-<div class="brief-pane">
-<h4>01 · 学习科学与 AI Tutor</h4>
-<p class="brief-key"><a href="https://arxiv.org/abs/2612.14193">12 月 9 日 · Li 等，预印本</a> · C · 3／5／4／5</p>
-<p><strong>入选理由：</strong>研究把“学员会退出”纳入模拟，指出答题指导和参与率可能相互牵制；公开结果不是实际岗位迁移。</p>
-<p><strong>验证：</strong>同一岗位情境随机分配“直接提示”或“先追问、再逐级给提示”，统一时长和评分标准。记录独立完成率、在哪一步退出、每次练习的提示数；盲评一周后无 AI 的新题。需要可复用题库和双人评分；若点击或对话变多但复测不升，不推广。</p>
-</div>
-<div class="brief-pane">
-<h4>02 · 企业 L&amp;D 商业战略</h4>
-<p class="brief-key"><a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">12 月 9 日 · HPE 委托调查，2,450 名 IT 决策者</a> · B · 3／4／3／4</p>
-<p><strong>入选理由：</strong>调查显示战略、运营责任和价值追踪并不同步，值得检验客户要买的是功能、可交付的结果，还是两者都要。</p>
-<p><strong>验证：</strong>用相同培训场景向 5 家客户访谈两份概念报价：按席位与按“试点＋验收报告”。记录谁是预算负责人、是否愿进付费试点、可接受的客户与实施工时；问清续约需要的证据。访谈为意向，不计入收入，不从小样本外推价格。</p>
-</div>
-<div class="brief-pane">
-<h4>03 · AI-native 产品迭代</h4>
-<p class="brief-key"><a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">12 月 6 日 · IBM Research，NeurIPS Workshop 技术实验</a> · B · 4／5／4／5</p>
-<p><strong>入选理由：</strong>用工具选择、参数、顺序等规则补足结果评分，有现成的回归测试思路，但还未证明长期线上效果。</p>
-<p><strong>验证：</strong>建一套 20 条脱敏回归用例，覆盖正常、证据冲突、缺失证据与越权拒绝，给同一批结果分别跑“只看结果”和“结果＋过程”，由人工判定新增报警是否值得处理。记录有效新增检出、误报与复核分钟数；日志仅保留必要字段。无复现价值的检查不设为发布门槛。</p>
-</div>
-<div class="brief-pane">
-<h4>04 · Agent 与组织工作变革</h4>
-<p class="brief-key"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">12 月 8 日 · Gartner，298 名 I&amp;O／AI 负责人调查</a> · B · 3／4／3／4</p>
-<p><strong>入选理由：</strong>I&amp;O 样本提示试点之后的责任、授权和人工接管是独立问题；并非培训部门的采用率。</p>
-<p><strong>验证：</strong>用一条低风险工单模拟“仅建议”和“生成待确认草稿”两种授权模式。标明谁批准、谁接管、如何撤回；记接管率、未归属异常、复核耗时。没有授权或留痕就不允许真实写入；先让运营负责人确认责任分工。</p>
-</div>
-<div class="brief-pane">
-<h4>05 · 训练效果与技能评价</h4>
-<p class="brief-key"><a href="https://arxiv.org/abs/2612.14193">12 月 9 日 · Li 等，预印本；迁移方案为本刊推演</a> · C · 3／5／3／5</p>
-<p><strong>入选理由：</strong>辅导时的表现不等于独立操作。训练成绩需要区分即时正确、延迟独立和换场景迁移。</p>
-<p><strong>验证：</strong>预先写清关键动作和失误分级，用等难度的不同题做前测、即时测和 7 天复测，另设一题换了条件的场景。以无提示完成率为主指标，记录评分一致性与失访人数。依赖业务专家审题；若仅即时分数上升，将结果标为练习收益，不称岗位迁移。</p>
-</div>
-</details>
-<details class="brief-details"><summary>预测复核 <span>12 月 11 日期 · 建立基线</span></summary>
-<p class="brief-key">12 月 16 日补录。这里只记证据如何影响判断；没有试点结果就不把曲线往上抬。</p>
-<ul>
-<li><strong>Agent 过程评测 · 依据增强，不升阶：</strong>IBM 提供方法证据。2027 Q1 用本地对照查新增有效检出和复核成本；若新增报警大多无业务意义，不纳入验收。</li>
-<li><strong>岗位训练与迁移 · 维持：</strong>Tutor 预印本支持试验教学策略，未证明真实员工迁移。2027 Q1 看一周后的无提示新题；只改善参与度不升阶。</li>
-<li><strong>内容生产与人工审核 · 维持：</strong>本期未找到可直接更新该预测的证据。2027 Q2 再看人审后的可发布率、重大错误和净节省工时；速度提升但质量或净工时不改善则下修。</li>
-</ul>
-</details>
+<button class="peek-trigger article-peek" type="button" data-peek="brief-tech" aria-controls="info-pop" aria-expanded="false">研发详读 ↗</button>
+<button class="peek-trigger article-peek" type="button" data-peek="brief-review" aria-controls="info-pop" aria-expanded="false">本期预测复核 ↗</button>
 
 </section>
 <h3 id="originalLabel" hidden>原刊 · 本周速览</h3>
@@ -394,7 +419,11 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <li><strong>Explore · 企业规模化卡在运营，不只卡在模型</strong><p>HPE 调查里，近九成受访组织有正式 AI 战略，约一半将其与明确的企业运营模式相连；Gartner 另一样本中，35% 仍仅在少数生产环节使用 AI。两个样本不可合并，也不能证明因果。商业上先验证客户是否愿为能交付验收证据的试点付费，再考虑规模定价。<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">HPE</a> · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">Gartner</a></p></li>
 </ol>
 <p><strong>本期建议：</strong>选一个低风险、有复核记录的流程，先比较只看答案和加查步骤的差别。再选一个常见岗位任务，让学员练习后一周独立做新题。前一个试点看多抓了多少真问题，后一个看学员离开 AI 后能不能完成。</p>
-<details class="brief-details"><summary>研发详读 <span>5 个方向 · 可执行试点</span></summary>
+<button class="peek-trigger article-peek" type="button" data-peek="brief-tech" aria-controls="info-pop" aria-expanded="false">研发详读 ↗</button>
+<button class="peek-trigger article-peek" type="button" data-peek="brief-review" aria-controls="info-pop" aria-expanded="false">本期预测复核 ↗</button>
+
+</template>
+<section id="brief-tech" data-peek-title="研发详读" hidden>
 <p class="brief-key">证据评分为编辑判断，1–5 分，依次是可信度／相关性／新颖性／可行动性，不代表预测概率。B＝有明确方法或样本，但外推有限；C＝模拟或间接证据，需实测。</p>
 <div class="brief-pane">
 <h4>01 · 学习科学与 AI Tutor</h4>
@@ -426,17 +455,15 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <p><strong>入选理由：</strong>辅导时的表现不等于独立操作。训练成绩需要区分即时正确、延迟独立和换场景迁移。</p>
 <p><strong>验证：</strong>预先写清关键动作和失误分级，用等难度的不同题做前测、即时测和 7 天复测，另设一题换了条件的场景。以无提示完成率为主指标，记录评分一致性与失访人数。依赖业务专家审题；若仅即时分数上升，将结果标为练习收益，不称岗位迁移。</p>
 </div>
-</details>
-<details class="brief-details"><summary>预测复核 <span>12 月 11 日期 · 建立基线</span></summary>
+</section><section id="brief-review" data-peek-title="本期预测复核" hidden>
 <p class="brief-key">12 月 16 日补录。这里只记证据如何影响判断；没有试点结果就不把曲线往上抬。</p>
 <ul>
 <li><strong>Agent 过程评测 · 依据增强，不升阶：</strong>IBM 提供方法证据。2027 Q1 用本地对照查新增有效检出和复核成本；若新增报警大多无业务意义，不纳入验收。</li>
 <li><strong>岗位训练与迁移 · 维持：</strong>Tutor 预印本支持试验教学策略，未证明真实员工迁移。2027 Q1 看一周后的无提示新题；只改善参与度不升阶。</li>
 <li><strong>内容生产与人工审核 · 维持：</strong>本期未找到可直接更新该预测的证据。2027 Q2 再看人审后的可发布率、重大错误和净节省工时；速度提升但质量或净工时不改善则下修。</li>
 </ul>
-</details>
-
-</template>
+</section><div id="info-pop" class="info-pop" role="dialog" aria-labelledby="info-pop-title" hidden>
+<header><h2 id="info-pop-title"></h2><button type="button" id="info-pop-close" aria-label="关闭浮窗">×</button></header><div id="info-pop-body"></div></div>
 <script>
 'use strict';
 (function(){
@@ -873,23 +900,109 @@ window.addEventListener('resize',queueNav,{passive:true});
 for(const link of headerLinks)link.addEventListener('click',()=>markNav(link.dataset.topNav));
 queueNav();
 
-const oldTrial=$('trialArchive');
-function openMatrixAnchor(){
- const key=location.hash;
- if(key==='#forecast'){
-  oldTrial.open=true;oldTrial.scrollIntoView({block:'start'});
- }
- if(/^#matrix-D[0-9]{2}$/.test(key)){
-  $('matrix-full').open=true;
-  document.getElementById(key.slice(1))?.scrollIntoView({block:'start'});
- }
- if(/^#matrix-S[0-9]{3}[A-Z]?$/.test(key)){
-  $('matrix-evidence').open=true;
-  document.getElementById(key.slice(1))?.scrollIntoView({block:'start'});
- }
- if(key==='#matrix-intake')$('matrix-intake').open=true;
+
+const infoPop=$('info-pop'),infoBody=$('info-pop-body'),infoClose=$('info-pop-close');
+let peekAnchor=null, peekKey='', peekTimer=0, peekFocused=false;
+function placePeek(){
+ if(infoPop.hidden)return;
+ const compact=window.innerWidth<=640;
+ infoPop.dataset.mobile=String(compact);
+ if(compact)return;
+ const a=peekAnchor.getBoundingClientRect(), b=infoPop.getBoundingClientRect(), margin=14;
+ const left=Math.max(margin,Math.min(a.left,window.innerWidth-b.width-margin));
+ const low=a.bottom+7, high=a.top-b.height-7;
+ const top=low+b.height<=window.innerHeight-margin?low:high>=margin?high:Math.max(margin,window.innerHeight-b.height-margin);
+ infoPop.style.left=left+'px';infoPop.style.top=top+'px';
 }
-openMatrixAnchor();window.addEventListener('hashchange',openMatrixAnchor);
+function showPeek(key,target,focus=false){
+ const area=$(key);if(!area?.dataset.peekTitle||!target)return;
+ const anchor=infoPop.contains(target)?peekAnchor:target;if(!anchor)return;
+ clearTimeout(peekTimer);
+ if(peekAnchor&&peekAnchor!==anchor)peekAnchor.setAttribute('aria-expanded','false');
+ const same=peekKey===key&&peekAnchor===anchor&&!infoPop.hidden;
+ peekAnchor=anchor;peekKey=key;peekFocused=focus||peekFocused&&same;
+ if(!same){
+  $('info-pop-title').textContent=area.dataset.peekTitle;
+  infoBody.replaceChildren(...Array.from(area.childNodes).map(n=>n.cloneNode(true)));
+  infoBody.querySelectorAll('[id^="matrix-"]').forEach(node=>node.removeAttribute('id'));
+  infoBody.scrollTop=0;
+ }
+ anchor.setAttribute('aria-expanded','true');infoPop.dataset.wide=area.dataset.peekWide||'false';
+ infoPop.hidden=false;placePeek();
+ if(focus)infoClose.focus({preventScroll:true});
+}
+function closePeek(restore=false){
+ clearTimeout(peekTimer);const previous=peekAnchor;
+ previous?.setAttribute('aria-expanded','false');infoPop.hidden=true;peekAnchor=null;peekKey='';peekFocused=false;
+ if(restore)previous?.focus({preventScroll:true});
+}
+function laterClose(){
+ clearTimeout(peekTimer);
+ if(!peekFocused)peekTimer=setTimeout(()=>closePeek(),280);
+}
+const peekTarget=t=>t?.closest?.('[data-peek]');
+document.addEventListener('pointerover',event=>{
+ if(event.pointerType!=='mouse'||window.innerWidth<=640)return;
+ if(infoPop.contains(event.target)){clearTimeout(peekTimer);return;}
+ const target=peekTarget(event.target);
+ if(target&&target!==peekTarget(event.relatedTarget))showPeek(target.dataset.peek,target);
+});
+document.addEventListener('pointerout',event=>{
+ if(event.pointerType!=='mouse'||window.innerWidth<=640||infoPop.hidden)return;
+ if(infoPop.contains(event.relatedTarget)||peekTarget(event.relatedTarget)===peekAnchor)return;
+ if(infoPop.contains(event.target)||peekTarget(event.target)===peekAnchor)laterClose();
+});
+document.addEventListener('pointerdown',event=>{
+ if(!infoPop.hidden&&!infoPop.contains(event.target)&&!peekTarget(event.target))closePeek();
+});
+document.addEventListener('click',event=>{
+ const trend=event.target.closest('[data-trend]');
+ if(trend){
+  closePeek();
+  const id=trend.dataset.trend;
+  document.querySelectorAll('[data-trend]').forEach(b=>b.setAttribute('aria-pressed',String(b===trend)));
+  document.querySelectorAll('.trend-panel').forEach(p=>p.hidden=p.id!=='trend-'+id);
+  return;
+ }
+ const target=peekTarget(event.target);
+ if(target){
+  event.preventDefault();showPeek(target.dataset.peek,target,event.detail===0);return;
+ }
+ const legacy=event.target.closest('a[href^="#matrix-S"]');
+ if(legacy){
+  event.preventDefault();showPeek('peek-signal-'+legacy.hash.slice('#matrix-'.length),legacy,event.detail===0);return;
+ }
+ if(infoPop.contains(event.target)&&event.target.closest('a'))closePeek();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!infoPop.hidden){event.preventDefault();closePeek(peekFocused);return;}
+ const target=peekTarget(event.target);
+ if(target&&target.tagName.toLowerCase()!=='button'&&['Enter',' '].includes(event.key)){
+  event.preventDefault();showPeek(target.dataset.peek,target,true);
+ }
+});
+infoClose.addEventListener('click',()=>closePeek(true));
+window.addEventListener('resize',placePeek,{passive:true});
+window.addEventListener('scroll',()=>{
+ if(!infoPop.hidden&&!infoPop.matches(':hover')&&window.innerWidth>640&&!peekFocused)closePeek();
+},{passive:true});
+function matrixHash(){
+ const key=location.hash;
+ if(key==='#trialChart'){
+  $('trialArchive').hidden=false;$('trialChart').scrollIntoView({block:'start'});
+ }else if(/^#matrix-D[0-9]{2}$/.test(key)){
+  const id='peek-'+key.slice('#matrix-'.length);
+  const anchor=document.querySelector('.visual-directions [data-peek="'+id+'"]');
+  if(anchor)showPeek(id,anchor);
+ }else if(/^#matrix-S[0-9]{3}[A-Z]?$/.test(key)){
+  const anchor=document.querySelector('.matrix-tools [data-peek="matrix-evidence"]');
+  if(anchor)showPeek('peek-signal-'+key.slice('#matrix-'.length),anchor);
+ }else if(key==='#matrix-intake'){
+  const anchor=document.querySelector('.matrix-tools [data-peek="matrix-intake"]');
+  if(anchor)showPeek('matrix-intake',anchor);
+ }
+}
+matrixHash();window.addEventListener('hashchange',matrixHash);
 const issueHash=slug=>'#/'+slug;
 function showEvidence(track,idx) {
  const p=track.points[idx], [x,stage,title,desc,url]=p;
