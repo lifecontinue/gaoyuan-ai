@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Keep shared work and weekly links out of crawler discovery.
+# These exclusions are not access controls.
+Disallow: /work$
+Disallow: /work/
+Disallow: /survey-evaluation$
+Disallow: /survey-evaluation/
+Disallow: /intro$
+Disallow: /intro/
+Disallow: /weekly$
+Disallow: /weekly/
+Disallow: /content/weekly$
+Disallow: /content/weekly/
+
+Sitemap: https://www.gaoyuan-ai.xyz/sitemap.xml

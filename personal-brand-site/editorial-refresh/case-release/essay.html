@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Essay · Yuan Gao</title>
+  <meta name="description" content="高源的 AI 产品写作与长文反思。按主题查找文章，或搜索标题、摘要和标签。" />
+  <link rel="canonical" href="https://www.gaoyuan-ai.xyz/essay.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Essay · Yuan Gao" />
+  <meta property="og:description" content="A three-column agent-style reading surface for Yuan Gao: navigation on the left, assistant output in the center, and past experience on the right." />
+  <meta property="og:url" content="https://www.gaoyuan-ai.xyz/essay.html" />
+  <meta property="og:image" content="https://www.gaoyuan-ai.xyz/assets/img/room.png" />
+  <meta name="theme-color" content="#0e1014" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/essay.css" />
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three.module.min.js"
+    }
+  }
+  </script>
+<style id="gy-editorial-v1">
+/* GY editorial system · independently authored */
+:root{
+ --gy-ink:#242821;--gy-muted:#5e6256;--gy-paper:#f6f5ee;--gy-card:#fffdf8;
+ --gy-line:#d7d9cb;--gy-green:#405744;--gy-tint:#e8eee3;--gy-copper:#894a33;
+ --gy-serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+ --gy-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+ --gy-ease:cubic-bezier(.2,.72,.25,1);--gy-radius:12px;
+}
+
+.wr-sidebar .wr-brand__home{font-family:var(--gy-serif);letter-spacing:-.02em}
+.wr-nav button.wr-nav__item{border-inline-start:2px solid transparent;border-radius:7px;transition:background .18s var(--gy-ease),border-color .18s var(--gy-ease)}
+.wr-nav button.wr-nav__item:hover{background:rgba(119,150,115,.14)}
+.wr-nav button.wr-nav__item.is-active{border-inline-start-color:#8cab89;background:rgba(119,150,115,.2)}
+.wr-nav .wr-nav__dot{background:#8cab89}
+.wr-skill-download{border-radius:var(--gy-radius)}
+.wr-mainbar__eyebrow,.wr-skill-download__label{font-family:var(--gy-mono)}
+.ed-article-view h1,.ed-article-view h2{font-family:var(--gy-serif);text-wrap:pretty}
+a.gy-sibling{font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;color:inherit;opacity:.88}
+a.gy-sibling:hover{opacity:1}
+@media(prefers-reduced-motion:reduce){.wr-nav button.wr-nav__item{transition:none}}
+
+</style>
+<style id="gy-editorial-reference-v2">
+
+:root{
+ --gy-reading:#edf0f3;--gy-page:#f5f7fa;--gy-raised:#fff;
+ --gy-text:#222c36;--gy-text-alt:#53616d;--gy-divider:#d5dce3;
+ --gy-divider-quiet:#e4e9ee;--gy-link:#264f9b;--gy-link-soft:#e7eefb;
+ --gy-section-band:#e6ebf1;--gy-shadow:0 4px 13px #25364916;
+ --gy-shadow-float:0 14px 34px #25364923;
+ --gy-response:150ms cubic-bezier(.2,.8,.26,1);
+}
+
+body.wr-page{--wr-line:#cedbf01b;--wr-line-strong:#cedbf034}
+.wr-nav button.wr-nav__item.is-active{border-inline-start-color:#8fb4ff;background:#7b9dea29;color:#eef4ff}
+.wr-nav .wr-nav__dot{background:#a1baf2}
+.wr-nav button.wr-nav__item:is(:hover,:focus-visible){background:#7b9dea24}
+.wr-nav button.wr-nav__item:active{transform:scale(.985)}
+.wr-nav button.wr-nav__item:focus-visible{outline:2px solid #a1baf2;outline-offset:2px}
+.wr-mainbar__eyebrow{color:#b5c5df}
+@media(prefers-reduced-motion:reduce){.wr-nav button.wr-nav__item{transform:none}}
+
+</style>
+<style id="gy-article-directory">
+#gy-catalog[hidden],#gy-catalog-filters[hidden]{display:none!important}
+body[data-portfolio-view=catalog] .wr-chatbox,body[data-portfolio-view=other] #gy-catalog{display:none}
+#gy-catalog{padding:clamp(14px,3vw,28px) clamp(15px,3vw,30px)}
+#gy-catalog h1{font:650 clamp(26px,3vw,41px)/1.1 var(--gy-serif);margin:0 0 7px;color:#f0f3fc}
+.gy-cat-lede{font-size:14px;color:#b8c4da;margin:0 0 15px}
+#gy-catalog-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end}
+#gy-catalog-filters label{display:block;color:#c1cce0;font-size:12px}
+#gy-catalog-filters :is(input,select){display:block;margin-top:4px;min-height:44px;border-radius:8px;background:#202838;color:#eef2ff;border:1px solid #4b5b77;padding:6px 10px;font:inherit}
+#gy-catalog-filters input{width:100%}
+#gy-catalog-count{font-size:12px;color:#b8c4da;margin:11px 0 6px}
+#gy-catalog-list{list-style:none;margin:0;padding:0}
+#gy-catalog-list a{display:grid;gap:4px;padding:11px 9px;border-block-start:1px solid #ffffff1d;color:#eef2ff}
+#gy-catalog-list a:hover{background:#202c41;text-decoration:none}
+.gy-cat-meta{font-size:12px;color:#a5bce4;font-variant-numeric:tabular-nums}
+.gy-cat-summary{font-size:13px;line-height:1.55;color:#c3ccdc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gy-cat-guide{font-size:13px;color:#b9d0fc;display:inline-block;margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+#gy-catalog :is(a,input,select):focus-visible{outline:2px solid #b8ceff;outline-offset:2px}
+@media(min-width:981px){body[data-portfolio-view=catalog] .wr-main{max-height:100dvh;overflow-y:auto}}
+@media(max-width:980px){body[data-portfolio-view=catalog] .wr-sidebar-foot{display:none}}
+@media(max-width:450px){#gy-catalog-filters{grid-template-columns:minmax(0,1fr) 106px}}
+</style>
+<style>#gy-writing-notice{margin:0 0 1.2rem;padding:.9rem 1.1rem;border-inline-start:3px solid #365477;background:#ebf0f7;color:#26364b;line-height:1.55}#gy-writing-notice a{color:inherit;text-decoration:underline;text-underline-offset:.2em}</style>
+</head>
+<body class="wr-page wr-page--agent-shell" data-portfolio-view="catalog"><script>if(location.hash.startsWith("#/p/")||location.hash==="#/assistant")document.body.dataset.portfolioView="other";</script>
+  <div class="ed-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="ed-lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="ed-lightbox__close" type="button" aria-label="Close image">&times;</button>
+    <img src="" alt="" />
+  </div>
+  <canvas id="essay-bg" aria-hidden="true"></canvas>
+  <div class="wr-bg-pattern" aria-hidden="true"></div>
+  <div class="wr-app-shell">
+    <aside class="wr-sidebar" aria-label="Assistant navigation">
+      <div class="wr-sidebar-head">
+        <a class="wr-back" href="index.html" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <a class="wr-brand__home" href="index.html">Yuan Gao</a>
+      </div>
+
+      <nav class="wr-nav" aria-label="Primary sections">
+        <button class="wr-nav__item is-active" type="button" data-nav-home>
+          <span class="wr-nav__dot"></span>
+          <span>文章目录</span>
+        </button>
+        <button class="wr-nav__item" type="button" data-nav-section="ai-product-essays">
+          <span class="wr-nav__dot"></span>
+          <span>AI 产品</span>
+        </button>
+        <button class="wr-nav__item" type="button" data-nav-section="long-form-reflections">
+          <span class="wr-nav__dot"></span>
+          <span>长文与反思</span>
+        </button>
+      </nav>
+
+      <div class="wr-sidebar-foot">
+        <button class="wr-audio-toggle" id="audioToggle" aria-label="Toggle ambient audio" title="Ambient audio" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Ambient audio</span>
+        </button>
+
+        <div class="wr-skill-download">
+          <p class="wr-skill-download__label">Open-source toolkit</p>
+          <p class="wr-skill-download__desc">A downloadable skill that batch-exports your WeChat Official Account articles into Markdown, localized images, and a JSON index on your own site — with a guided 3-step workflow: collect &amp; verify your session, batch-export, then import &amp; report status.</p>
+          <a class="wr-skill-download__btn" href="assets/downloads/wechat-migrate-skill.zip" download aria-label="Download the WeChat migration skill package">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="M7 11l5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span>Download skill package</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="wr-main" aria-label="写作与文章正文">
+      <header class="wr-mainbar">
+        <div>
+          <p class="wr-mainbar__eyebrow">写作 / WRITING</p>
+        </div>
+        <a class="gy-sibling" href="/#casework">精选产品案例 ↗</a>
+      </header>
+
+      <p class="wr-status" data-writing-status hidden></p>
+
+<section id="gy-catalog" aria-labelledby="gy-catalog-title">
+<div id="gy-writing-notice" hidden role="status" tabindex="-1"><span></span> <a href="#/">查看文章目录</a></div>
+ <h1 id="gy-catalog-title">文章目录</h1>
+ <p class="gy-cat-lede">AI 产品实践与长文反思。可以按主题浏览，也可以直接搜一篇。</p>
+ <form id="gy-catalog-filters" role="search" hidden>
+  <label>关键词<input type="search" id="gy-catalog-query" placeholder="搜标题、摘要或标签" autocomplete="off"></label>
+  <label>主题<select id="gy-catalog-topic"><option value="">全部主题</option><option value="AI产品">AI 产品</option><option value="静夜思">长文与反思</option></select></label>
+ </form>
+ <p id="gy-catalog-count" role="status" aria-live="polite">37 篇文章</p>
+ <ul id="gy-catalog-list"><li><a href="#/p/2026-08-01-陪8岁孩子做游戏：Vibe-Coding-的家庭实践经验"><span class="gy-cat-meta">2026-08-01 · 长文与反思</span><strong>陪8岁孩子做游戏：Vibe Coding 的家庭实践经验</strong></a></li><li><a href="#/p/2026-07-31-从shadowing到AI接管-我们如何通过automation重塑组织架构和增效。"><span class="gy-cat-meta">2026-07-31 · 长文与反思</span><strong>从shadowing到AI接管: 我们如何通过automation重塑组织架构和增效。</strong></a></li><li><a href="#/p/2026-07-25-当界面开始消失：从OpenAI-Realtime到新一代-VoiceAI的实践与判断"><span class="gy-cat-meta">2026-07-25 · 长文与反思</span><strong>当界面开始消失：从OpenAI Realtime到新一代 VoiceAI的实践与判断</strong></a></li><li><a href="#/p/2026-07-24-Human-in-the-Loop-产品的构建复盘"><span class="gy-cat-meta">2026-07-24 · 长文与反思</span><strong>Human-in-the-Loop 产品的构建复盘</strong></a></li><li><a href="#/p/2026-07-23-会前笔记产品的开发全流程简述"><span class="gy-cat-meta">2026-07-23 · 长文与反思</span><strong>会前笔记产品的开发全流程简述</strong></a></li><li><a href="#/p/2026-07-20-从互联网+到-AI-浪潮的重复建设问题"><span class="gy-cat-meta">2026-07-20 · 长文与反思</span><strong>从&quot;互联网+&quot;到 AI 浪潮的重复建设问题</strong></a></li><li><a href="#/p/2026-07-18-与友人游寒山寺有感"><span class="gy-cat-meta">2026-07-18 · 长文与反思</span><strong>与友人游寒山寺有感</strong></a></li><li><a href="#/p/2026-07-13-企业探索AI转型的项目过程"><span class="gy-cat-meta">2026-07-13 · 长文与反思</span><strong>企业探索AI转型的项目过程</strong></a></li><li><a href="#/p/2026-03-30-AI时代，我的团队与工作模式的深度思考"><span class="gy-cat-meta">2026-03-30 · 长文与反思</span><strong>AI时代，我的团队与工作模式的深度思考</strong></a></li><li><a href="#/p/2026-03-25-我的Agent产品设计与反思"><span class="gy-cat-meta">2026-03-25 · 长文与反思</span><strong>我的Agent产品设计与反思</strong></a></li><li><a href="#/p/2026-02-09-两个月内完成4轮产品架构迭代"><span class="gy-cat-meta">2026-02-09 · 长文与反思</span><strong>两个月内完成4轮产品架构迭代</strong></a></li><li><a href="#/p/2026-01-09-对下一代AI产品形态的畅想"><span class="gy-cat-meta">2026-01-09 · 长文与反思</span><strong>对下一代AI产品形态的畅想</strong></a></li><li><a href="#/p/2026-01-06-Vibe-coding的阶段性反思"><span class="gy-cat-meta">2026-01-06 · 长文与反思</span><strong>Vibe coding的阶段性反思</strong></a></li><li><a href="#/p/2025-11-17-Minecontext作为个人copilot的产品分析"><span class="gy-cat-meta">2025-11-17 · 长文与反思</span><strong>Minecontext作为个人copilot的产品分析</strong></a></li><li><a href="#/p/2025-11-11-AI产品的新特性：从“场景化”到“泛目的性”"><span class="gy-cat-meta">2025-11-11 · 长文与反思</span><strong>AI产品的新特性：从“场景化”到“泛目的性”</strong></a></li><li><a href="#/p/2025-10-11-LLM时代的PM应该怎么做？"><span class="gy-cat-meta">2025-10-11 · 长文与反思</span><strong>LLM时代的PM应该怎么做？</strong></a></li><li><a href="#/p/2025-08-01-参观WAIC对产品的一些思考"><span class="gy-cat-meta">2025-08-01 · 长文与反思</span><strong>参观WAIC对产品的一些思考</strong></a></li><li><a href="#/p/2025-06-29-kira-learning的产品分析"><span class="gy-cat-meta">2025-06-29 · AI 产品</span><strong>kira learning的产品分析</strong></a></li><li><a href="#/p/2025-06-14-智能体系统的探索和开发实践"><span class="gy-cat-meta">2025-06-14 · 长文与反思</span><strong>智能体系统的探索和开发实践</strong></a></li><li><a href="#/p/2025-05-14-AI领域最近动态观察_25.5"><span class="gy-cat-meta">2025-05-14 · 长文与反思</span><strong>AI领域最近动态观察_25.5</strong></a></li><li><a href="#/p/2025-05-12-智慧教育动态管理系统（EDMS）"><span class="gy-cat-meta">2025-05-12 · 长文与反思</span><strong>智慧教育动态管理系统（EDMS）</strong></a></li><li><a href="#/p/2025-04-25-面试评分系统自研全景图"><span class="gy-cat-meta">2025-04-25 · 长文与反思</span><strong>面试评分系统自研全景图</strong></a></li><li><a href="#/p/2025-04-16-AI作业管理平台，从0~1全流程分享"><span class="gy-cat-meta">2025-04-16 · 长文与反思</span><strong>AI作业管理平台，从0~1全流程分享</strong></a></li><li><a href="#/p/2025-04-14-用AI拆解孩子作业后，发现提升学习效率的秘密！家长必看攻略"><span class="gy-cat-meta">2025-04-14 · AI 产品</span><strong>用AI拆解孩子作业后，发现提升学习效率的秘密！家长必看攻略</strong></a></li><li><a href="#/p/2025-04-01-基于三级模型的内容生产力策略"><span class="gy-cat-meta">2025-04-01 · AI 产品</span><strong>基于三级模型的内容生产力策略</strong></a></li><li><a href="#/p/2025-03-27-家校协作的边界探索及家庭内核分级模型"><span class="gy-cat-meta">2025-03-27 · AI 产品</span><strong>家校协作的边界探索及家庭内核分级模型</strong></a></li><li><a href="#/p/2025-03-21-使用Trae开发班级座位表管理功能"><span class="gy-cat-meta">2025-03-21 · 长文与反思</span><strong>使用Trae开发班级座位表管理功能</strong></a></li><li><a href="#/p/2025-03-14-AI时代的3个职业画像及发展路径"><span class="gy-cat-meta">2025-03-14 · AI 产品</span><strong>AI时代的3个职业画像及发展路径</strong></a></li><li><a href="#/p/2025-03-07-对manus的产品推广思考"><span class="gy-cat-meta">2025-03-07 · AI 产品</span><strong>对manus的产品推广思考</strong></a></li><li><a href="#/p/2025-03-02-针对AI提问质量的5个评价指标"><span class="gy-cat-meta">2025-03-02 · AI 产品</span><strong>针对AI提问质量的5个评价指标</strong></a></li><li><a href="#/p/2025-03-01-7岁女童霸凌的典型行为及解决方案"><span class="gy-cat-meta">2025-03-01 · AI 产品</span><strong>7岁女童霸凌的典型行为及解决方案</strong></a></li><li><a href="#/p/2025-02-24-女孩之间的霸凌是一座冰山"><span class="gy-cat-meta">2025-02-24 · AI 产品</span><strong>女孩之间的霸凌是一座冰山</strong></a></li><li><a href="#/p/2025-02-22-AI个人开发者操作参考"><span class="gy-cat-meta">2025-02-22 · AI 产品</span><strong>AI个人开发者操作参考</strong></a></li><li><a href="#/p/2025-02-15-为什么现在的年轻人普遍emo了"><span class="gy-cat-meta">2025-02-15 · AI 产品</span><strong>为什么现在的年轻人普遍emo了</strong></a></li><li><a href="#/p/2025-02-14-如何缓解AI时代的焦虑？"><span class="gy-cat-meta">2025-02-14 · AI 产品</span><strong>如何缓解AI时代的焦虑？</strong></a></li><li><a href="#/p/2025-02-07-AI时代家长期待的评价"><span class="gy-cat-meta">2025-02-07 · 长文与反思</span><strong>AI时代家长期待的评价</strong></a></li><li><a href="#/p/2025-01-26-如何搭建适合自己的AI体系"><span class="gy-cat-meta">2025-01-26 · AI 产品</span><strong>如何搭建适合自己的AI体系</strong></a></li></ul>
+ <a class="gy-cat-guide" href="#/assistant">看导览与写作工具 ↗</a>
+</section>
+      <section class="wr-chatbox" aria-label="Assistant stream">
+        <div class="wr-chat-scroll" data-chat-scroll>
+          <section class="wr-agent-stream" data-agent-stream aria-live="polite"></section>
+          <div class="wr-agent-typing" data-agent-typing hidden aria-hidden="true">
+            <span class="wr-agent-avatar wr-agent-avatar--mini" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+            </span>
+            <span class="wr-agent-typing__dots"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="ed-article-view" id="editorialView" hidden>
+        <article class="ed-hero" id="edHero"></article>
+        <div class="ed-body">
+          <div class="ed-body__content" id="edContent"></div>
+          <aside class="ed-toc" id="edToc" aria-label="Table of contents">
+            <p class="ed-toc__label">On this page</p>
+            <nav class="ed-toc__list" id="edTocList"></nav>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <aside class="wr-timeline" aria-label="Past experience timeline">
+      <header class="wr-timeline__head">
+        <p class="wr-timeline__eyebrow">Resume</p>
+        <h2 class="wr-timeline__title">Resume timeline</h2>
+        <p class="wr-timeline__desc">A concise timeline of professional experience.</p>
+      </header>
+      <div class="wr-timeline__track" data-experience-list></div>
+    </aside>
+  </div>
+
+  <script type="module" src="assets/js/essay-bg.js"></script>
+  <script type="module" id="gy-writing-module">
+import { initAudio } from '/assets/js/audio-ambience.js';
+import { renderEditorial } from '/assets/js/editorial-renderer.js';
+
+const POSTS_URL = 'assets/js/data/posts.json';
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const CATEGORY_COPY = {
+  'AI产品': {
+    key: 'ai-product-essays',
+    title: 'AI Product Essays',
+    description: 'Essays on agent interfaces, AI product design, productized model capabilities, and execution patterns that move from prototypes into systems.',
+  },
+  '静夜思': {
+    key: 'long-form-reflections',
+    title: 'Long-form Reflections',
+    description: 'Long-horizon reflections on work, education, family practice, AI-era thinking, and how systems reshape collaboration.',
+  },
+};
+
+const EXPERIENCE = [
+  {
+    time: '2025.06 - Present',
+    title: 'Crimson Education · AI Product Manager',
+    desc: 'Building AI-native workflows, voice scenarios, automation systems, and human-in-the-loop operating models.',
+  },
+  {
+    time: '2025.03 - 2025.05',
+    title: 'Enterprise AI Transformation Consulting · Advisor',
+    desc: 'Designed AI roadmaps across HR, finance, compliance, training, monitoring, and operational automation.',
+  },
+  {
+    time: '2024.08 - 2025.02',
+    title: 'Suzhou Keda · Product Manager',
+    desc: 'Designed public-sector RPA + LLM products and multimodal monitoring systems for safety and service delivery.',
+  },
+  {
+    time: '2022.09 - 2024.06',
+    title: 'Suzhou Jinruiyang · Product Manager',
+    desc: 'Led 0-1 interview scoring products and hardware-linked systems focused on scale, efficiency, and deployment.',
+  },
+  {
+    time: '2017.05 - 2022.09',
+    title: 'Shanghai Silaishi · Product Manager',
+    desc: 'Built an education platform serving 300K+ MAU, 20M+ annual records, and 120+ schools.',
+  },
+  {
+    time: '2015.07 - 2017.04',
+    title: 'Shanghai Yinghe Education · Product Manager',
+    desc: 'Built K12 classroom evaluation products spanning hardware, desktop, web reporting, and parent-facing apps.',
+  },
+];
+
+const el = {
+  stream: document.querySelector('[data-agent-stream]'),
+  typing: document.querySelector('[data-agent-typing]'),
+  status: document.querySelector('[data-writing-status]'),
+  timeline: document.querySelector('[data-experience-list]'),
+  navButtons: Array.from(document.querySelectorAll('[data-nav-section], [data-nav-home]')),
+  chatScroll: document.querySelector('[data-chat-scroll]'),
+  editorialView: document.getElementById('editorialView'),
+  edHero: document.getElementById('edHero'),
+  edContent: document.getElementById('edContent'),
+  edTocList: document.getElementById('edTocList'),
+  readingProgress: document.getElementById('readingProgress'),
+  lightbox: document.getElementById('lightbox'),
+};
+
+let postsCache = [];
+let userScrolledUp = false;
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function formatDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso.length <= 10 ? `${iso}T00:00:00` : iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function keepInView() {
+  const box = el.chatScroll;
+  if (!box || userScrolledUp) return;
+  box.scrollTo({ top: box.scrollHeight, behavior: REDUCED ? 'auto' : 'smooth' });
+}
+
+function markNav(activeKey = 'home') {
+  for (const btn of el.navButtons) {
+    const isHome = btn.hasAttribute('data-nav-home');
+    const key = btn.getAttribute('data-nav-section');
+    const active = (activeKey === 'home' && isHome) || key === activeKey;
+    btn.classList.toggle('is-active', active);
+  }
+}
+
+function showTyping() {
+  if (REDUCED || !el.typing) return;
+  el.typing.hidden = false;
+  requestAnimationFrame(() => el.typing.classList.add('show'));
+}
+
+function hideTyping() {
+  if (!el.typing) return;
+  el.typing.classList.remove('show');
+  el.typing.hidden = true;
+}
+
+function buildMsg(withName = true) {
+  const msg = document.createElement('div');
+  msg.className = 'wr-agent-msg';
+
+  const avatar = document.createElement('span');
+  avatar.className = 'wr-agent-avatar';
+  avatar.setAttribute('aria-hidden', 'true');
+  avatar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'wr-agent-bubble';
+  if (withName) {
+    const name = document.createElement('span');
+    name.className = 'wr-agent-bubble__name';
+    name.textContent = 'Assistant';
+    bubble.appendChild(name);
+  }
+
+  msg.appendChild(avatar);
+  msg.appendChild(bubble);
+  return { msg, bubble };
+}
+
+async function typeInto(target, text, speed = 13) {
+  if (REDUCED) {
+    target.textContent = text;
+    return;
+  }
+  target.textContent = '';
+  const caret = document.createElement('span');
+  caret.className = 'wr-agent-caret';
+  target.appendChild(caret);
+  for (let i = 0; i < text.length; i++) {
+    caret.insertAdjacentText('beforebegin', text[i]);
+    if (i % 3 === 0) keepInView();
+    await wait(speed + Math.random() * 8);
+  }
+  caret.remove();
+}
+
+async function agentTyped(text, { preDelay = 180 } = {}) {
+  showTyping();
+  await wait(preDelay);
+  hideTyping();
+  const { msg, bubble } = buildMsg();
+  const p = document.createElement('p');
+  bubble.appendChild(p);
+  el.stream.appendChild(msg);
+  await wait(REDUCED ? 0 : 60);
+  msg.classList.add('in');
+  keepInView();
+  await typeInto(p, text);
+}
+
+async function agentBubble(html, { preDelay = 160 } = {}) {
+  showTyping();
+  await wait(preDelay);
+  hideTyping();
+  const { msg, bubble } = buildMsg();
+  const wrap = document.createElement('div');
+  wrap.innerHTML = html;
+  while (wrap.firstChild) bubble.appendChild(wrap.firstChild);
+  el.stream.appendChild(msg);
+  await wait(REDUCED ? 0 : 60);
+  msg.classList.add('in');
+  keepInView();
+}
+
+async function loadPosts() {
+  const resp = await fetch(POSTS_URL);
+  if (!resp.ok) throw new Error(`Failed to load article index (HTTP ${resp.status})`);
+  const data = await resp.json();
+  const posts = (data.posts || []).filter((p) => !p.archived);
+  return posts;
+}
+
+function groupPosts(posts) {
+  const map = new Map();
+  for (const post of posts) {
+    const category = (post.categories && post.categories[0]) || 'Uncategorized';
+    if (!map.has(category)) map.set(category, []);
+    map.get(category).push(post);
+  }
+  return map;
+}
+
+const MAX_PER_GROUP = 7;
+
+function renderCategoryGroup(category, posts) {
+  const visible = posts.slice(0, MAX_PER_GROUP);
+  const copy = CATEGORY_COPY[category] || {
+    key: category.toLowerCase().replace(/\s+/g, '-'),
+    title: category,
+    description: 'A cluster of related essays and working notes.',
+  };
+
+  const section = document.createElement('section');
+  section.className = 'wr-agent-group';
+  section.id = copy.key;
+  const cards = document.createElement('div');
+  cards.className = 'wr-agent-cards';
+  section.appendChild(cards);
+
+  for (const post of visible) {
+    const cover = post.cover ? `<img class="wr-agent-card__cover" src="${escapeHtml(post.cover)}" alt="" loading="lazy" />` : '';
+    const tags = (post.tags || []).slice(0, 2).map((tag) => `<span class="wr-agent-card__tag">${escapeHtml(tag)}</span>`).join('');
+    const card = document.createElement('a');
+    card.className = 'wr-agent-card';
+    card.href = `#/p/${encodeURIComponent(post.slug)}`;
+    card.innerHTML = `
+      ${cover}
+      <div class="wr-agent-card__body">
+        <h4 class="wr-agent-card__title">${escapeHtml(post.title)}</h4>
+        <p class="wr-agent-card__meta"><time>${escapeHtml(formatDate(post.date))}</time></p>
+        <div class="wr-agent-card__tags">${tags}</div>
+      </div>
+    `;
+    cards.appendChild(card);
+  }
+
+  return section;
+}
+
+async function renderOverview(posts) {
+  el.stream.innerHTML = '';
+  markNav('home');
+  await agentTyped('Hi. I am an assistant interface for Yuan Gao — his writing, organized by category, in one place.');
+
+  await agentBubble(`
+    <p class="wr-agent-lead">Yuan works as an <span class="wr-agent-key">AI Product Manager</span>. This archive is built around one question:</p>
+    <p class="wr-agent-question">How do you turn <span class="wr-agent-key">raw model capability</span> into a product that actually ships — and survives contact with real operations?</p>
+
+    <p class="wr-agent-lead">The throughline: AI products are not features bolted onto an old workflow. They are <span class="wr-agent-key">new operating models</span>.</p>
+
+    <ul class="wr-agent-list">
+      <li><span class="wr-agent-key">Agent interfaces</span> that keep a human in the loop</li>
+      <li><span class="wr-agent-key">Voice &amp; automation</span> scenarios that compress cycle time</li>
+      <li><span class="wr-agent-key">Execution patterns</span> that move a prototype into a system people rely on daily</li>
+    </ul>
+
+    <p class="wr-agent-lead">Less interested in demos. More interested in <span class="wr-agent-key">instrumentation, guardrails, and the boring plumbing</span> that makes an LLM behave predictably at scale.</p>
+
+    <p class="wr-agent-lead">The work spans:</p>
+    <ul class="wr-agent-list">
+      <li>Education platforms serving hundreds of thousands of users</li>
+      <li>Public-sector RPA + multimodal monitoring</li>
+      <li>Enterprise AI transformation across <span class="wr-agent-key">HR, finance, compliance, and training</span></li>
+    </ul>
+
+    <p class="wr-agent-lead">Below, the writing is grouped into two threads — <span class="wr-agent-key">AI Product Essays</span> and <span class="wr-agent-key">Long-form Reflections</span> — so you can open any thread directly without jumping between pages.</p>
+  `);
+
+  const groups = groupPosts(posts);
+  for (const [category, items] of groups.entries()) {
+    const copy = CATEGORY_COPY[category] || {
+      key: category.toLowerCase().replace(/\s+/g, '-'),
+      title: category,
+      description: 'A cluster of related essays and working notes.',
+    };
+    await agentBubble(`
+      <p class="wr-agent-cards-intro">${escapeHtml(copy.title)}</p>
+      <p>${escapeHtml(copy.description)}</p>
+    `);
+    const lastMsg = el.stream.lastElementChild?.querySelector('.wr-agent-bubble');
+    if (lastMsg) lastMsg.appendChild(renderCategoryGroup(category, items));
+  }
+}
+
+async function renderCategoryFocus(posts, key) {
+  const groups = groupPosts(posts);
+  const entry = Array.from(groups.entries()).find(([category]) => {
+    const copy = CATEGORY_COPY[category];
+    return (copy?.key || category.toLowerCase().replace(/\s+/g, '-')) === key;
+  });
+
+  if (!entry) {
+    await renderOverview(posts);
+    return;
+  }
+
+  const [category, items] = entry;
+  const copy = CATEGORY_COPY[category] || {
+    key,
+    title: category,
+    description: 'A cluster of related essays and working notes.',
+  };
+
+  el.stream.innerHTML = '';
+  markNav(key);
+  await agentTyped(`Opening ${copy.title}.`);
+  await agentBubble(`<p>${escapeHtml(copy.description)}</p>`);
+  const { msg, bubble } = buildMsg();
+  bubble.appendChild(renderCategoryGroup(category, items));
+  el.stream.appendChild(msg);
+  await wait(REDUCED ? 0 : 60);
+  msg.classList.add('in');
+  keepInView();
+}
+
+function recoverArticle(message, reset=false) {
+  const notice = document.querySelector('#gy-writing-notice');
+  if(reset) lastCatalogState = {query:'',topic:'',scroll:0};
+  openCatalog();
+  notice.querySelector('span').textContent = message;
+  notice.hidden = false;
+  requestAnimationFrame(()=>{ if (!notice.hidden) notice.focus(); });
+}
+async function renderArticle(slug, posts) {
+  const post = posts.find((p) => p.slug === slug);
+  if (!post) {
+    recoverArticle('没有找到这篇文章。链接可能已经变更，可以在下方按标题搜索。', true);
+    return;
+  }
+
+  let raw;
+  try {
+    const resp = await fetch(encodeURI(post.markdown));
+    if (!resp.ok) throw new Error('article unavailable');
+    raw = await resp.text();
+  } catch {
+    recoverArticle('正文暂时加载失败。可刷新重试，或在下方打开其他文章。');
+    return;
+  }
+  const result = renderEditorial(raw, post);
+
+  // Switch to editorial view
+  hideChatView();
+  showEditorialView(result, post);
+}
+
+function hideChatView() {
+  if (el.stream) el.stream.innerHTML = '';
+  if (el.chatScroll) el.chatScroll.style.display = 'none';
+  // Hide typing indicator
+  const typing = document.querySelector('[data-agent-typing]');
+  if (typing) { typing.classList.remove('show'); typing.hidden = true; }
+  // Mark nav inactive
+  markNav('home');
+}
+
+function showEditorialView(result, post) {
+  const view = el.editorialView;
+  if (!view) return;
+
+  // Build hero
+  if (el.edHero) {
+    const hero = result.hero;
+    const cats = (hero.categories || []).slice(0, 2).map(c => `<span class="ed-hero__cat">${escapeHtml(c)}</span>`).join('');
+    const obj = ' · ';
+    el.edHero.innerHTML = `
+      <a class="ed-hero__back" href="#/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        返回文章目录
+      </a>
+      <div class="ed-hero__meta">
+        ${cats}
+        ${cats ? `<span class="ed-hero__sep">${obj}</span>` : ''}
+        <time>${escapeHtml(formatDate(hero.date))}</time>
+      </div>
+      <h1 class="ed-hero__title">${escapeHtml(hero.title)}</h1>
+      ${hero.summary ? `<p class="ed-hero__summary">${escapeHtml(hero.summary)}</p>` : ''}
+      <div class="ed-hero__byline">
+        <span>${escapeHtml(hero.author)}</span>
+        ${hero.wordCount ? `<span>${Math.max(1, Math.round(hero.wordCount / 400))} min read</span>` : ''}
+      </div>`;
+  }
+
+  // Content
+  if (el.edContent) {
+    el.edContent.innerHTML = result.html;
+  }
+
+  // TOC
+  buildTOC(result.toc);
+
+  // Scroll tracking
+  bindEditorialScroll();
+
+  // Lightbox
+  setupLightbox();
+
+  // Progress
+  if (el.readingProgress) el.readingProgress.style.display = 'block';
+
+  // Initial reveal
+  requestAnimationFrame(() => {
+    revealVisible();
+  });
+
+  // Show
+  view.hidden = false;
+  view.classList.add('is-active');
+  view.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+function buildTOC(toc) {
+  if (!el.edTocList) return;
+  el.edTocList.innerHTML = '';
+  if (!toc || toc.length === 0) {
+    el.edTocList.innerHTML = '';
+    return;
+  }
+  for (const item of toc) {
+    const a = document.createElement('a');
+    a.className = 'ed-toc__item' + (item.level === 3 ? ' ed-toc__item--h3' : '');
+    a.href = `#${item.id}`;
+    a.textContent = item.displayText;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(item.id);
+      if (target) {
+        target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+        history.replaceState(null, '', `#${item.id}`);
+      }
+    });
+    el.edTocList.appendChild(a);
+  }
+}
+
+function bindEditorialScroll() {
+  const view = el.editorialView;
+  if (!view) return;
+  view.addEventListener('scroll', () => {
+    updateReadingProgress(view);
+    updateActiveToc(view);
+    revealVisible();
+  }, { passive: true });
+}
+
+function updateReadingProgress(view) {
+  if (!el.readingProgress) return;
+  const scrollTop = view.scrollTop;
+  const maxScroll = view.scrollHeight - view.clientHeight;
+  if (maxScroll <= 0) { el.readingProgress.style.setProperty('--pct', '0%'); return; }
+  const pct = Math.min(100, Math.round((scrollTop / maxScroll) * 100));
+  el.readingProgress.style.setProperty('--pct', pct + '%');
+}
+
+function updateActiveToc(view) {
+  if (!el.edTocList) return;
+  const links = el.edTocList.querySelectorAll('.ed-toc__item');
+  if (links.length === 0) return;
+  const scrollTop = view.scrollTop + 80; // offset for sticky header area
+  let activeId = null;
+
+  // Find the last heading that has scrolled past
+  for (const link of links) {
+    const id = link.getAttribute('href')?.replace('#', '');
+    if (!id) continue;
+    const target = document.getElementById(id);
+    if (!target) continue;
+    if (target.getBoundingClientRect().top <= scrollTop) {
+      activeId = id;
+    }
+  }
+
+  for (const link of links) {
+    const id = link.getAttribute('href')?.replace('#', '');
+    link.classList.toggle('is-active', id === activeId);
+  }
+}
+
+function revealVisible() {
+  if (REDUCED) return;
+  const view = el.editorialView;
+  if (!view) return;
+  const reveals = view.querySelectorAll('.ed-section, .ed-metrics > p, .ed-pullquote, .ed-figure, .ed-compare');
+  for (const el of reveals) {
+    if (el.classList.contains('is-visible')) continue;
+    const rect = el.getBoundingClientRect();
+    const viewH = view.clientHeight;
+    if (rect.top < viewH * 0.88) {
+      el.classList.add('is-visible');
+    }
+  }
+}
+
+function setupLightbox() {
+  if (!el.lightbox) return;
+  const lb = el.lightbox;
+  const img = lb.querySelector('img');
+  const closeBtn = lb.querySelector('.ed-lightbox__close');
+
+  // Delegate click from editorial content
+  if (el.edContent) {
+    el.edContent.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox]');
+      if (!trigger) return;
+      const src = trigger.getAttribute('data-lightbox');
+      if (!src) return;
+      img.src = src;
+      img.alt = trigger.querySelector('img')?.alt || '';
+      lb.hidden = false;
+      requestAnimationFrame(() => lb.classList.add('is-open'));
+    });
+  }
+
+  function close() {
+    lb.classList.remove('is-open');
+    setTimeout(() => { lb.hidden = true; }, 250);
+  }
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb || e.target === closeBtn) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb.classList.contains('is-open')) close();
+  });
+}
+
+function hideEditorialView() {
+  const view = el.editorialView;
+  if (!view) return;
+  view.classList.remove('is-active');
+  view.hidden = true;
+  if (el.readingProgress) {
+    el.readingProgress.style.display = 'none';
+    el.readingProgress.style.setProperty('--pct', '0%');
+  }
+  if (el.chatScroll) el.chatScroll.style.display = '';
+  // Restore timeline
+  renderTimeline();
+}
+
+function renderTimeline() {
+  if (!el.timeline) return;
+  el.timeline.innerHTML = '';
+
+  for (const item of EXPERIENCE) {
+    const sep = item.title.indexOf(' · ');
+    const company = sep > -1 ? item.title.slice(0, sep) : '';
+    const role = sep > -1 ? item.title.slice(sep + 3) : item.title;
+
+    const node = document.createElement('article');
+    node.className = 'wr-timeline-item';
+    node.innerHTML = `
+      <span class="wr-timeline-item__marker" aria-hidden="true"></span>
+      <p class="wr-timeline-item__time">${escapeHtml(item.time)}</p>
+      <h3 class="wr-timeline-item__role">${escapeHtml(role)}</h3>
+      ${company ? `<p class="wr-timeline-item__company">${escapeHtml(company)}</p>` : ''}
+      <p class="wr-timeline-item__desc">${escapeHtml(item.desc)}</p>
+    `;
+    el.timeline.appendChild(node);
+  }
+}
+
+function bindNavigation() {
+  for (const btn of el.navButtons) {
+    btn.addEventListener('click', () => {
+      const section = btn.getAttribute('data-nav-section');
+      if (section) {
+        window.location.hash = `#/section/${section}`;
+      } else {
+        window.location.hash = '#/';
+      }
+    });
+  }
+}
+
+async function route() {
+  const hash = window.location.hash || '#/';
+  document.querySelector('#gy-writing-notice').hidden = true;
+  const postMatch = /^#\/p\/(.*)$/.exec(hash);
+  const sectionMatch = /^#\/section\/(.+)$/.exec(hash);
+
+  if (!postMatch && hash !== '#/assistant') {
+    const label = sectionMatch ? ({
+      'ai-product-essays':'AI产品','long-form-reflections':'静夜思'
+    })[decodeURIComponent(sectionMatch[1])] : undefined;
+    openCatalog(label);
+    return;
+  }
+  closeCatalog();
+  hideEditorialView();
+
+  if (postMatch) {
+    let slug;
+    try { slug = decodeURIComponent(postMatch[1]); }
+    catch { recoverArticle('这个文章链接不完整，可以在下方按标题搜索。', true); return; }
+    if (slug === '2026-07-20-从“互联网+”到-AI-浪潮的重复建设问题') {
+      slug = '2026-07-20-从互联网+到-AI-浪潮的重复建设问题';
+    }
+    await renderArticle(slug, postsCache);
+    return;
+  }
+  renderTimeline();
+  await renderOverview(postsCache);
+}
+
+async function init() {
+  initAudio();
+  renderTimeline();
+  bindNavigation();
+
+  if (el.chatScroll) {
+    el.chatScroll.addEventListener('scroll', () => {
+      const nearBottom = (el.chatScroll.scrollTop + el.chatScroll.clientHeight) >= (el.chatScroll.scrollHeight - 80);
+      userScrolledUp = !nearBottom;
+    }, { passive: true });
+  }
+
+  try {
+    postsCache = await loadPosts();
+  } catch (err) {
+    if (el.status) {
+      el.status.textContent = `${err.message} — generate posts.json first.`;
+      el.status.hidden = false;
+    }
+    return;
+  }
+
+  window.addEventListener('hashchange', route);
+  await route();
+}
+
+const catalog = document.querySelector('#gy-catalog');
+const catForm = document.querySelector('#gy-catalog-filters');
+const catQuery = document.querySelector('#gy-catalog-query');
+const catTopic = document.querySelector('#gy-catalog-topic');
+const catList = document.querySelector('#gy-catalog-list');
+const catCount = document.querySelector('#gy-catalog-count');
+const catScroll = document.querySelector('.wr-main');
+const catalogKey = 'gy:writing-catalog:v1';
+let catalogInView = false;
+let lastCatalogState = {query:'',topic:'',scroll:0};
+try {lastCatalogState={...lastCatalogState,...JSON.parse(sessionStorage.getItem(catalogKey)||'{}')};} catch {}
+const normalizeCatalog=(s='')=>String(s).normalize('NFKC').toLocaleLowerCase();
+const wideCatalog = ()=>matchMedia('(min-width:981px)').matches;
+const catalogPosition = ()=>wideCatalog()?catScroll.scrollTop:window.scrollY;
+function rememberCatalog(){
+ if(!catalogInView)return;
+ lastCatalogState={query:catQuery.value,topic:catTopic.value,scroll:catalogPosition()};
+ try{sessionStorage.setItem(catalogKey,JSON.stringify(lastCatalogState));}catch{}
+}
+function nameTopic(key){
+ return {'AI产品':'AI 产品','静夜思':'长文与反思'}[key]||key;
+}
+function catalogPostMatches(post,query,topic){
+ const cs=Array.isArray(post.categories)?post.categories:[];
+ const tags=Array.isArray(post.tags)?post.tags:[];
+ if(topic&&!cs.includes(topic))return false;
+ const text=normalizeCatalog([post.title,post.summary,post.date,...cs,...tags].join(' '));
+ return normalizeCatalog(query).trim().split(/\s+/).every(word=>text.includes(word));
+}
+function makeCatalogCard(p){
+ const row=document.createElement('li'), a=document.createElement('a');
+ a.href='#/p/'+encodeURIComponent(p.slug);
+ const meta=document.createElement('span'), time=document.createElement('time');
+ const title=document.createElement('strong'), sum=document.createElement('span');
+ title.textContent=p.title;
+ const date=(p.date||'').slice(0,10);
+ if(/^\d{4}-\d{2}-\d{2}$/.test(date)){time.dateTime=date;time.textContent=date;meta.append(time);}
+ if(p.categories?.[0])meta.append(document.createTextNode((meta.childNodes.length?' · ':'')+nameTopic(p.categories[0])));
+ meta.className='gy-cat-meta';sum.className='gy-cat-summary';
+ sum.textContent=String(p.summary||'').replace(/\\x26quot;|&quot;/g,'“').replace(/\\x26amp;|&amp;/g,'&');
+ a.append(meta,title);if(sum.textContent)a.append(sum);row.append(a);
+ return row;
+}
+function fillCatalog(){
+ if(!postsCache.length)return;
+ const list=postsCache.filter(p=>p.slug&&p.title&&catalogPostMatches(p,catQuery.value,catTopic.value));
+ catList.replaceChildren(...list.map(makeCatalogCard));
+ catCount.textContent=list.length?'找到 '+list.length+' 篇文章':'没有找到文章，试试换个关键词或选「全部主题」。';
+}
+function openCatalog(topic){
+ hideEditorialView();
+ catalog.hidden=false;
+ document.body.dataset.portfolioView='catalog';
+ catalogInView=true;
+ markNav(topic==='AI产品'?'ai-product-essays':topic==='静夜思'?'long-form-reflections':'home');
+ const prior=Math.max(0,Number(lastCatalogState.scroll)||0);
+ catQuery.value=typeof lastCatalogState.query==='string'?lastCatalogState.query:'';
+ catTopic.value=topic===undefined?lastCatalogState.topic:topic;
+ fillCatalog();
+ catForm.hidden=false;
+ const node=wideCatalog()?catScroll:window;
+ requestAnimationFrame(()=>{
+  if(!catalogInView)return;
+  node.scrollTo({top:topic===undefined?prior:0,behavior:'instant'});
+ });
+}
+function closeCatalog(){
+ rememberCatalog();catalogInView=false;catalog.hidden=true;
+ document.body.dataset.portfolioView='other';
+}
+catForm.addEventListener('submit',event=>event.preventDefault());
+for(const node of [catQuery,catTopic])node.addEventListener('input',()=>{fillCatalog();rememberCatalog();});
+catList.addEventListener('click',rememberCatalog);
+window.addEventListener('pagehide',rememberCatalog);
+
+init();
+
+</script>
+
+  <noscript>
+    <p style="padding:3rem 2rem;text-align:center;font-family:var(--font-body);color:#1f1d18;background:#ece8de">
+      文章索引已显示；打开站内正文需要 JavaScript。
+      <br><span style="font-size:.875rem;color:#5f5a4f">开启 JavaScript，或返回 <a href="index.html" style="color:#3a4a35;text-decoration:underline">home page</a>.</span>
+    </p>
+  </noscript>
+</body>
+</html>

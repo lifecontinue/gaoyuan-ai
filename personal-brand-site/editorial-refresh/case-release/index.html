@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高源 / Gao Yuan · AI 产品经理作品集</title>
+<meta name="description" content="高源的 AI 产品经理作品集。查看交互原型、工作台设计、人机协作复盘与产品写作。">
+<link rel="canonical" href="https://gaoyuan-ai.xyz/">
+<meta property="og:title" content="高源 / Gao Yuan · AI 产品经理作品集">
+<meta property="og:description" content="产品实验、交互作品与写作。">
+<meta name="theme-color" content="#f0ebe1">
+<link rel="icon" href="https://gaoyuan-ai.xyz/assets/img/favicon.ico">
+<style>
+:root{--paper:#f0ebe1;--ink:#191918;--quiet:#625c52;--rule:#bdb3a3;--amber:#f1bb75;--night:#181715;--pale:#e7d8c0;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;--sans:system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif;--serif:Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC',serif;--e:cubic-bezier(.22,.68,.2,1);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #672f22;outline-offset:4px}section{scroll-margin-top:22px}button[hidden],[hidden]{display:none!important}
+.wrap{width:min(1360px,calc(100% - 100px));margin-inline:auto}.skip{position:fixed;top:8px;left:8px;z-index:8;background:var(--paper);padding:9px;transform:translateY(-200%)}.skip:focus{transform:none}
+.mast{height:76px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);gap:16px}.wordmark{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:26px;letter-spacing:-.045em;white-space:nowrap}.wordmark b{font:700 12px var(--mono);color:#f7e9d3;background:#231f1a;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;letter-spacing:-.08em}.mast nav{display:flex;gap:clamp(14px,3.5vw,43px);align-items:center;font-size:13px;font-weight:600}.mast nav a{padding:7px 0;border-bottom:1px solid transparent}.mast nav a:hover{border-color:currentColor}.meta{font:650 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}.m-tag{color:#76513b}
+.intro{display:grid;grid-template-columns:1fr 275px;align-items:end;gap:28px;padding:46px 0 28px}.intro h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.55vw,96px);letter-spacing:-.075em;line-height:1.04;margin:8px 0 0;text-wrap:balance}.intro h1 span{color:#80503d}.intro p{font-size:14px;color:#4c463d;margin:0 0 4px;max-width:32ch;line-height:1.8}
+.showcase{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#f6e9d4;border-radius:3px;min-height:460px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,26%);grid-template-rows:1fr auto;box-shadow:0 14px 36px rgba(49,35,15,.14)}
+.showcase :focus-visible{outline-color:var(--amber)}.canvas{position:relative;display:flex;flex-direction:column;min-width:0;padding:26px 26px 0;overflow:hidden;min-height:402px;background:radial-gradient(ellipse at 76% 17%,#614232 0,transparent 66%),radial-gradient(ellipse at 20% 100%,#5c3726 0,transparent 52%),#211b16}.canvas:after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:repeating-linear-gradient(174deg,transparent 0 13px,#fff 14px,transparent 15px 24px);opacity:.018}.serial{display:flex;justify-content:space-between;align-items:center;color:#e4c59c;z-index:2}.serial b{font-weight:600}.title-art{font:500 clamp(74px,13vw,190px)/.68 var(--serif);letter-spacing:-.1em;color:#e2b995;opacity:.82;margin-top:34px;white-space:nowrap;position:relative;z-index:1}.title-art i{font-weight:400;color:#f5cd92}.stage-art{width:100%;height:100%;position:absolute;inset:0;z-index:1;pointer-events:none}.stage-art .strings,.stage-art .score,.stage-art .cut{transform-origin:center;transition:opacity .42s var(--e),transform .6s var(--e)}.stage-art .score,.stage-art .cut{opacity:0;transform:translateY(30px)}.canvas[data-scene="1"] .strings,.canvas[data-scene="2"] .strings{opacity:.16;transform:translateY(-15px)}.canvas[data-scene="1"] .score,.canvas[data-scene="2"] .cut{opacity:1;transform:none}.canvas[data-scene]:not([data-scene="0"]) .title-art{opacity:.19}.title-art{transition:opacity .42s var(--e)}.playhead{transition:transform .25s var(--e)}.peg{opacity:.39;transition:opacity .28s,r .28s}.peg.hot{opacity:1;r:6}.sig{position:absolute;left:26px;bottom:17px;color:#e4c59c;z-index:3}.sig span{color:#ffe4bb}.view{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:27px 23px 23px;background:#1d1a18;border-left:1px solid #584436}.view .meta{color:var(--amber)}.view h2{font:650 clamp(22px,2.65vw,41px)/1.12 var(--serif);margin:17px 0 9px;letter-spacing:-.045em}.view p{font-size:13px;color:#e0ceb7;line-height:1.68;margin:0;min-height:4em}.view .ghost{font-size:12px;color:#e0ceb7}.view .primary{padding:12px 12px;background:var(--amber);color:#201912;font-weight:750;display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:18px}.view .primary:hover{background:#ffcf8b}.ctl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 15px;border-top:1px solid #584436;background:#1c1916}.tabs,.transport,.beats{display:flex;align-items:center;gap:3px}.tabs button,.transport button,.beats button{min-height:38px;border:1px solid transparent;background:none;border-radius:3px;padding:4px 10px;color:#ebd8bd;font-size:12px;white-space:nowrap}.tabs button{letter-spacing:.03em}.tabs button:hover,.transport button:hover,.beats button:hover{background:#3b2a20}.tabs button[aria-selected="true"],.beats button[aria-pressed="true"]{border-color:#8e6449;background:#3d3025;color:#ffcf96}.transport button{border-color:#655143}.beats{margin-top:12px}.beats button{width:33px;padding:0;font:650 12px var(--mono);border-color:#544030}.aud-note{font-size:11px;color:#cdb296;margin-top:9px!important;min-height:0!important}
+.index{padding-top:61px}.topline{display:flex;justify-content:space-between;align-items:end;gap:15px;border-bottom:1px solid #332d25;padding-bottom:13px}.topline h2{font:650 clamp(34px,4.45vw,59px)/1 var(--serif);letter-spacing:-.06em;margin:5px 0 0}.micro{font-size:12px;color:var(--quiet)}.works{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}.work{position:relative;padding:25px 22px 24px 0;min-width:0;display:grid;grid-template-columns:55px 1fr 25px;gap:12px;align-items:center;border-bottom:1px solid var(--rule);transition:background .2s, padding .2s}.work:nth-child(even){padding-left:22px;border-left:1px solid var(--rule)}.work:hover{background:#e9dfcf}.work:nth-last-child(-n+2){margin-bottom:-1px}.work strong{font:650 clamp(15px,2vw,24px)/1.2 var(--serif);display:block;letter-spacing:-.025em}.work small{color:var(--quiet);display:block;font-size:12px;line-height:1.45;margin-top:5px}.tile{height:47px;width:51px;display:grid;place-items:center;background:var(--sw,#dcd5c8);color:#25251d;font:700 17px var(--serif)}.arrow{justify-self:end;transition:transform .2s}.work:hover .arrow{transform:translate(3px,-3px)}.more{border-bottom:1px solid var(--rule)}.more summary{padding:17px 0;font-weight:650;font-size:13px;cursor:pointer}.arch{display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px;padding-bottom:15px}.arch a,.article{border-top:1px solid var(--rule);padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px}.arch a:hover,.article:hover{color:#80503d}.writing{margin-top:48px}.article span{color:var(--quiet);white-space:nowrap;font:11px var(--mono)}.article:first-of-type{border-top:0}.article b{font-weight:630}.foot{display:flex;justify-content:space-between;gap:18px;margin-top:33px;padding:20px 0 27px;border-top:1px solid #342d26;font-size:12px;color:var(--quiet);flex-wrap:wrap}.foot a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.wrap{width:calc(100% - 62px)}.intro{grid-template-columns:1fr 228px}.canvas{min-height:375px}.showcase{min-height:420px}.view{padding:23px 17px}.sig{bottom:13px}}
+@media(max-width:700px){.wrap{width:calc(100% - 36px)}.mast{height:59px}.wordmark{font-size:22px}.wordmark b{width:25px;height:25px}.mast nav{gap:12px;font-size:12px}.intro{display:block;padding:30px 0 20px}.intro p{font-size:13px;margin-top:12px;max-width:38ch}.intro h1{font-size:clamp(38px,8.8vw,60px)}.showcase{display:flex;flex-direction:column;min-height:0}.canvas{min-height:0;height:clamp(202px,56vw,315px);padding:15px 14px 0}.title-art{font-size:clamp(69px,17vw,122px);margin-top:22px}.sig{left:14px;bottom:11px}.view{order:3;border-left:0;border-top:1px solid #584436;padding:18px 15px}.view h2{font-size:27px;margin:8px 0 6px}.view p{min-height:0}.view .primary{margin-top:3px}.ctl{justify-content:space-between;gap:4px;padding:6px}.tabs button,.transport button{padding:3px 5px;font-size:11px;min-height:40px}.index{padding-top:39px}.works{display:block}.work:nth-child(even){border-left:0;padding-left:0}.work{padding:16px 2px 14px 0;grid-template-columns:42px 1fr 23px;gap:11px}.tile{width:40px;height:38px;font-size:14px}.arch{grid-template-columns:1fr}.writing{margin-top:32px}.article{align-items:start}.article span{padding-top:2px}}
+@media(max-width:360px){.mast nav{gap:8px}.wordmark{gap:5px;font-size:19px}.wrap{width:calc(100% - 24px)}.tabs button,.transport button{font-size:10px;padding-inline:4px}}
+
+/* A warm reflection travels along the instrument, not the camera. */
+.ambient-switch{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 7px;
+ border:1px solid #7f5e43;border-radius:2px;background:#251c17;color:#f5d7ac;font:600 10px/1.25 var(--mono);letter-spacing:.03em}
+.ambient-switch:hover{background:#3c2a1e;color:#ffdda3}
+.ambient-switch svg{width:9px;height:9px;flex:none}
+.ambient-switch:disabled{opacity:.78;cursor:default}
+.ambient-switch[data-playing="true"] .ambient-play,.ambient-switch[data-playing="false"] .ambient-pause{display:none}
+.idle-lens,.idle-flare{opacity:0;transition:opacity .38s var(--e)}
+.idle-sweep{transform:translateX(-210px);animation:neck-sweep 9s linear infinite;animation-play-state:paused}
+.idle-filament{fill:none;stroke:#facc8b;stroke-width:1.35;stroke-dasharray:26 1350;stroke-dashoffset:26;
+  animation:neck-string 9s var(--e) infinite;animation-play-state:paused}
+.idle-filament:nth-child(2){animation-delay:.14s;stroke:#f8bb72}
+.idle-filament:nth-child(3){animation-delay:.28s;stroke:#f5d2a3}
+.canvas[data-ambient="running"] .idle-lens,.canvas[data-ambient="running"] .idle-flare{opacity:1}
+.canvas[data-ambient="running"] :is(.idle-sweep,.idle-filament){animation-play-state:running}
+@keyframes neck-sweep{
+  0%{opacity:0;transform:translateX(-210px)}
+  11%{opacity:.75}
+  36%{opacity:.9}
+  59%{opacity:0;transform:translateX(1020px)}
+  100%{opacity:0;transform:translateX(1020px)}
+}
+@keyframes neck-string{
+  0%,8%{opacity:0;stroke-dashoffset:26}
+  17%{opacity:.56}
+  36%{opacity:.55}
+  65%,100%{opacity:0;stroke-dashoffset:-875}
+}
+@media(prefers-reduced-motion:reduce){.idle-lens,.idle-flare{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<style id="gy-editorial-v1">
+/* GY editorial system · independently authored */
+:root{
+ --gy-ink:#242821;--gy-muted:#5e6256;--gy-paper:#f6f5ee;--gy-card:#fffdf8;
+ --gy-line:#d7d9cb;--gy-green:#405744;--gy-tint:#e8eee3;--gy-copper:#894a33;
+ --gy-serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+ --gy-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+ --gy-ease:cubic-bezier(.2,.72,.25,1);--gy-radius:12px;
+}
+
+html{--paper:var(--gy-paper);--quiet:var(--gy-muted);--rule:var(--gy-line);--ink:var(--gy-ink)}
+.mast .wordmark b{background:var(--gy-green);border-radius:7px}
+.mast nav a{border-bottom:2px solid transparent}
+.mast nav a:hover,.mast nav a:focus-visible{color:var(--gy-green);border-color:var(--gy-green)}
+.intro{padding-block:clamp(26px,5vw,54px) 24px}
+.intro h1{font-size:clamp(37px,6.1vw,88px)}
+.intro p{color:var(--gy-muted);line-height:1.7}
+.meta.m-tag{color:var(--gy-green)}
+.showcase{border-radius:var(--gy-radius);overflow:hidden}
+.index .topline,.writing .topline{border-color:var(--gy-line);align-items:center}
+.gy-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0 14px}
+.gy-filter[hidden],.work[hidden]{display:none!important}
+.gy-filter button{border:1px solid var(--gy-line);border-radius:999px;background:transparent;color:var(--gy-ink);font:600 13px/1.25 var(--sans);padding:8px 12px;cursor:pointer;min-height:40px;transition:background .18s var(--gy-ease),border-color .18s var(--gy-ease)}
+.gy-filter button:hover{background:var(--gy-tint)}
+.gy-filter button[aria-pressed=true]{background:var(--gy-green);border-color:var(--gy-green);color:white}
+.gy-count{font:12px var(--gy-mono);color:var(--gy-muted);margin-left:auto;white-space:nowrap}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-bottom:0}
+.works .work:nth-child(n){padding:13px;margin:0;background:var(--gy-card);border:1px solid var(--gy-line);border-radius:var(--gy-radius);transition:background .18s var(--gy-ease),border-color .18s var(--gy-ease);min-height:85px}
+.works .work:hover,.works .work:focus-visible{background:var(--gy-tint);border-color:#929e8c}
+.works .work strong{font-size:clamp(16px,1.65vw,21px);overflow-wrap:anywhere}
+.works .work small{font-size:12px;line-height:1.55}
+.tile{border-radius:8px}
+.work-type{color:var(--gy-green);display:block;font:700 10px/1.2 var(--gy-mono);margin-bottom:3px;letter-spacing:.06em}
+.writing .article{padding:13px 7px;transition:background .18s var(--gy-ease),color .18s var(--gy-ease)}
+.writing .article:hover{background:var(--gy-tint);color:var(--gy-green)}
+@media(max-width:600px){.works{grid-template-columns:1fr}.index .topline h2,.writing .topline h2{font-size:31px}.gy-filter{gap:5px}.gy-filter button{padding-inline:9px}.gy-count{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.gy-filter button,.works .work,.writing .article{transition:none}}
+
+</style>
+<style id="gy-editorial-reference-v2">
+
+:root{
+ --gy-reading:#edf0f3;--gy-page:#f5f7fa;--gy-raised:#fff;
+ --gy-text:#222c36;--gy-text-alt:#53616d;--gy-divider:#d5dce3;
+ --gy-divider-quiet:#e4e9ee;--gy-link:#264f9b;--gy-link-soft:#e7eefb;
+ --gy-section-band:#e6ebf1;--gy-shadow:0 4px 13px #25364916;
+ --gy-shadow-float:0 14px 34px #25364923;
+ --gy-response:150ms cubic-bezier(.2,.8,.26,1);
+}
+
+:root{--gy-paper:var(--gy-page);--gy-card:var(--gy-raised);--gy-ink:var(--gy-text);
+ --gy-muted:var(--gy-text-alt);--gy-line:var(--gy-divider);--gy-green:var(--gy-link);--gy-tint:var(--gy-link-soft)}
+
+html{background:var(--gy-page)}
+.mast{border-bottom-color:var(--gy-divider)}
+.mast nav a:is(:hover,:focus-visible){color:var(--gy-link)}
+.intro h1 span{color:#4f6382}
+.index .topline,.writing .topline{background:var(--gy-section-band);border:0;border-radius:10px;padding:11px 14px}
+.topline h2{font-size:clamp(26px,3vw,41px)}
+.gy-filter button{background:var(--gy-raised);border-color:var(--gy-divider)}
+.gy-filter button[aria-pressed=true]{color:var(--gy-link);background:var(--gy-link-soft);border-color:#a0b6dd}
+.gy-filter button:active{transform:scale(.97)}
+.works .work:nth-child(n){border-color:var(--gy-divider-quiet);box-shadow:0 1px 2px #25364909;transition:background var(--gy-response),box-shadow var(--gy-response),transform var(--gy-response),border-color var(--gy-response)}
+.works .work:is(:hover,:focus-visible){background:var(--gy-raised);border-color:#a0b6dd;box-shadow:var(--gy-shadow)}
+.work-type{letter-spacing:.035em}
+.works .work small{font-size:13px}
+.writing .article:focus-visible,.gy-filter button:focus-visible,.work:focus-visible{outline:2px solid var(--gy-link);outline-offset:3px}
+.writing .article:hover{background:var(--gy-link-soft);color:var(--gy-link)}
+@media(hover:hover) and (pointer:fine){.works .work:hover{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.works .work:nth-child(n),.gy-filter button{transition:none;transform:none}}
+
+</style>
+<style id="gy-portfolio-scope">
+
+.intro.pm-hero{grid-template-columns:minmax(0,1fr) minmax(225px,310px);padding:clamp(24px,4.1vw,59px) 0 clamp(20px,3vw,34px);gap:clamp(12px,3vw,30px);align-items:end}
+.pm-hero h1{font-size:clamp(35px,5.25vw,75px);letter-spacing:-.057em;text-wrap:pretty}
+.pm-hero h1 span{color:var(--gy-link)}
+.pm-hero .pm-deck p{max-width:34ch;margin-bottom:12px;line-height:1.75;color:var(--gy-text-alt)}
+.pm-hero .pm-jumps{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:650}
+.pm-jumps a{min-height:40px;display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:7px 0;color:var(--gy-link);text-underline-offset:4px}
+.pm-jumps a:first-child{background:var(--gy-link);color:#fff;padding-inline:12px}
+.pm-jumps a:hover{text-decoration:underline}
+.pm-cases{margin:0 0 clamp(16px,3vw,38px);scroll-margin-top:16px}
+.pm-cases .topline{background:var(--gy-section-band);border:0;border-radius:10px;padding:9px 14px;align-items:center}
+.pm-cases .topline h2{font-size:clamp(23px,2.8vw,36px)}
+.pm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:8px}
+.pm-case{height:100%;border:1px solid var(--gy-divider-quiet);background:var(--gy-raised);border-radius:11px;padding:clamp(11px,1.65vw,19px);display:grid;grid-template-rows:auto auto 1fr auto;gap:7px;transition:background var(--gy-response),border-color var(--gy-response),box-shadow var(--gy-response)}
+.pm-case:is(:hover,:focus-visible){border-color:#a0b6dd;background:#fbfcff;box-shadow:var(--gy-shadow)}
+.pm-case:focus-visible,.pm-jumps a:focus-visible{outline:2px solid var(--gy-link);outline-offset:3px}
+.pm-case .meta{color:var(--gy-link);line-height:1.35}
+.pm-case h3{font:650 clamp(17px,1.7vw,24px)/1.25 var(--serif);letter-spacing:-.025em;margin:0}
+.pm-case p{font-size:13px;line-height:1.6;margin:0;color:var(--gy-text-alt)}
+.pm-case .pm-go{color:var(--gy-link);font-size:12px;font-weight:650}
+.pm-case:hover .pm-go{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.intro.pm-hero{grid-template-columns:1fr}.pm-grid{grid-template-columns:1fr}.pm-case{gap:4px}.pm-hero .pm-deck p{max-width:49ch}.pm-jumps a{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.pm-case{transition:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="wrap mast"><a class="wordmark" href="https://gaoyuan-ai.xyz/" aria-label="高源首页"><b aria-hidden="true">GY</b> Gao Yuan</a><nav aria-label="主导航"><a href="#casework">案例</a><a href="#works">作品</a><a href="/essay.html">写作</a><a href="https://gaoyuan-ai.xyz/about.html">关于</a></nav></header>
+<main id="main" class="wrap">
+<section class="intro pm-hero" aria-labelledby="hero-title">
+<div><div class="meta m-tag">高源 / GAO YUAN · AI 产品经理</div><h1 id="hero-title">把 AI 做进<span>真实的工作</span>里。</h1></div>
+<div class="pm-deck"><p>我从人在哪一步卡住开始做产品。先用原型把流程跑通，再决定哪一步交给 AI、哪一步留给人。</p>
+<div class="pm-jumps"><a href="#casework">看精选案例 <span aria-hidden="true">↓</span></a><a href="/essay.html">读产品思考 <span aria-hidden="true">↗</span></a></div></div>
+</section>
+<section class="pm-cases" id="casework" aria-labelledby="casework-title">
+<div class="topline"><div><div class="meta m-tag">SELECTED CASES</div><h2 id="casework-title">三个产品判断</h2></div><a class="micro" href="#works">全部作品 ↓</a></div>
+<div class="pm-grid">
+<a class="pm-case" href="/cases/fret-flow/"><span class="meta">01 / 交互原型</span><h3>练完一遍，怎么知道该重练哪里？</h3><p>FRET FLOW 把反馈放回乐谱。听到节拍、看到落点，下一遍就知道先练哪一段。</p><span class="pm-go">读案例 ↗</span></a>
+<a class="pm-case" href="/cases/su-whiteboard/"><span class="meta">02 / 工作台设计</span><h3>想法还没成形时，先别逼人选结构。</h3><p>素白板先给一张空白画布。灵感可以贴出来，再用连线慢慢整理成关系。</p><span class="pm-go">读案例 ↗</span></a>
+<a class="pm-case" href="/essay.html#/p/2026-07-24-Human-in-the-Loop-产品的构建复盘"><span class="meta">03 / 人机协作复盘</span><h3>流程交给 AI 后，什么情况该人来接？</h3><p>用 Human-in-the-Loop 的构建复盘，讨论人工判断应该放在流程的哪一步。</p><span class="pm-go">读构建复盘 ↗</span></a>
+</div>
+</section>
+<section class="showcase" id="fret-demo" aria-label="精选作品：FRET FLOW">
+<div class="canvas" data-scene="0" id="fretVisual">
+<div class="serial meta"><b>01 / SELECTED PROJECT</b><button type="button" class="ambient-switch" id="ambientSwitch" aria-pressed="false" aria-label="封面环境动效" data-playing="false" hidden><svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path class="ambient-pause" d="M2 1.5h2v7H2zm4 0h2v7H6z"/><path class="ambient-play" d="M2.5 1v8l6-4z"/></svg><span id="ambientLabel">开启动效</span></button></div><div class="title-art" aria-hidden="true">Fret <i>Flow</i></div>
+<svg class="stage-art" viewBox="0 0 880 394" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#5a4330"/><stop offset=".49" stop-color="#231c18"/><stop offset="1" stop-color="#11100f"/></linearGradient><linearGradient id="line" x1="0" x2="1"><stop stop-color="#5a4837"/><stop offset=".55" stop-color="#edb978"/><stop offset="1" stop-color="#8f5733"/></linearGradient><radialGradient id="spot"><stop stop-color="#fbc88f" stop-opacity=".17"/><stop offset="1" stop-color="#eab077" stop-opacity="0"/></radialGradient><clipPath id="idleNeckClip"><path d="M-40 3 820 -14v184L-40 145Z"/></clipPath>
+<linearGradient id="idleReflection" x1="0%" x2="100%"><stop stop-color="#eca56f" stop-opacity="0"/><stop offset=".37" stop-color="#f7b173" stop-opacity=".07"/><stop offset=".54" stop-color="#f8ce96" stop-opacity=".3"/><stop offset=".63" stop-color="#fff0ca" stop-opacity=".18"/><stop offset="1" stop-color="#eca56f" stop-opacity="0"/></linearGradient>
+<pattern id="grain" width="7" height="37" patternUnits="userSpaceOnUse"><path d="M0 1h7m-7 10h7m-7 19h7" fill="none" stroke="#f3cb99" opacity=".15" stroke-width=".65"/></pattern></defs>
+<ellipse cx="672" cy="260" rx="240" ry="173" fill="url(#spot)"/>
+<g class="strings"><g transform="translate(86 192) rotate(-12 390 67)"><path d="M-40 3 820 -14v184L-40 145Z" stroke="#b68762" stroke-width="2" fill="url(#wood)"/><path d="M-40 3 820 -14v184L-40 145Z" fill="url(#grain)"/><path d="M84 2v145M193-3v154M317-4v159M444-7v166M560-10v174M663-12v177M748-13v182" stroke="#b4a28e" stroke-width="2" opacity=".54"/><path d="M-40 18 820 7M-40 40 820 34M-40 61 820 61M-40 82 820 89M-40 103 820 116M-40 124 820 144" stroke="url(#line)" fill="none" stroke-width="1.3"/><circle cx="253" cy="76" r="4" fill="#dbbd96"/><circle cx="501" cy="78" r="4" fill="#dbbd96"/><circle cx="709" cy="78" r="4" fill="#dbbd96"/>
+<g class="idle-lens" clip-path="url(#idleNeckClip)"><rect class="idle-sweep" x="-10" y="-22" width="184" height="204" fill="url(#idleReflection)"/></g>
+<g class="idle-flare" clip-path="url(#idleNeckClip)"><path class="idle-filament" d="M-40 40 820 34"/><path class="idle-filament" d="M-40 61 820 61"/><path class="idle-filament" d="M-40 82 820 89"/></g>
+</g></g>
+<g class="score"><rect x="134" y="146" width="600" height="173" rx="5" fill="#1d1815" stroke="#816347"/><path d="M162 195h544m-544 16h544m-544 16h544m-544 16h544m-544 16h544m-544 16h544" stroke="#8c7159" stroke-width="1"/><path d="M219 191v90m107-90v90m107-90v90m107-90v90m107-90v90" stroke="#a18870" opacity=".7"/><g fill="#f8c48a" font-family="monospace" font-size="15"><text x="232" y="249">0</text><text x="339" y="232">2</text><text x="446" y="215">2</text><text x="553" y="198">0</text></g><text x="161" y="169" fill="#e4bc91" font-family="monospace" font-size="11">TAB / Am7</text><path class="playhead" id="timeline" d="M240 181v110" stroke="#ffc983" stroke-width="2.5"/><circle class="peg hot" data-peg="0" cx="240" cy="301" r="4" fill="#ffce8d"/><circle class="peg" data-peg="1" cx="347" cy="301" r="4" fill="#ffce8d"/><circle class="peg" data-peg="2" cx="454" cy="301" r="4" fill="#ffce8d"/><circle class="peg" data-peg="3" cx="561" cy="301" r="4" fill="#ffce8d"/></g>
+<g class="cut"><rect x="133" y="159" width="601" height="136" rx="5" fill="#261a18" stroke="#866449"/><rect x="338" y="185" width="151" height="80" fill="#785039" opacity=".45"/><path d="M163 244h542M338 184v82m151-82v82m-74-67v67" stroke="#dfa36f" stroke-dasharray="4 4"/><path d="M165 243h224l14-2 7-17 10 36 14-61 12 45h259" fill="none" stroke="#f9bea0" stroke-width="2.4"/><line x1="415" x2="415" y1="185" y2="275" stroke="#f0b370" stroke-width="2"/><text x="163" y="202" fill="#e4bc91" font-family="monospace" font-size="12">EXPECTED</text><text x="499" y="212" fill="#ffd3ac" font-family="monospace" font-size="12">LATE / EXAMPLE</text></g>
+</svg>
+<div class="sig meta"><span>AM7</span> &nbsp;/&nbsp; 92 BPM &nbsp;/&nbsp; FIG. <span id="fig">01</span></div>
+</div>
+<div class="view">
+<div id="scenePanel" role="tabpanel" aria-labelledby="tab0"><div class="meta" id="sceneMeta">01 / 封面</div><h2 id="sceneTitle">听见哪一拍。</h2><p id="sceneDescription">FRET FLOW 是一个吉他练习原型。这里先听四拍，再看节拍错在哪里。</p><div class="beats" id="beatBtns" aria-label="四拍示例" hidden><button type="button" data-beat="0" aria-pressed="true" aria-label="第一拍">1</button><button type="button" data-beat="1" aria-pressed="false" aria-label="第二拍">2</button><button type="button" data-beat="2" aria-pressed="false" aria-label="第三拍">3</button><button type="button" data-beat="3" aria-pressed="false" aria-label="第四拍">4</button></div><p class="aud-note" id="audioNotice">首页片段是演示，不使用麦克风。</p></div>
+<a class="primary" href="https://gaoyuan-ai.xyz/practice/">打开 FRET FLOW <span aria-hidden="true">↗</span></a>
+</div>
+<div class="ctl"><div class="tabs" role="tablist" aria-label="FRET FLOW 三幕"><button id="tab0" role="tab" type="button" aria-selected="true" aria-controls="scenePanel">01 封面</button><button id="tab1" role="tab" type="button" aria-selected="false" tabindex="-1" aria-controls="scenePanel">02 练习</button><button id="tab2" role="tab" type="button" aria-selected="false" tabindex="-1" aria-controls="scenePanel">03 判断</button></div><div class="transport"><button id="sound" type="button" aria-label="示例声音" aria-pressed="false">静音</button><button id="play" type="button" aria-pressed="false">▶ 播四拍</button></div></div>
+</section>
+<section id="works" class="index" aria-labelledby="works-title">
+<div class="topline"><div><div class="meta m-tag">02 / PROJECT INDEX</div><h2 id="works-title">作品目录</h2></div><span class="micro">按类型查看</span></div>
+<div class="gy-filter" role="group" aria-label="筛选作品" hidden><button type="button" aria-controls="gy-work-list" aria-pressed="true" data-work-filter="all">全部</button><button type="button" aria-controls="gy-work-list" aria-pressed="false" data-work-filter="music">音乐互动</button><button type="button" aria-controls="gy-work-list" aria-pressed="false" data-work-filter="tools">效率工具</button><button type="button" aria-controls="gy-work-list" aria-pressed="false" data-work-filter="life">生活记录</button><button type="button" aria-controls="gy-work-list" aria-pressed="false" data-work-filter="games">游戏体验</button><span class="gy-count" role="status"></span></div>
+<div class="works" id="gy-work-list">
+<a class="work" href="/practice/" data-work-kind="music"><span class="tile" aria-hidden="true">♩</span><span><span class="work-type">音乐互动</span><strong>FRET FLOW</strong><small>吉他和钢琴练习，跟着谱子弹，得到实时反馈。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="/web-audio-synth.html" data-work-kind="music"><span class="tile" aria-hidden="true">≋</span><span><span class="work-type">音乐互动</span><strong>Web Audio 合成器</strong><small>切换合成器、古筝和吉他，边弹边看频谱。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="/collab-whiteboard.html" data-work-kind="tools"><span class="tile" aria-hidden="true">▧</span><span><span class="work-type">效率工具</span><strong>素白板</strong><small>用便签、画笔和连线整理还不成形的想法。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="/pm-growth-os/" data-work-kind="tools"><span class="tile" aria-hidden="true">PM</span><span><span class="work-type">效率工具</span><strong>PM Growth OS</strong><small>把产品经理的日常练习做成工作台。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="https://travel-map.gaoyuan-ai.xyz" data-work-kind="life"><span class="tile" aria-hidden="true">⌖</span><span><span class="work-type">生活记录</span><strong>Trails · Travel Story Map</strong><small>把去过的地方放回地图。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="https://growth-stars.gaoyuan-ai.xyz" data-work-kind="life"><span class="tile" aria-hidden="true">✦</span><span><span class="work-type">生活记录</span><strong>Growth Starfield</strong><small>用星空记录孩子的成长。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="https://child-assessment.gaoyuan-ai.xyz" data-work-kind="life"><span class="tile" aria-hidden="true">↗</span><span><span class="work-type">生活记录</span><strong>Child Growth Assessment</strong><small>查看孩子的生长情况。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="/poop-tracker/" data-work-kind="life"><span class="tile" aria-hidden="true">⋯</span><span><span class="work-type">生活记录</span><strong>Baby Poop Tracker</strong><small>记录宝宝排便，方便回看变化。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="https://breathe.gaoyuan-ai.xyz" data-work-kind="life"><span class="tile" aria-hidden="true">○</span><span><span class="work-type">生活记录</span><strong>Breathe</strong><small>跟着节奏做一次呼吸练习。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="/tank-wars/" data-work-kind="games"><span class="tile" aria-hidden="true">▤</span><span><span class="work-type">游戏体验</span><strong>Tank Wars</strong><small>一个可以直接上手的坦克小游戏。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="work" href="https://neck-soccer.gaoyuan-ai.xyz" data-work-kind="games"><span class="tile" aria-hidden="true">◉</span><span><span class="work-type">游戏体验</span><strong>Neck Soccer</strong><small>试试这个足球互动小游戏。</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section class="writing" aria-labelledby="writing-title"><div class="topline"><div><div class="meta m-tag">03 / SELECTED WRITING</div><h2 id="writing-title">写下的判断</h2></div><a class="micro" href="https://gaoyuan-ai.xyz/essay.html">全部写作 ↗</a></div>
+<a class="article" href="https://gaoyuan-ai.xyz/essay.html#/p/2026-07-25-当界面开始消失：从OpenAI-Realtime到新一代-VoiceAI的实践与判断"><b>当界面开始消失：从 OpenAI Realtime 到新一代 VoiceAI</b><span>07.25 ↗</span></a>
+<a class="article" href="https://gaoyuan-ai.xyz/essay.html#/p/2026-07-31-从shadowing到AI接管-我们如何通过automation重塑组织架构和增效。"><b>从 shadowing 到 AI 接管</b><span>07.31 ↗</span></a>
+<a class="article" href="https://gaoyuan-ai.xyz/essay.html#/p/2026-07-24-Human-in-the-Loop-产品的构建复盘"><b>Human-in-the-Loop 产品的构建复盘</b><span>07.24 ↗</span></a>
+</section>
+</main>
+<footer class="wrap foot"><span>高源 / Gao Yuan · 产品与实践</span><span><a href="https://gaoyuan-ai.xyz/study-room.html">进入原版书房</a>　·　<a href="https://gaoyuan-ai.xyz/about.html">关于与联系</a></span></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = x => document.getElementById(x);
+  const tabs = [0,1,2].map(i=>$('tab'+i)), picks = [...document.querySelectorAll('[data-beat]')], pegs = [...document.querySelectorAll('[data-peg]')];
+  const scenes = [
+    ['01 / 封面','听见哪一拍。','FRET FLOW 是一个吉他练习原型。这里先听四拍，再看节拍错在哪里。'],
+    ['02 / 练习','把四拍拆开听。','点一个数字单独看这拍，或连播四拍。橙线指向这一拍，音符跟着走。'],
+    ['03 / 判断','指出哪一拍，再重练。','比起只给一个分数，我更想指出哪里弹晚了。图中的错拍是演示数据，不是一次真实录音。']
+  ];
+  let scene=0, audio=null, sound=false, timer=null, running=false, voices=new Set();
+  const fretVisual=$('fretVisual'), ambientSwitch=$('ambientSwitch'), ambientLabel=$('ambientLabel');
+  const motionQuery=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const ambientKey='gaoyuan.home.fret.ambient';
+  let ambientPaused=false, coverInView=!('IntersectionObserver' in window);
+  try {ambientPaused=localStorage.getItem(ambientKey)==='off';} catch {}
+  function syncAmbient() {
+    const reduce=!!motionQuery?.matches;
+    const enabled=!reduce&&!ambientPaused;
+    fretVisual.dataset.ambient=enabled&&scene===0&&coverInView&&!document.hidden?'running':'paused';
+    ambientSwitch.hidden=scene!==0;
+    ambientSwitch.disabled=reduce;
+    ambientSwitch.dataset.playing=String(enabled);
+    ambientSwitch.setAttribute('aria-pressed',String(enabled));
+    ambientLabel.textContent=reduce?'已减少动效':enabled?'暂停动效':'开启动效';
+  }
+  ambientSwitch.addEventListener('click',()=>{
+    if(motionQuery?.matches)return;
+    ambientPaused=!ambientPaused;
+    try {localStorage.setItem(ambientKey,ambientPaused?'off':'on');} catch {}
+    syncAmbient();
+  });
+  if(motionQuery?.addEventListener)motionQuery.addEventListener('change',syncAmbient);
+  else motionQuery?.addListener?.(syncAmbient);
+  if('IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(([frame])=>{
+      coverInView=frame.isIntersecting&&frame.intersectionRatio>=.18;syncAmbient();
+    },{threshold:[0,.18]});
+    observer.observe(fretVisual);
+  }
+  syncAmbient();
+  const pitch=[220,261.63,329.63,392], beatMs=60000/92, notice=$('audioNotice');
+  function draw(n) {
+    $('timeline').style.transform='translateX('+(107*n)+'px)';
+    pegs.forEach((el,i)=>el.classList.toggle('hot',i===n));
+    picks.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+  }
+  function select(i, focus=false) {
+    scene=i; const [m,title,desc]=scenes[i];
+    $('fretVisual').dataset.scene=String(i); $('fig').textContent='0'+(i+1);
+    $('sceneMeta').textContent=m; $('sceneTitle').textContent=title; $('sceneDescription').textContent=desc;
+    $('scenePanel').setAttribute('aria-labelledby',tabs[i].id); $('beatBtns').hidden=i!==1;
+    tabs.forEach((el,j)=>{el.tabIndex=i===j?0:-1;el.setAttribute('aria-selected',String(i===j));});
+    syncAmbient();
+    if(focus) tabs[i].focus();
+  }
+  function synth(n) {
+    if(!sound||!audio||audio.state!=='running') return;
+    const now=audio.currentTime, osc=audio.createOscillator(), gain=audio.createGain();
+    osc.type='triangle';osc.frequency.value=pitch[n];gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.125,now+.015);gain.gain.exponentialRampToValueAtTime(.001,now+.29);
+    osc.connect(gain);gain.connect(audio.destination);voices.add(osc);
+    osc.onended=()=>{voices.delete(osc);osc.disconnect();gain.disconnect();};osc.start(now);osc.stop(now+.31);
+  }
+  function stop() { if(timer!==null)clearTimeout(timer);timer=null;running=false;$('play').textContent='▶ 播四拍';$('play').setAttribute('aria-pressed','false'); }
+  function silence() { for(const osc of voices){try{osc.stop();}catch{}} voices.clear(); }
+  tabs.forEach((el,i)=>{
+    el.addEventListener('click',()=>{stop();silence();select(i);});
+    el.addEventListener('keydown',e=>{
+      const delta=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!delta&&e.key!=='Home'&&e.key!=='End')return;
+      e.preventDefault();stop();silence();select(delta?(scene+delta+3)%3:e.key==='Home'?0:2,true);
+    });
+  });
+  picks.forEach((el,i)=>el.addEventListener('click',()=>{stop();silence();draw(i);synth(i);}));
+  $('sound').addEventListener('click',async()=>{
+    if(sound){sound=false;silence();$('sound').textContent='静音';$('sound').setAttribute('aria-pressed','false');return;}
+    const C=window.AudioContext||window.webkitAudioContext;
+    if(!C){notice.textContent='当前浏览器不能播放示例声音，仍可看四拍。';return;}
+    $('sound').disabled=true;
+    try{audio=audio||new C();await audio.resume();sound=true;$('sound').textContent='声音开';$('sound').setAttribute('aria-pressed','true');}
+    catch{notice.textContent='声音未能开启，仍可看四拍。';}
+    finally{$('sound').disabled=false;}
+  });
+  $('play').addEventListener('click',()=>{
+    if(running){stop();silence();return;}
+    select(1);running=true;$('play').textContent='■ 停止';$('play').setAttribute('aria-pressed','true');
+    let n=0; const step=()=>{if(!running)return;if(n>=4){stop();return;} draw(n);synth(n++);timer=setTimeout(step,beatMs);};step();
+  });
+  document.addEventListener('visibilitychange',()=>{syncAmbient();if(document.hidden){stop();silence();}});
+})();
+</script>
+<script id="gy-filter-script">
+(()=>{
+ const filter=document.querySelector('.gy-filter'),grid=document.getElementById('gy-work-list');
+ const buttons=[...filter.querySelectorAll('button')],cards=[...grid.querySelectorAll('[data-work-kind]')];
+ const count=filter.querySelector('.gy-count');
+ function select(kind){
+   let shown=0;
+   for(const el of cards){el.hidden=kind!=='all'&&el.dataset.workKind!==kind;if(!el.hidden)shown++;}
+   for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.workFilter===kind));
+   count.textContent=shown+' 项';
+ }
+ for(const b of buttons)b.addEventListener('click',()=>select(b.dataset.workFilter));
+ select('all');filter.hidden=false;
+})();
+</script>
+</body>
+</html>
