@@ -1,0 +1,38 @@
+const fs=require('fs'), vm=require('vm'), assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+assert.equal((html.match(/<script>/g)||[]).length,1);
+assert.ok(html.indexOf('</template>')<html.indexOf('<script>'));
+assert.match(html,/<details open><summary>Agent 过程评测/);
+assert.equal((html.match(/class="number">/g)||[]).length,8);
+const ids=new Set([...html.matchAll(/\bid="([\w-]+)"/g)].map(x=>x[1]));
+class E{constructor(){this.dataset={};this.offsetHeight=68;this.rect={top:700,bottom:1000};this.scrollLeft=0;this.clientWidth=420;this.children=[];this.classList={toggle(){}};this.events={};this.content={cloneNode:()=>({cloned:true})}} replaceChildren(...c){this.children=c;this.innerHTML=''} append(...c){this.children.push(...c)} querySelectorAll(s){return s==='button'?this.children:[]} addEventListener(k,f){this.events[k]=f} setAttribute(k,v){this[k]=v} removeAttribute(k){delete this[k]} getBoundingClientRect(){return this.rect} scrollTo(v){this.scrollLeft=v.left;this.scrollBehavior=v.behavior} scrollIntoView(){} focus(){this.focused=true}}
+const map=new Map(),get=id=>{assert.ok(ids.has(id),id);if(!map.has(id))map.set(id,new E());return map.get(id)};
+const jump=new E(),insightNav=[new E(),new E(),new E()],topNav=["matrix","reading","archive"].map(x=>{const e=new E();e.dataset.topNav=x;return e}),events={},listeners={}, loc={hash:'#archive',origin:'https://gaoyuan-ai.xyz',hostname:'gaoyuan-ai.xyz'};
+const document={getElementById:get,createElement:()=>new E(),createTextNode:t=>t,querySelectorAll:s=>s==='[data-insight-nav]'?insightNav:s==='[data-top-nav]'?topNav:[jump]};
+const fetch=async url=>{const date=url.match(/(\d{4}-\d{2}-\d{2})\.md$/)?.[1];return date?{ok:true,text:async()=>`---\nslug: ${date}\n---\n## 原刊\n\n正文`}:{ok:false}};
+for(let i=0;i<3;i++)get('insight-'+i).offsetLeft=420*i;
+const frames=[];const W={scrollY:0,requestAnimationFrame(f){frames.push(f);return frames.length},addEventListener(k,f){(listeners[k]??=[]).push(f);events[k]=()=>listeners[k].forEach(fn=>fn())}};
+vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{document,location:loc,window:W,fetch});
+const settle=()=>new Promise(r=>setImmediate(r));
+(async()=>{await settle();assert.equal(get('archiveList').children.length,8);
+frames.shift()();assert.equal(topNav[0]['aria-current'],'location');
+W.scrollY=160;get('reading').rect.top=70;events.scroll();frames.shift()();
+assert.equal(get('siteHead').dataset.compact,'true');assert.equal(topNav[1]['aria-current'],'location');
+W.scrollY=0;get('reading').rect.top=700;events.scroll();frames.shift()();
+assert.equal(get('siteHead').dataset.compact,'false');
+loc.hash='#matrix-S003';events.hashchange();assert.equal(get('matrix-evidence').open,true);
+loc.hash='#forecast';events.hashchange();assert.equal(get('trialArchive').open,true);
+loc.hash='#archive';
+
+const strip=get('insightStrip');
+insightNav[1].events.click({preventDefault(){}});
+assert.equal(strip.scrollLeft,420);
+assert.equal(insightNav[1]['aria-current'],'true');
+strip.events.keydown({target:strip,key:'ArrowRight',preventDefault(){}});
+assert.equal(strip.scrollLeft,840);
+strip.scrollLeft=0;strip.events.scroll();assert.equal(insightNav[0]['aria-current'],'true');
+get('switcher').children[2].events.click();get('outlookReadMore').events.click({preventDefault(){}});
+assert.equal(strip.scrollLeft,840);
+assert.equal(get('outlookDetail').focused,true);
+assert.equal(loc.hash,'#archive');
+assert.equal(get('staticForecast').hidden,true);assert.equal(get('switcher').hidden,false);assert.equal(get('liveChart').hidden,false);assert.ok(get('chart').innerHTML.includes('<svg'));assert.equal(get('switcher').children.length,3);assert.equal(get('evidence').hidden,true);assert.equal(get('outlookRail').dataset.pointOpen,'false');for(let i=0;i<3;i++){get('switcher').children[i].events.click();for(let j=0;j<3;j++)assert.equal(get('outlook'+j).hidden,i!==j);const buttons=get('pointIndex').children;buttons.at(-2).events.click();assert.equal(get('outlookRail').dataset.selectedWindow,'q1');buttons.at(-1).events.click();assert.equal(get('outlookRail').dataset.selectedWindow,'q2');assert.equal(get('evidence').hidden,false);assert.equal(get('outlookRail').dataset.pointOpen,'true');get('evidence').children.at(-1).events.click();assert.equal(get('evidence').hidden,true);assert.equal(get('outlookRail').dataset.pointOpen,'false');}get('switcher').children[1].events.click();assert.match(get('chart').innerHTML,/岗位训练与迁移/);loc.hash='#/2026-12-04';events.hashchange();await settle();assert.equal(get('fullBrief').hidden,true);assert.equal(get('retroReview').hidden,false);jump.events.click({preventDefault(){}});assert.equal(get('archive').focused,true);assert.equal(loc.hash,'#/2026-12-04');loc.hash='#/2026-12-11';events.hashchange();await settle();assert.ok(get('fullBrief').children[0].cloned);assert.match(get('article').innerHTML,/原刊/);console.log('Static fallback, template closure, #archive initialization, forecast tab switch, archive selection and return, original document, and Vol. 008 deep link passed.');})().catch(e=>{console.error(e);process.exit(1)});
