@@ -1,0 +1,8 @@
+/* GY editorial system · independently authored */
+:root{
+ --gy-ink:#242821;--gy-muted:#5e6256;--gy-paper:#f6f5ee;--gy-card:#fffdf8;
+ --gy-line:#d7d9cb;--gy-green:#405744;--gy-tint:#e8eee3;--gy-copper:#894a33;
+ --gy-serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+ --gy-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+ --gy-ease:cubic-bezier(.2,.72,.25,1);--gy-radius:12px;
+}
