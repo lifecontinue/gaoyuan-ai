@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>GoBoardcast — Collaborative Whiteboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>素白板 · 一张安静的白板</title>
 <style>
   /* ============ Design Tokens ============ */
   :root{
@@ -285,6 +285,10 @@
   .note.editing{box-shadow:var(--shadow-md),0 0 0 1px var(--accent);cursor:default;border-color:var(--accent);}
   .note.editing .txt{overflow:auto;cursor:text;-webkit-user-select:text;user-select:text;}
   .note.sel{box-shadow:var(--shadow-md),0 0 0 1.5px var(--accent);border-color:var(--accent);}
+  .note.locked{opacity:.85;cursor:default;}
+  .note.locked .txt{cursor:default;}
+  .note.locked .handles,.note.locked .del,.note.locked .palette,.note.locked .fmtbar{display:none!important;}
+  .note.locked::after{content:'🔒';position:absolute;top:6px;right:8px;font-size:11px;opacity:.6;pointer-events:none;}
   .handles{position:absolute;inset:0;pointer-events:none;display:none;}
   .note.sel:not(.editing) .handles{display:block;}
   .handle{position:absolute;width:var(--handle);height:var(--handle);background:var(--surface);
@@ -373,31 +377,32 @@
   #scrim{position:fixed;inset:0;background:rgba(55,53,47,.2);z-index:60;opacity:0;
     pointer-events:none;transition:opacity .25s var(--ease);}
   #scrim.show{opacity:1;pointer-events:auto;}
-  #drawer{position:fixed;top:0;left:0;bottom:var(--bb-h);width:320px;z-index:61;
+  #drawer{position:fixed;top:0;left:0;bottom:var(--bb-h);width:300px;z-index:61;
     background:var(--surface);border-right:1px solid var(--border);
-    box-shadow:8px 0 30px rgba(55,53,47,.10);
     transform:translateX(-104%);transition:transform .28s var(--ease);
     display:flex;flex-direction:column;}
   #drawer.show{transform:none;}
-  .dw-head{padding:16px 16px 12px;border-bottom:1px solid var(--border);}
-  .dw-title{font-family:var(--sans);font-size:15px;margin:0 0 12px;display:flex;
-    align-items:center;justify-content:space-between;font-weight:600;color:var(--text);}
+  .dw-head{padding:14px 14px 12px;border-bottom:1px solid var(--border);flex:none;}
+  .dw-title{font-family:var(--sans);font-size:14px;margin:0 0 10px;display:flex;
+    align-items:center;justify-content:space-between;font-weight:600;color:var(--text);
+    letter-spacing:-.1px;}
   .dw-title .x{border:none;background:transparent;color:var(--text-3);cursor:pointer;
-    font-size:18px;line-height:1;padding:2px 6px;border-radius:5px;width:26px;height:26px;
-    display:flex;align-items:center;justify-content:center;}
+    font-size:18px;line-height:1;padding:2px 6px;border-radius:6px;width:26px;height:26px;
+    display:flex;align-items:center;justify-content:center;transition:.12s;}
   .dw-title .x:hover{background:var(--surface-2);color:var(--text);}
-  .dw-new{width:100%;border:1px dashed var(--border-2);background:transparent;color:var(--accent);
-    padding:8px;border-radius:var(--radius);cursor:pointer;font-size:13px;
-    transition:.15s var(--ease);font-weight:500;}
-  .dw-new:hover{background:var(--accent-soft);border-color:var(--accent);border-style:solid;}
+  .dw-new{width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);
+    padding:7px 10px;border-radius:var(--radius);cursor:pointer;font-size:13px;
+    transition:.12s var(--ease);font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .dw-new:hover{background:var(--surface-2);border-color:var(--border-2);}
   .dw-search{width:100%;margin-top:10px;border:1px solid var(--border);background:var(--surface);
-    padding:7px 10px;border-radius:var(--radius);font-size:13px;font-family:inherit;color:var(--text);}
+    padding:7px 10px;border-radius:var(--radius);font-size:13px;font-family:inherit;color:var(--text);
+    transition:.12s;}
   .dw-search:focus{outline:none;border-color:var(--accent);}
-  .dw-list{flex:1;overflow-y:auto;padding:6px;}
-  .bd{padding:9px 10px;border-radius:var(--radius);cursor:pointer;position:relative;
+  .dw-list{flex:1;overflow-y:auto;padding:6px 8px;}
+  .bd{padding:8px 10px;border-radius:var(--radius);cursor:pointer;position:relative;
     border:1px solid transparent;transition:.12s var(--ease);margin-bottom:2px;}
   .bd:hover{background:var(--surface-2);}
-  .bd.cur{background:var(--accent-soft);border-color:rgba(35,131,226,.25);}
+  .bd.cur{background:var(--accent-soft);}
   .bd .n{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;
     text-overflow:ellipsis;padding-right:24px;font-weight:500;}
   .bd .m{font-size:11.5px;color:var(--text-3);margin-top:2px;}
@@ -409,9 +414,9 @@
   .bd input{width:100%;font-size:13px;font-family:inherit;border:1px solid var(--accent);
     background:var(--surface);border-radius:5px;padding:3px 6px;color:var(--text);}
   .bd input:focus{outline:none;}
-  .dw-empty{text-align:center;color:var(--text-3);font-size:13px;padding:36px 16px;line-height:1.7;}
+  .dw-empty{text-align:center;color:var(--text-3);font-size:13px;padding:32px 16px;line-height:1.7;}
   .dw-foot{border-top:1px solid var(--border);padding:10px 14px;font-size:11.5px;color:var(--text-3);
-    display:flex;align-items:center;justify-content:space-between;gap:8px;}
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;}
   .dw-foot b{font-weight:600;color:var(--text);font-size:12px;}
   .linkbtn{border:none;background:transparent;color:var(--accent);cursor:pointer;
     font-size:12px;padding:3px 6px;border-radius:5px;font-family:inherit;font-weight:500;}
@@ -454,7 +459,71 @@
   .acct.online .dot{background:var(--success);}
   .acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
-</style></style>
+  /* 素白板 / paper workspace. The drawing surface stays full-bleed. */
+  :root{--bg:#F9F7F2;--surface:#FFFEFB;--surface-2:#F3F0E9;--border:#E8E2D7;
+    --border-2:#DCD4C7;--text:#282820;--text-2:#5A574D;--text-3:#716B60;
+    --accent:#46624B;--accent-soft:rgba(70,98,75,.12);--paper-ink:#526650;
+    --shadow-md:0 7px 24px rgba(48,39,24,.08),0 1px 3px rgba(48,39,24,.04);}
+  [data-theme="dark"]{--accent:#ADC9AC;--accent-soft:rgba(173,201,172,.15);--paper-ink:#ABCAAB;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  #topbar{padding:14px;gap:8px;}
+  .zone{border-radius:14px;}
+  .zone-a{overflow:visible;}
+  .brand{font-size:14px;gap:6px;letter-spacing:.02em;}
+  .brand .logo,.who .av{background:#45614B;}
+  .brand .logo{width:25px;height:25px;}
+  .brand .logo svg{width:16px;height:16px;}
+  .tool.active{box-shadow:inset 0 0 0 1px var(--accent);}
+  .tool,.iconbtn,.menu-btn{transition:background .18s var(--ease),color .18s var(--ease),transform .14s var(--ease);}
+  #propBar,#ppReopen{top:calc(var(--tb-h) + 26px);}
+  #propBar{max-height:calc(100dvh - var(--tb-h) - 94px);}
+  #propBar[hidden],#ppReopen[hidden],#emptyBoard[hidden]{display:none;}
+  #hint{display:none;max-width:calc(100vw - 28px);line-height:1.8;}
+  #hint.show{display:block;}
+  #exportMenu,#menuDropdown,.pop{max-width:calc(100vw - 24px);max-height:calc(100dvh - 74px);overflow:auto;}
+  #drawer{max-width:calc(100vw - 28px);visibility:hidden;transition:transform .28s var(--ease),visibility .28s;}
+  #drawer.show{visibility:visible;}
+  #board{touch-action:none;}
+  #botbar .zoom-pct{width:auto;}
+  #botbar .grid-label{width:auto;}
+  #emptyBoard{position:fixed;z-index:7;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:min(360px,calc(100% - 32px));text-align:center;pointer-events:none;
+    padding:28px 22px 24px;border:1px solid var(--border);border-radius:23px;
+    background:var(--surface);box-shadow:var(--shadow-md);animation:paper-in .36s var(--ease) both;}
+  @keyframes paper-in{from{opacity:0;transform:translate(-50%,calc(-50% + 8px));}
+      to{opacity:1;transform:translate(-50%,-50%);}}
+  #emptyBoard svg{width:76px;height:65px;color:var(--paper-ink);display:block;margin:0 auto 12px;}
+  #emptyBoard h1{font-weight:650;margin:0;font-size:clamp(21px,4vw,27px);letter-spacing:-.04em;}
+  #emptyBoard p{color:var(--text-2);font-size:13px;line-height:1.65;margin:8px 0 18px;}
+  .empty-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;}
+  .empty-action{pointer-events:auto;padding:0 14px;min-height:40px;border-radius:9px;
+    background:var(--surface-2);color:var(--text);font-size:13px;font-weight:600;
+    transition:transform .13s var(--ease),box-shadow .18s var(--ease);}
+  .empty-action.main{background:#45614B;color:#FFF;}
+  .empty-action:hover{box-shadow:0 3px 8px rgba(25,21,13,.16);}
+  .empty-action:active{transform:scale(.97);}
+  @media(max-width:800px){
+    #topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px;}
+    .zone{width:100%;height:42px;}
+    .zone-a{grid-column:1;grid-row:1;}
+    .zone-b{grid-column:1/-1;grid-row:2;justify-self:center;width:max-content;max-width:100%;}
+    .zone-c{grid-column:2;grid-row:1;}
+    .board-id{display:flex;min-width:0;}
+    .board-title{width:100%;min-width:0;max-width:240px;}
+    .zone-a .vline{display:block;margin:0 2px;}
+    #propBar,#ppReopen{top:104px;}
+    #propBar{max-height:calc(100dvh - 168px);}
+    #lockBadge{top:104px;}
+    .iconbtn,.tool,.menu-btn{min-height:34px;}
+    #botbar{bottom:max(8px,env(safe-area-inset-bottom));left:8px;}
+  }
+  @media(max-width:390px){
+    .zone-b .tool{width:27px;}
+    .zone-b .vline{margin:0 2px;}
+    #botbar .grid-label{font-size:0;padding:5px;}
+    #botbar .sep{margin:0 2px;}
+  }
+</style>
 </head>
 <body>
 
@@ -465,13 +534,13 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
     </button>
     <div class="brand">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.58 7.58"/></svg></div>
-      <span>gaoyuan's board</span>
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="m8 16 8-8m-3 0h3v3"/></svg></div>
+      <span>素白板</span>
     </div>
     <div class="vline"></div>
     <div class="board-id">
       <input class="board-title" id="boardTitle" value="Untitled board" aria-label="Board name" spellcheck="false" />
-      <div class="save-dot" id="saveDot"><i></i><span>Saved</span></div>
+      <div class="save-dot" id="saveDot" role="status"><i></i><span>已保存</span></div>
     </div>
   </div>
 
@@ -483,7 +552,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;opacity:.55"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
     <div class="vline"></div>
-    <div class="tools" id="tools">
+    <div class="tools" id="tools" role="group" aria-label="画布工具">
       <button class="tool active" data-tool="select" title="Select / Move — V">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7.07 17 2.22-5.24 5.66-5.66L4 4z"/><path d="M15.95 10.1L18.9 7.15a2.12 2.12 0 0 0 0-3l-3.95 3.95"/></svg>
         <span class="kbd">V</span>
@@ -525,7 +594,7 @@
     <button class="iconbtn" id="redoBtn" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg></button>
     <div class="vline"></div>
     <button class="iconbtn" id="lockBtn" title="Lock canvas (Ctrl+L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
-    <button class="btn btn-export" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="etxt">Export</span></button>
+    <button class="btn btn-export" id="exportBtn" aria-label="导入或导出" aria-controls="exportMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="etxt">Export</span></button>
     <div class="vline"></div>
     <button class="acct" id="acctBtn" title="Account &amp; cloud sync"><span class="dot"></span><span id="acctLabel">Local</span></button>
   </div>
@@ -542,6 +611,7 @@
   <div class="mi" data-act="dark"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark mode</span><span class="tgl" id="tglDark"></span></div>
   <div class="mi" data-act="grid"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Show grid</span><span class="tgl on" id="tglGrid"></span></div>
   <div class="mi" data-act="lock"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Lock canvas</span><span class="tgl" id="tglLock"></span></div>
+  <div class="mi" data-act="unlockAll"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>Unlock all objects</span><span class="shortcut">Ctrl+Shift+L</span></div>
   <div class="grp">Canvas background</div>
   <div class="bg-picker" id="bgPicker"></div>
   <div class="hr"></div>
@@ -561,19 +631,19 @@
 <!-- ============ Bottom bar ============ -->
 <div id="botbar">
   <button id="bbZoomOut" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
-  <span class="zoom-pct" id="bbZoomPct" title="Reset zoom to 100%">100%</span>
+  <button class="zoom-pct" id="bbZoomPct" title="重置缩放到 100%">100%</button>
   <button id="bbZoomIn" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
   <button id="bbZoomFit" title="Zoom to fit (Shift+1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
   <div class="sep"></div>
   <button id="bbUndo" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
   <button id="bbRedo" title="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg></button>
   <div class="sep"></div>
-  <div class="grid-label on" id="bbGrid" title="Toggle grid">
+  <button class="grid-label on" id="bbGrid" title="显示或隐藏网格" aria-pressed="true">
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-    Grid
-  </div>
+    网格
+  </button>
   <div class="sep"></div>
-  <button id="bbHelp" title="Show shortcuts / help">?</button>
+  <button id="bbHelp" title="快捷键和帮助" aria-controls="hint" aria-expanded="false">?</button>
 </div>
 
 <div id="lockBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Canvas locked — view only</div>
@@ -603,6 +673,15 @@
   </div>
 </div>
 
+<section id="emptyBoard" aria-labelledby="emptyTitle" hidden>
+  <svg viewBox="0 0 80 68" fill="none" aria-hidden="true"><rect x="15" y="14" width="40" height="42" rx="3" transform="rotate(-9 35 35)" fill="#E6EDDF" stroke="currentColor"/><path d="M28 10h34a3 3 0 0 1 3 3v32L52 58H28a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3Z" fill="#F5EBD4" stroke="currentColor"/><path d="M52 58V48a3 3 0 0 1 3-3h10M33 23h23M33 30h17M33 37h10" stroke="currentColor" stroke-linecap="round"/></svg>
+  <h1 id="emptyTitle">把第一个想法贴上来</h1>
+  <p>写一张便签，或打开示例看看怎么把想法连起来。</p>
+  <div class="empty-actions">
+    <button class="empty-action main" id="emptyAdd">写第一张便签</button>
+    <button class="empty-action" id="emptyDemo">打开示例白板</button>
+  </div>
+</section>
 <div id="ctx"></div>
 <input id="connLabel" placeholder="Connector label" />
 <div id="exportMenu">
@@ -779,6 +858,7 @@
     n.el.style.background=n.color;
     n.el.style.zIndex = state.order.indexOf(n.id)+1;
     n.el.classList.toggle('sel', selection.has(n.id));
+    n.el.classList.toggle('locked', !!n.locked);
     n.el.querySelectorAll('.palette .sw').forEach(s=>{
       s.style.outline = (rgb(s.style.background)===rgb(n.color)) ? '2px solid rgba(43,41,37,.3)' : 'none';
     });
@@ -851,7 +931,7 @@
       ctx.stroke();
     }
   }
-  function rr(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.moveTo(x+r,y);
+  function rr(ctx,x,y,w,h,r){ ctx.beginPath(); r=Math.min(r,w/2,h/2); ctx.moveTo(x+r,y);
     ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 
   // ===================== CONNECTIONS =====================
@@ -981,19 +1061,19 @@
   function hitTest(wx,wy){
     // topmost first: order (notes+shapes)
     for(let i=state.order.length-1;i>=0;i--){
-      const it=getItem(state.order[i]); if(!it) continue;
+      const it=getItem(state.order[i]); if(!it||it.locked) continue;
       const b=bboxOf(it);
       if(wx>=b.x-3 && wx<=b.x+b.w+3 && wy>=b.y-3 && wy<=b.y+b.h+3) return it;
     }
     // strokes
-    for(let i=state.strokes.length-1;i>=0;i--){ const s=state.strokes[i];
+    for(let i=state.strokes.length-1;i>=0;i--){ const s=state.strokes[i]; if(s.locked) continue;
       for(let j=1;j<s.points.length;j++){ if(distToSeg(wx,wy,s.points[j-1].x,s.points[j-1].y,s.points[j].x,s.points[j].y) <= (s.size/2+5)) return s; } }
     // connections
-    for(let i=state.connections.length-1;i>=0;i--){ const c=state.connections[i]; const g=connGeom(c); if(!g)continue;
+    for(let i=state.connections.length-1;i>=0;i--){ const c=state.connections[i]; if(c.locked) continue; const g=connGeom(c); if(!g)continue;
       const pl=g.poly, tol=Math.max(7,(c.width||2.2)*2.5);
       for(let j=1;j<pl.length;j++){ if(distToSeg(wx,wy,pl[j-1].x,pl[j-1].y,pl[j].x,pl[j].y)<=tol) return c; }
       if(c.label && Math.abs(wx-g.mid.x)<28 && Math.abs(wy-g.mid.y)<12) return c; }
-    for(let i=state.frames.length-1;i>=0;i--){ const f=state.frames[i];
+    for(let i=state.frames.length-1;i>=0;i--){ const f=state.frames[i]; if(f.locked) continue;
       if(wx>=f.x && wx<=f.x+f.w && wy>=f.y && wy<=f.y+f.h) return f; }
     return null;
   }
@@ -1013,6 +1093,7 @@
   function deleteSelection(ids){
     ids = expandGroups(ids);
     ids.forEach(id=>{
+      const _it=getItem(id); if(_it&&_it.locked) return; // locked items cannot be deleted
       // remove connections referencing it
       for(let k=state.connections.length-1;k>=0;k--){ if(state.connections[k].from===id||state.connections[k].to===id) state.connections.splice(k,1); }
       // remove from groups
@@ -1033,7 +1114,7 @@
   const undoStack=[], redoStack=[];
   function serialize(){
     return JSON.stringify({
-      notes:state.notes.map(n=>({id:n.id,kind:'note',x:n.x,y:n.y,w:n.w,h:n.h,color:n.color,rich:n.rich||''})),
+      notes:state.notes.map(n=>({id:n.id,kind:'note',x:n.x,y:n.y,w:n.w,h:n.h,color:n.color,rich:n.rich||'',locked:!!n.locked})),
       shapes:state.shapes, strokes:state.strokes,
       connections:state.connections, order:state.order, groups:state.groups, frames:state.frames.map(f=>({...f}))
     });
@@ -1057,7 +1138,7 @@
   // ===================== ERASER =====================
   function eraseAt(wp, radius, whole){
     for(let i=state.strokes.length-1;i>=0;i--){
-      const s=state.strokes[i];
+      const s=state.strokes[i]; if(s.locked) continue;
       if(whole){
         for(let j=1;j<s.points.length;j++){ if(distToSeg(wp.x,wp.y,s.points[j-1].x,s.points[j-1].y,s.points[j].x,s.points[j].y)<=radius){ state.strokes.splice(i,1); break; } }
         continue;
@@ -1086,21 +1167,16 @@
   function drawGrid(){
     fit(gridC); const w=gridC.width,h=gridC.height;
     gctx.setTransform(1,0,0,1,0,0); gctx.clearRect(0,0,w,h);
-    gctx.fillStyle=bgCanvasColor||'#FFFFFF'; gctx.fillRect(0,0,w,h);
+    gctx.fillStyle=bgPicked ? bgCanvasColor : (darkMode ? '#252720' : '#F9F7F2'); gctx.fillRect(0,0,w,h);
     if(!showGrid) return;
     const step=32*camera.scale*dpr; if(step<6) return;
-    const ox=(camera.x*dpr)%step, oy=(camera.y*dpr)%step;
-    gctx.lineWidth=1; gctx.strokeStyle='#E9E9E7';
+    const ox=((camera.x*dpr)%step+step)%step, oy=((camera.y*dpr)%step+step)%step;
+    gctx.fillStyle=darkMode&&!bgPicked?'rgba(255,255,255,.22)':'rgba(82,70,48,.25)';
+    const dot=Math.max(1,1.15*dpr);
     gctx.beginPath();
-    for(let x=ox;x<w;x+=step){ gctx.moveTo(x,0); gctx.lineTo(x,h); }
-    for(let y=oy;y<h;y+=step){ gctx.moveTo(0,y); gctx.lineTo(w,y); }
-    gctx.stroke();
-    const maj=step*5, mox=(camera.x*dpr)%maj, moy=(camera.y*dpr)%maj;
-    gctx.strokeStyle='#DFDFDC';
-    gctx.beginPath();
-    for(let x=mox;x<w;x+=maj){ gctx.moveTo(x,0); gctx.lineTo(x,h); }
-    for(let y=moy;y<h;y+=maj){ gctx.moveTo(0,y); gctx.lineTo(w,y); }
-    gctx.stroke();
+    for(let x=ox;x<w;x+=step) for(let y=oy;y<h;y+=step)
+      gctx.rect(Math.round(x),Math.round(y),dot,dot);
+    gctx.fill();
   }
   const cssCache={};
   function getCss(v){ if(cssCache[v]) return cssCache[v]; return cssCache[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
@@ -1233,12 +1309,15 @@
       n.el.style.clipPath=`inset(${t}px ${r}px ${b}px ${l}px round ${f.rx}px)`;
     });
   }
-  function renderAll(){ applyCamera(); drawGrid(); drawMain(); drawSel(); syncClip(); drawMinimap(); }
+  function renderAll(){ applyCamera(); drawGrid(); drawMain(); drawSel(); syncClip(); drawMinimap(); syncWorkspaceChrome(); }
 
   // ===================== TOOLS =====================
   function setTool(t){
     tool=t;
-    document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
+    document.querySelectorAll('.tool').forEach(b=>{
+      const active=b.dataset.tool===t;
+      b.classList.toggle('active',active); b.setAttribute('aria-pressed',String(active));
+    });
     board.className='';
     if(t==='pen') board.classList.add('penmode');
     else if(t==='eraser') board.classList.add('erasermode');
@@ -1247,7 +1326,7 @@
     else if(t==='shape') board.classList.add('shapemode');
     else if(t==='frame') board.classList.add('framemode');
     else if(spaceDown) board.classList.add('panmode');
-    renderProps(); syncSelUI(); hideCtx();
+    renderProps(); syncSelUI(); hideCtx(); requestRender();
   }
 
   // ---- connection style panel ----
@@ -1326,7 +1405,7 @@
   // using array methods (this was the crash that killed note dragging entirely).
   function startMoveDrag(w,p){
     const orig=[...expandGroups(selection)].map(id=>{
-      const o=getItem(id); if(!o) return null;
+      const o=getItem(id); if(!o||o.locked) return null;
       if(o.kind==='stroke') return {id,kind:'stroke',points:o.points.map(pt=>({x:pt.x,y:pt.y}))};
       if(o.kind==='connection') return null;          // connections follow their endpoints
       return {id,kind:o.kind,x:o.x,y:o.y};
@@ -1337,7 +1416,7 @@
       const cb={x:f.x,y:f.y,w:f.w,h:f.h};
       ['notes','shapes','strokes'].forEach(k=>{
         state[k].forEach(o=>{
-          if(o===f) return;
+          if(o===f||o.locked) return; // locked children never move with the frame
           const c=centerOf(o);
           if(c && c.x>=cb.x && c.x<=cb.x+cb.w && c.y>=cb.y && c.y<=cb.y+cb.h){
             const ex=orig.find(x=>x.id===o.id);
@@ -1402,7 +1481,7 @@
     else if(drag.type==='marquee'){ const r=drag.rect; const a=toWorld({x:r.x,y:r.y}), b=toWorld({x:r.x+r.w,y:r.y+r.h});
       const sel=new Set(drag.add);
       [...state.order,...state.strokes.map(s=>s.id),...state.connections.map(c=>c.id)].forEach(id=>{
-        const it=getItem(id); if(!it)return; const bb=bboxOf(it); if(!bb)return;
+        const it=getItem(id); if(!it||it.locked)return; const bb=bboxOf(it); if(!bb)return;
         if(bb.x>=Math.min(a.x,b.x)&&bb.y>=Math.min(a.y,b.y)&&bb.x+bb.w<=Math.max(a.x,b.x)&&bb.y+bb.h<=Math.max(a.y,b.y))
           if(it.kind==='note'||it.kind==='shape'||it.kind==='stroke'||it.kind==='connection') sel.add(id);
       });
@@ -1576,7 +1655,8 @@
   }
   function duplicateOffset(){ /* pasted already offset */ }
   function selectAll(){ selection.clear();
-    [...state.order,...state.strokes.map(s=>s.id),...state.connections.map(c=>c.id)].forEach(id=>selection.add(id)); syncSelUI(); }
+    [...state.order,...state.strokes.map(s=>s.id),...state.connections.map(c=>c.id)].forEach(id=>{
+      const it=getItem(id); if(it&&!it.locked) selection.add(id); }); syncSelUI(); }
   function align(mode){ const ids=[...expandGroups(selection)]; if(ids.length<2) return; pushHistory();
     const bs=ids.map(id=>getItem(id)).filter(Boolean).map(bboxOf);
     const L=Math.min(...bs.map(b=>b.x)), R=Math.max(...bs.map(b=>b.x+b.w));
@@ -1619,18 +1699,26 @@
 
   // ===================== EXPORT =====================
   const exportMenu=document.getElementById('exportMenu');
-  document.getElementById('exportBtn').onclick=e=>{ e.stopPropagation();
-    exportMenu.style.display = exportMenu.style.display==='block'?'none':'block';
-    const r=document.getElementById('exportBtn').getBoundingClientRect();
-    exportMenu.style.left=r.left+'px'; exportMenu.style.top=(r.bottom+6)+'px'; };
-  document.addEventListener('click',e=>{ if(!exportMenu.contains(e.target)&&e.target.id!=='exportBtn') exportMenu.style.display='none'; });
-  exportMenu.querySelectorAll('.ci').forEach(ci=>ci.addEventListener('click',()=>{ exportMenu.style.display='none';
+  const exportTrigger=document.getElementById('exportBtn');
+  function closeExport(){ exportMenu.style.display='none'; exportTrigger.setAttribute('aria-expanded','false'); }
+  exportTrigger.onclick=e=>{
+    e.stopPropagation();
+    if(exportMenu.style.display==='block'){ closeExport(); return; }
+    exportMenu.style.display='block'; exportTrigger.setAttribute('aria-expanded','true');
+    const r=exportTrigger.getBoundingClientRect();
+    exportMenu.style.left=Math.max(12,Math.min(r.left,innerWidth-exportMenu.offsetWidth-12))+'px';
+    exportMenu.style.top=(r.bottom+6)+'px';
+  };
+  document.addEventListener('click',e=>{ if(!exportMenu.contains(e.target)&&!exportTrigger.contains(e.target)) closeExport(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&exportMenu.style.display==='block'){ closeExport(); exportTrigger.focus(); } });
+  exportMenu.querySelectorAll('.ci').forEach(ci=>ci.addEventListener('click',()=>{ closeExport();
     const act=ci.dataset.act; if(act==='png') exportPNG(); else if(act==='json') exportJSON(); else if(act==='import') importJSON(); }));
 
   function contentBounds(){ let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;
     const acc=(x,y)=>{mnx=Math.min(mnx,x);mny=Math.min(mny,y);mxx=Math.max(mxx,x);mxy=Math.max(mxy,y);};
     state.notes.forEach(n=>{acc(n.x,n.y);acc(n.x+n.w,n.y+n.h);});
     state.shapes.forEach(s=>{const b=bboxOf(s);acc(b.x,b.y);acc(b.x+b.w,b.y+b.h);});
+    state.frames.forEach(f=>{acc(f.x,f.y);acc(f.x+f.w,f.y+f.h);});
     state.strokes.forEach(s=>s.points.forEach(p=>acc(p.x,p.y)));
     if(!isFinite(mnx)) return {x:-400,y:-300,w:800,h:600};
     return {x:mnx-60,y:mny-60,w:(mxx-mnx)+120,h:(mxy-mny)+120}; }
@@ -1639,13 +1727,26 @@
     const c=document.createElement('canvas'); c.width=(b.w)*sc; c.height=(b.h)*sc;
     const x=c.getContext('2d'); x.fillStyle=bgCanvasColor||'#FFFFFF'; x.fillRect(0,0,c.width,c.height);
     x.setTransform(sc,0,0,sc,-b.x,-b.y);
-    // strokes
-    state.strokes.forEach(s=>{ if(s.points.length<2)return; x.strokeStyle=s.color; x.lineWidth=s.size; x.lineCap='round'; x.lineJoin='round';
-      x.beginPath(); x.moveTo(s.points[0].x,s.points[0].y); for(let i=1;i<s.points.length;i++)x.lineTo(s.points[i].x,s.points[i].y); x.stroke(); });
+    // frames (drawn first, behind their content — matches the live canvas)
+    state.frames.forEach(f=>drawFrame(x,f));
+    // strokes (clipped to their enclosing frame, like the live view)
+    state.strokes.forEach(s=>{ if(s.points.length<1)return;
+      const ef=enclosingFrame(s);
+      if(ef){ x.save(); rr(x,ef.x,ef.y,ef.w,ef.h,ef.rx); x.clip(); }
+      x.strokeStyle=s.color; x.lineWidth=s.size; x.lineCap='round'; x.lineJoin='round';
+      x.beginPath(); x.moveTo(s.points[0].x,s.points[0].y);
+      for(let i=1;i<s.points.length;i++) x.lineTo(s.points[i].x,s.points[i].y);
+      if(s.points.length===1) x.lineTo(s.points[0].x+0.5,s.points[0].y+0.5);
+      x.stroke();
+      if(ef) x.restore(); });
     // connections
     state.connections.forEach(cc=>renderConn(x,cc,false));
-    // shapes
-    state.order.forEach(id=>{ const it=getItem(id); if(it&&it.kind==='shape') drawShape(x,it); });
+    // shapes (in z-order, clipped to their enclosing frame)
+    state.order.forEach(id=>{ const it=getItem(id); if(it&&it.kind==='shape'){
+      const ef=enclosingFrame(it);
+      if(ef){ x.save(); rr(x,ef.x,ef.y,ef.w,ef.h,ef.rx); x.clip(); drawShape(x,it); x.restore(); }
+      else drawShape(x,it);
+    } });
     // notes (filled + wrapped text)
     state.notes.forEach(n=>{ x.fillStyle=n.color; rr(x,n.x,n.y,n.w,n.h,10); x.fill();
       x.fillStyle='#2B2925'; x.font='14px '+getCss('--sans'); x.textAlign='left'; x.textBaseline='top';
@@ -1657,14 +1758,15 @@
     let yy=y; paras.forEach(par=>{ const words=par.split(/(\s+)/); let line='';
       for(const wd of words){ const test=line+wd; if(ctx.measureText(test).width>maxW && line){ ctx.fillText(line,x,yy); yy+=lh; line=wd.replace(/^\s+/,''); } else line=test; }
       ctx.fillText(line,x,yy); yy+=lh; }); }
-  function exportJSON(){ const data=JSON.stringify({notes:state.notes.map(n=>({id:n.id,x:n.x,y:n.y,w:n.w,h:n.h,color:n.color,rich:n.rich})),
-    shapes:state.shapes,strokes:state.strokes,connections:state.connections,order:state.order,groups:state.groups},null,2);
+  function exportJSON(){ const data=JSON.stringify({notes:state.notes.map(n=>({id:n.id,x:n.x,y:n.y,w:n.w,h:n.h,color:n.color,rich:n.rich,locked:!!n.locked})),
+    shapes:state.shapes,strokes:state.strokes,connections:state.connections,frames:state.frames,order:state.order,groups:state.groups},null,2);
     download(new Blob([data],{type:'application/json'}),'素白板.json'); toast('已导出 JSON'); }
   function importJSON(){ const inp=document.createElement('input'); inp.type='file'; inp.accept='application/json';
     inp.onchange=()=>{ const f=inp.files[0]; if(!f)return; const rd=new FileReader();
       rd.onload=()=>{ try{ const o=JSON.parse(rd.result); pushHistory();
         state.notes=o.notes.map(n=>({...n,el:null})); state.shapes=o.shapes||[]; state.strokes=o.strokes||[];
         state.connections=o.connections||[]; state.order=o.order||[]; state.groups=o.groups||[];
+        state.frames=o.frames||[]; frameSeq=state.frames.length;
         rebuildAllNotes(); selection.clear(); requestRender(); toast('已导入'); }catch(err){ toast('JSON 解析失败'); } };
       rd.readAsText(f); }; inp.click(); }
   function download(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
@@ -1677,9 +1779,10 @@
     const mod=e.ctrlKey||e.metaKey;
     if(mod && e.key.toLowerCase()==='s'){ e.preventDefault(); saveCurrent(); return; }
     if(mod && e.key.toLowerCase()==='k'){ e.preventDefault(); drawer.classList.contains('show')?closeDrawer():openDrawer(); return; }
+    const focused=e.target;
+    if(focused?.isContentEditable || focused?.matches?.('input,textarea,select')) return;
+    if(e.code==='Space'&&focused?.closest?.('button,[role="button"]')) return;
     if(e.code==='Space'){ spaceDown=true; if(!drag) board.classList.add('panmode'); e.preventDefault(); return; }
-    const editing=document.activeElement && document.activeElement.isContentEditable;
-    if(editing) return;
     const k=e.key.toLowerCase();
     if(mod && k==='z'){ e.preventDefault(); e.shiftKey?redo():undo(); return; }
     if(mod && k==='y'){ e.preventDefault(); redo(); return; }
@@ -1688,6 +1791,7 @@
     if(mod && k==='d'){ e.preventDefault(); copySel(); pasteSel(true); return; }
     if(mod && k==='g'){ e.preventDefault(); e.shiftKey?ungroup():group(); return; }
     if(mod && k==='a'){ e.preventDefault(); selectAll(); return; }
+    if(mod && e.shiftKey && k==='l'){ e.preventDefault(); unlockAll(); return; }
     // 1/2/3 switch connector route (applies to selection, else sets the default)
     if(k==='1'||k==='2'||k==='3'){
       const r={'1':'straight','2':'elbow','3':'curve'}[k];
@@ -1871,6 +1975,10 @@
       h+=_sect('Layer',_acts(ACT_LAYER));
       h+=_sect('Actions',_acts(ACT_EDIT));
     }
+    if(sel.length) h+=_sect('Lock',_seg('locked',[
+      {v:0,l:'Off',t:'Editable — can be selected, moved and edited'},
+      {v:1,l:'On',t:'Locked — cannot be selected, moved or edited'}],
+      (one&&one.locked)?1:0));
     ppBody.innerHTML=h;
   }
 
@@ -1927,6 +2035,11 @@
       case 'frameBg':    frameBg=v;     each(o=>{ if(o.kind==='frame') o.bg=v; }); break;
       case 'frameRx':    frameRx=v;     each(o=>{ if(o.kind==='frame') o.rx=v; }); break;
       case 'frameName':  each(o=>{ if(o.kind==='frame') o.name=v; }); break;
+      case 'locked':   if(!items.length) break; if(!live) pushHistory();
+        items.forEach(o=>{ o.locked = (v==='1'||v===1);
+          if(o.locked) selection.delete(o.id);                       // locked items drop out of selection
+          if(o.kind==='note'&&o.el){ o.el.classList.toggle('locked',!!o.locked); } });
+        syncSelUI(); break;
       case 'canvasBg':   setCanvasBg(v); break;
       case 'gridToggle': setGrid(v==='on'); break;
     }
@@ -1990,6 +2103,7 @@
       case 'dark':  setDark(!darkMode); break;
       case 'grid':  setGrid(!showGrid); break;
       case 'lock':  setLocked(!locked); break;
+      case 'unlockAll': closeMenu(); unlockAll(); break;
     }
   });
 
@@ -2010,6 +2124,7 @@
     showGrid=on;
     document.getElementById('tglGrid').classList.toggle('on',on);
     document.getElementById('bbGrid').classList.toggle('on',on);
+    document.getElementById('bbGrid').setAttribute('aria-pressed',String(on));
     lsSet('sbw.grid',on); requestRender(); renderProps();
   }
   function setLocked(on){
@@ -2030,7 +2145,16 @@
       clearSelection();
     }
     toast(on?'Canvas locked — view only':'Canvas unlocked');
-    renderProps();
+    renderProps(); requestRender();
+  }
+  function unlockAll(){
+    pushHistory();
+    let count=0;
+    [...state.order,...state.strokes.map(s=>s.id),...state.connections.map(c=>c.id),...state.frames.map(f=>f.id)]
+      .forEach(id=>{ const o=getItem(id); if(o&&o.locked){ o.locked=false; count++; } });
+    state.notes.forEach(n=>{ if(n.el) n.el.classList.toggle('locked',false); });
+    if(count) toast('已解锁 '+count+' 个对象'); else toast('没有锁定对象');
+    syncSelUI(); requestRender(); checkDirty(); renderProps();
   }
   function resetCanvas(){
     if(!confirm('Reset this canvas?\nEvery object on it will be permanently removed.')) return;
@@ -2042,6 +2166,7 @@
     syncSelUI(); requestRender(); checkDirty(); toast('Canvas reset');
   }
   document.getElementById('lockBtn').addEventListener('click',()=>setLocked(!locked));
+  window.__dbg={ get state(){ return state; }, get sel(){ return selection; }, get camera(){ return camera; }, bounds:()=>contentBounds(), render:()=>requestRender() }; // TEMP test hook — removed before deploy
 
   // ===================== BOTTOM BAR =====================
   document.getElementById('bbUndo').onclick=()=>undo();
@@ -2055,8 +2180,10 @@
   // hint: click to dismiss; ? button in bottom bar toggles it
   const hintEl=document.getElementById('hint');
   const bbHelp=document.getElementById('bbHelp');
-  if(hintEl) hintEl.addEventListener('click',()=>{ hintEl.style.display='none'; });
-  if(bbHelp) bbHelp.onclick=()=>{ if(hintEl) hintEl.style.display=(hintEl.style.display==='none')?'':'none'; };
+  function setHelp(show){ hintEl.classList.toggle('show',show); bbHelp.setAttribute('aria-expanded',String(show)); }
+  hintEl.addEventListener('pointerdown',e=>e.stopPropagation());
+  hintEl.addEventListener('click',()=>setHelp(false));
+  bbHelp.onclick=()=>setHelp(!hintEl.classList.contains('show'));
 
   // ===================== RESTORE PREFERENCES =====================
   function restorePrefs(){
@@ -2079,7 +2206,7 @@
   const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
   const lsSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ toast('本地存储写入失败'); } };
 
-  let cfg     = lsGet(K_CFG,{url:'',key:''});
+  let cfg     = lsGet(K_CFG,{url:'https://ghlbpxlyclmgsawfjhqt.supabase.co', key:'sb_publishable_C6fWEAkFhX1w5jefoTvaZQ_rMtVk8x3'});
   let session = lsGet(K_SESS,null);   // {access_token,refresh_token,expires_at,user:{id,email}}
 
   const trimUrl   = u => String(u||'').trim().replace(/\/+$/,'');
@@ -2165,7 +2292,7 @@
   }
 
   // ---- storage abstraction: identical surface, two backends ----
-  const emptyDoc = () => JSON.stringify({notes:[],shapes:[],strokes:[],connections:[],order:[],groups:[]});
+  const emptyDoc = () => JSON.stringify({notes:[],shapes:[],strokes:[],connections:[],order:[],groups:[],frames:[]});
   const nowISO   = () => new Date().toISOString();
 
   const LocalStore={
@@ -2273,7 +2400,7 @@
       zoomToFit(); requestRender(); renderList(); closeDrawer();
     }catch(e){ toast('打开失败：'+e.message); }
   }
-  async function newBoard(seedFn){
+  async function newBoard(seedFn, {focusTitle=true, title='未命名画布'}={}){
     await saveCurrent(true);
     loadingBoard=true;
     try{
@@ -2283,10 +2410,10 @@
       if(seedFn) seedFn();
       const doc=serialize(), n=countItems();
       restore(keep); loadingBoard=false;
-      const b=await store().create('未命名画布',doc,n);
+      const b=await store().create(title,doc,n);
       boards.unshift({id:b.id,title:b.title,item_count:n,created_at:b.created_at,updated_at:b.updated_at});
       await openBoard(b.id,true);
-      const t=document.getElementById('boardTitle'); t.focus(); t.select();
+      if(focusTitle){ const t=document.getElementById('boardTitle'); t.focus(); t.select(); }
       toast('已新建画布');
     }catch(e){ loadingBoard=false; toast('新建失败：'+e.message); }
   }
@@ -2479,7 +2606,7 @@
   document.addEventListener('click',e=>{ if(!acctPop.contains(e.target)&&e.target!==acctBtn&&!acctBtn.contains(e.target)) closeAcct(); });
 
   // ===================== SEED DEMO =====================
-  // Built into a fresh board the first time the app boots with no saved canvases.
+  // The sample gets its own board; it never adds content to an existing canvas.
   function seedDemo(){
     const a=makeNote(-280,-60,noteColor,''); a.el.querySelector('.txt').innerHTML='<b>产品头脑风暴</b><br>从用户痛点出发';
     const b=makeNote(60,-150,NOTE_COLORS[2],''); b.el.querySelector('.txt').innerHTML='<i>用户旅程地图</i>';
@@ -2512,8 +2639,32 @@
     if(last && last.id && boards.find(b=>b.id===last.id)) target=last.id;
     else if(boards.length) target=boards[0].id;
     if(target) await openBoard(target,true);
-    else await newBoard(seedDemo);
+    else await newBoard(undefined,{focusTitle:false});
   }
+
+  // ============ First-use workspace ============
+  const emptyCard=document.getElementById('emptyBoard');
+  const demoButton=document.getElementById('emptyDemo');
+  function syncWorkspaceChrome(){
+    const empty=!!curId&&!countItems()&&!state.frames.length&&!selection.size&&tool==='select';
+    emptyCard.hidden=!empty||locked;
+    const compact=innerWidth<=800;
+    const idle=tool==='select'&&!selection.size;
+    propBar.hidden=idle&&(compact||empty);
+    ppReopen.hidden=propBar.hidden;
+  }
+  document.getElementById('emptyAdd').onclick=()=>{
+    if(!curId||locked||emptyCard.hidden) return;
+    const at=toWorld({x:board.clientWidth/2,y:board.clientHeight/2});
+    pushHistory(); const n=makeNote(at.x-92,at.y-76,noteColor,'');
+    selectOnly(n.id); enterEdit(n); requestRender(); checkDirty();
+  };
+  demoButton.onclick=async()=>{
+    if(!curId||locked||demoButton.disabled) return;
+    demoButton.disabled=true;
+    try{ await newBoard(seedDemo,{focusTitle:false,title:'示例 · 产品头脑风暴'}); }
+    finally{ demoButton.disabled=false; requestRender(); }
+  };
 
   // ===================== INIT =====================
   setTool('select');
