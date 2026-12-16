@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Audio 合成器 · 实时频谱与波形粒子</title>
+<style>
+/* ============================================================
+   基础主题：深色乐器面板。--h / --accent 由音符音高实时改写
+   ============================================================ */
+:root{
+  --h: 255;
+  --accent: hsl(255, 95%, 66%);
+  --bg: #080b14;
+  --panel1: #0d1322;
+  --panel2: #0a0f1c;
+  --card: #121a2c;
+  --track: #26304a;
+  --line: rgba(150,180,230,.13);
+  --txt: #e7edfa;
+  --dim: #8593ad;
+  --board1: #0a0f1c;
+  --board2: #05070e;
+  --boardEdge: #1d2740;
+}
+/* 三套乐器主题：冷色科技 / 墨色朱砂 / 玫瑰木琥珀 */
+html.instr-guzheng{
+  --bg:#120d0a; --panel1:#211710; --panel2:#160f0a; --card:#241a12;
+  --track:#3a2a1c; --line:rgba(214,169,96,.20); --txt:#f5e7cf; --dim:#b49b76;
+  --board1:#2a1a10; --board2:#160d08; --boardEdge:#7a3b28;
+}
+html.instr-guitar{
+  --bg:#150d09; --panel1:#27170e; --panel2:#190e08; --card:#301d12;
+  --track:#40291a; --line:rgba(232,176,98,.18); --txt:#f8ead4; --dim:#bd9c76;
+  --board1:#3b2316; --board2:#1c1009; --boardEdge:#8a5830;
+}
+*{ box-sizing: border-box; }
+html, body{ height: 100%; margin: 0; }
+body{
+  background: var(--bg);
+  color: var(--txt);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+}
+button, input{ font-family: inherit; }
+.app{ position: relative; height: 100dvh; display: flex; flex-direction: column; }
+
+/* 左上角单行操作提示 */
+.hint{
+  position: absolute; top: 12px; left: 18px; z-index: 6;
+  margin: 0; font-size: 12px; color: var(--dim);
+  letter-spacing: .2px; white-space: nowrap; pointer-events: none;
+}
+.status{
+  position: absolute; top: 12px; right: 18px; z-index: 6;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--dim); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.dot{ width: 7px; height: 7px; border-radius: 50%; background: var(--track); display: inline-block; }
+.dot.on{ background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+/* ---------- 上半：可视化舞台 ---------- */
+.stage{ position: relative; flex: 1 1 auto; min-height: 180px; overflow: hidden; }
+#scope{ display: block; width: 100%; height: 100%; }
+.stage-meta{
+  position: absolute; right: 18px; bottom: 12px;
+  display: flex; align-items: center; gap: 16px;
+  font-size: 11px; color: var(--dim);
+  font-variant-numeric: tabular-nums; pointer-events: none;
+}
+#noteReadout{ color: var(--accent); font-weight: 600; min-width: 128px; text-align: right; }
+.level{ display: flex; align-items: center; gap: 6px; }
+.level i{ display: block; width: 72px; height: 5px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.level em{ display: block; height: 100%; width: 0%; border-radius: 3px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+.boot{
+  position: absolute; inset: 0; z-index: 5; display: grid; place-items: center;
+  background: radial-gradient(ellipse at center, rgba(10,16,30,.5), rgba(8,11,20,.92));
+  transition: opacity .35s ease, visibility 0s linear 0s;
+}
+.boot.hidden{ opacity: 0; visibility: hidden; pointer-events: none; }
+.boot-card{
+  text-align: center; padding: 26px 36px; border: 1px solid var(--line);
+  border-radius: 14px; background: rgba(12,18,32,.85);
+  box-shadow: 0 18px 60px rgba(0,0,0,.5);
+}
+.boot-title{ font-size: 13px; letter-spacing: 3px; font-weight: 700; color: var(--accent); }
+.boot-sub{ margin-top: 8px; font-size: 12px; color: var(--dim); }
+.boot-card button{
+  margin-top: 18px; padding: 9px 22px; border-radius: 9px;
+  border: 1px solid var(--accent); background: var(--accent);
+  color: #06101c; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.boot-card button:hover{ filter: brightness(1.1); }
+.boot-note{ margin-top: 12px; font-size: 10px; color: #65728c; }
+
+/* 乐器徽标（印章 + 中英文名） */
+.instrument-badge{
+  position: absolute; top: 38px; left: 18px; z-index: 4; pointer-events: none;
+  display: flex; align-items: center; gap: 9px; opacity: .9;
+}
+.instrument-badge .seal{
+  width: 32px; height: 32px; border-radius: 5px; display: grid; place-items: center;
+  font: 600 18px/1 "Songti SC", "STSong", "SimSun", serif; color: #fff2e2;
+  background: linear-gradient(145deg, #2b4a78, #16233c);
+  border: 1px solid rgba(255,220,190,.28); box-shadow: 0 2px 10px rgba(0,0,0,.4);
+}
+html.instr-guzheng .instrument-badge .seal{
+  background: linear-gradient(145deg, #b8402e, #8d2a1e); box-shadow: 0 2px 12px rgba(184,64,46,.45);
+}
+html.instr-guitar .instrument-badge .seal{ background: linear-gradient(145deg, #a9682f, #6d3d19); }
+.instrument-badge .btxt{ font-size: 10px; letter-spacing: 2px; color: var(--dim); line-height: 1.5; }
+.instrument-badge .btxt b{ display: block; font-size: 14px; letter-spacing: 3px; color: var(--accent); font-weight: 600; }
+
+/* ---------- 中部：控制台 ---------- */
+.controls{
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 7px; padding: 9px 12px;
+  background: linear-gradient(180deg, var(--panel1), var(--panel2));
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.grp{ display: flex; align-items: center; gap: 7px; padding-right: 9px; border-right: 1px solid var(--line); }
+.grp:last-child{ border-right: 0; padding-right: 0; }
+.glabel{ font-size: 10px; letter-spacing: 1.1px; color: var(--dim); white-space: nowrap; }
+
+.seg{ display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button{ border: 0; background: transparent; color: var(--dim); padding: 6px 7px; font-size: 11px; cursor: pointer; }
+.seg button:hover:not(:disabled){ color: var(--txt); background: rgba(255,255,255,.06); }
+.seg button.on{ background: var(--accent); color: #06101c; font-weight: 700; box-shadow: 0 0 14px -2px var(--accent); }
+.seg.inst button{ padding: 6px 9px; font-weight: 600; }
+.seg.disabled{ opacity: .38; filter: grayscale(.6); }
+.seg button:disabled{ cursor: not-allowed; }
+
+.sliders{ display: flex; gap: 8px; }
+.sld{ display: flex; flex-direction: column; gap: 4px; width: 76px; font-size: 10px; color: var(--dim); }
+.sld > span{ display: flex; justify-content: space-between; }
+.sld b{ color: var(--txt); font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type=range]{
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+  border-radius: 3px; outline: none; cursor: pointer;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--fill, 40%), var(--track) var(--fill, 40%), var(--track) 100%);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%;
+  background: #eaf2ff; border: 2px solid var(--accent); box-shadow: 0 0 8px var(--accent);
+}
+input[type=range]::-moz-range-thumb{
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #eaf2ff; border: 2px solid var(--accent); box-shadow: 0 0 8px var(--accent);
+}
+
+.tgl{
+  display: flex; align-items: center; gap: 6px; padding: 7px 8px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  color: var(--dim); font-size: 11px; cursor: pointer; white-space: nowrap;
+}
+.tgl i{ width: 22px; height: 12px; border-radius: 7px; background: var(--track); position: relative; transition: .2s; }
+.tgl i::after{ content: ''; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: #8895b0; transition: .2s; }
+.tgl.on{ color: var(--txt); border-color: var(--accent); }
+.tgl.on i{ background: var(--accent); }
+.tgl.on i::after{ left: 12px; background: #08111f; }
+
+.oct{ display: flex; align-items: center; gap: 6px; }
+.oct button{ width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--txt); cursor: pointer; font-size: 14px; line-height: 1; }
+.oct button:hover{ border-color: var(--accent); }
+.oct b{ min-width: 62px; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; }
+
+.primary{
+  padding: 8px 11px; border-radius: 8px; border: 1px solid var(--accent);
+  background: rgba(255,255,255,.04); color: var(--accent);
+  font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.primary:hover{ background: rgba(255,255,255,.10); }
+.primary.playing{ background: var(--accent); color: #06101c; }
+.ghost{ padding: 8px 9px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--dim); font-size: 11px; cursor: pointer; white-space: nowrap; }
+.ghost:hover{ color: var(--txt); border-color: var(--dim); }
+
+/* ---------- 下半：双八度钢琴键盘 ---------- */
+.keyboard{
+  position: relative; flex: 0 0 auto; height: clamp(190px, 38vh, 320px);
+  padding: 10px 16px 16px; background: linear-gradient(var(--board1), var(--board2));
+  border-top: 2px solid var(--boardEdge);
+}
+.keyboard::before{
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .35;
+}
+.keys{ position: relative; display: flex; width: 100%; height: 100%; user-select: none; touch-action: none; }
+.key{
+  position: relative; cursor: pointer; display: flex; flex-direction: column;
+  justify-content: flex-end; align-items: center; padding-bottom: 9px;
+  transition: background .07s, transform .07s, box-shadow .07s, opacity .2s;
+}
+.white{
+  flex: 1; z-index: 1;
+  background: linear-gradient(180deg, #fbfdff 0%, #eef2fa 70%, #d8dfee 100%);
+  border: 1px solid #9aa6bd; border-top: 0; border-radius: 0 0 7px 7px;
+  box-shadow: inset 0 -9px 14px rgba(70,90,130,.16), 0 3px 0 #6f7d97;
+}
+.black{
+  position: absolute; top: 0; z-index: 3; height: 62%;
+  width: calc(100% / 14 * .62); transform: translateX(-50%); padding-bottom: 7px;
+  background: linear-gradient(180deg, #38415c 0%, #161c2d 60%, #0a0e1a 100%);
+  border: 1px solid #05070d; border-top: 0; border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 6px rgba(0,0,0,.6), inset 0 -5px 8px rgba(255,255,255,.06);
+}
+.key .nn{ font-size: 10px; color: #7d89a0; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+.key .kb{
+  font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #5b6882; background: rgba(120,140,180,.16); border-radius: 4px; padding: 2px 5px;
+}
+.black .nn{ font-size: 9px; color: #8d9ab4; margin-bottom: 4px; }
+.black .kb{ color: #b9c6df; background: rgba(255,255,255,.10); }
+.white.active{
+  background: linear-gradient(180deg, hsla(var(--h),100%,92%,1), hsla(var(--h),90%,72%,1));
+  box-shadow: inset 0 0 22px hsla(var(--h),100%,60%,.55), 0 0 18px hsla(var(--h),100%,60%,.55);
+  transform: translateY(2px);
+}
+.black.active{
+  background: linear-gradient(180deg, hsla(var(--h),85%,55%,1), hsla(var(--h),85%,28%,1));
+  box-shadow: 0 0 18px hsla(var(--h),100%,60%,.7);
+  transform: translateX(-50%) translateY(2px);
+}
+/* 音阶约束打开时，非音级键视觉弱化（古筝为五声音阶，F/B 也会弱化） */
+.app.scale-on .key.out-scale{ opacity: .3; filter: saturate(.4); }
+.app.scale-on .key.out-scale:hover{ opacity: .62; }
+
+/* ============================================================
+   乐器专属界面
+     合成器 = 钢琴黑白键（14 白 + 10 黑，单行）
+     古筝   = 上下两排各 12 根竖弦（下排 Z…M / 上排 Q…U）
+     吉他   = 下排 12 品位 + 上排 6 品位 / 6 弦
+   后两者按「屏幕上行 ↔ 物理上排、屏幕下行 ↔ 物理下排」排列，
+   左右顺序与键盘一致；三套布局共用 data-idx(0-23) → KEY_CODES、
+   .nn 音名 + .kb 电脑按键标注、.active 整块按下态、事件委托与滑奏。
+   差异只在几何与材质，交互逻辑完全一致。
+   ============================================================ */
+.hit{ display: none; pointer-events: none; }
+.pad{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+
+/* 上下两行布局：屏幕上行 ↔ 物理上排 Q…U(slot 12–23)，下行 ↔ 物理下排 Z…M(slot 0–11)。
+   左右顺序与物理键盘完全一致，避免「屏幕竖排 / 按键横排」或跨排跳跃。 */
+.rows{ display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-width: 0; width: 100%; height: 100%; }
+.row{ position: relative; display: flex; flex: 1 1 0; min-height: 0; border-radius: 8px; overflow: hidden; }
+.row-label, .zone-tag{
+  position: absolute; top: 8px; z-index: 5; pointer-events: none;
+  font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .4px; color: rgba(255,235,200,.72); text-shadow: 0 1px 3px rgba(0,0,0,.9);
+}
+.row-label{ left: 9px; }
+.zone-tag{ right: 9px; color: rgba(255,215,160,.85); }
+
+/* 古筝 / 吉他的单元本体就是可按的键：整块变色 + 下压，与钢琴按下态一致 */
+html.instr-guzheng .key, html.instr-guitar .key{
+  flex: 1 1 0; min-width: 0; height: 100%;
+  cursor: pointer; user-select: none;
+  transition: background .07s, box-shadow .07s, transform .07s, opacity .2s;
+}
+html.instr-guzheng .key.active, html.instr-guitar .key.active{ transform: translateY(2px); }
+
+/* --- 古筝：上下两排各 12 根竖弦。正声弦（五声）亮、偏音弦暗，底部为实体拨弦块 --- */
+html.instr-guzheng .keyboard{
+  background:
+    repeating-linear-gradient(90deg, rgba(255,220,160,.020) 0 1px, transparent 1px 11px),
+    linear-gradient(180deg, var(--board1), var(--board2));
+}
+html.instr-guzheng .keys{
+  gap: 0; padding: 4px 6px;
+  border-left: 3px solid #8a4a2a; border-right: 3px solid #8a4a2a;
+  background: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.06) 40%, rgba(0,0,0,.46));
+  box-shadow: inset 0 0 40px rgba(0,0,0,.55);
+}
+html.instr-guzheng .row{
+  border: 1px solid rgba(214,169,96,.18);
+  background: linear-gradient(180deg, rgba(0,0,0,.30), rgba(0,0,0,.04) 40%, rgba(0,0,0,.34));
+}
+html.instr-guzheng .row::before{
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, #c79a5c, #6d4527); opacity: .8;
+}
+html.instr-guzheng .key{
+  flex: 1 1 0; height: 100%; display: flex; flex-direction: column;
+  justify-content: flex-end; align-items: center; padding-bottom: 8px;
+  background: linear-gradient(180deg, rgba(255,220,170,.05), rgba(0,0,0,.16));
+  border-right: 1px solid rgba(214,169,96,.10);
+}
+html.instr-guzheng .key .hit{
+  display: block; position: absolute; top: 7%; bottom: 31%; left: 50%; width: 3px;
+  transform: translateX(-50%); border-radius: 3px;
+  background: linear-gradient(180deg, rgba(255,235,190,.35), #e5c58a 30%, #b98c4e 75%, rgba(160,110,55,.30));
+  box-shadow: 0 0 4px rgba(240,205,140,.45);
+}
+html.instr-guzheng .key.half .hit{
+  width: 1.5px; opacity: .6; box-shadow: none;
+  background: linear-gradient(180deg, rgba(190,110,85,.20), #a8563f 45%, #6d3327 85%, transparent);
+}
+html.instr-guzheng .key .bridge{
+  position: absolute; top: var(--bridge, 30%); left: 50%; width: 76%; height: 5px;
+  transform: translateX(-50%) rotate(-4deg); border-radius: 3px; pointer-events: none;
+  background: linear-gradient(180deg, #d8b47a, #7a4d2b); box-shadow: 0 2px 4px rgba(0,0,0,.55); opacity: .85;
+}
+/* 底部实体拨弦块：白键般的高对比底色 + 音名 + 电脑按键标注 */
+html.instr-guzheng .key .pad{
+  position: relative; z-index: 2; width: 86%; min-height: 44px; border-radius: 0 0 7px 7px;
+  background: linear-gradient(180deg, #f5e6c9, #ddc499 72%, #b8946a);
+  border: 1px solid #8a6438; box-shadow: inset 0 -4px 8px rgba(90,55,20,.25), 0 3px 0 #6b4526;
+}
+html.instr-guzheng .key.half .pad{
+  background: linear-gradient(180deg, #9c8268, #705943 72%, #4d3a2b); border-color: #4a3527;
+}
+html.instr-guzheng .key .nn{ font-size: 10px; font-weight: 600; color: #5a3d20; font-variant-numeric: tabular-nums; }
+html.instr-guzheng .key.half .nn{ color: #e8d5b8; }
+html.instr-guzheng .key .kb{
+  font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #3f2a14; background: rgba(255,255,255,.42); border-radius: 3px; padding: 2px 4px;
+}
+html.instr-guzheng .key.half .kb{ color: #f0dcc0; background: rgba(0,0,0,.32); }
+html.instr-guzheng .key.active{
+  background: hsla(var(--h),85%,55%,.20); box-shadow: inset 0 0 26px hsla(var(--h),100%,60%,.35);
+}
+html.instr-guzheng .key.active .pad{
+  background: linear-gradient(180deg, hsla(var(--h),100%,88%,1), hsla(var(--h),90%,68%,1));
+  box-shadow: inset 0 0 14px hsla(var(--h),100%,60%,.6), 0 0 16px hsla(var(--h),100%,60%,.7);
+}
+html.instr-guzheng .key.active .hit{
+  width: 4px;
+  background: linear-gradient(180deg, hsla(var(--h),100%,88%,.7), hsla(var(--h),95%,66%,1));
+  box-shadow: 0 0 12px 2px hsla(var(--h),100%,65%,.85);
+  animation: stringVibe .12s linear infinite alternate;
+}
+@keyframes stringVibe{
+  from{ transform: translateX(-50%) translateX(-1.5px); }
+  to  { transform: translateX(-50%) translateX(1.5px); }
+}
+
+/* --- 吉他：下排 12 品位 + 上排 6 品位 / 6 弦（上下两行与物理键盘两排同构） --- */
+html.instr-guitar .keyboard{
+  background:
+    repeating-linear-gradient(0deg, rgba(255,220,170,.025) 0 1px, transparent 1px 16px),
+    linear-gradient(180deg, var(--board1), var(--board2));
+}
+html.instr-guitar .keys{ padding: 4px 6px; background: none; border: 0; box-shadow: none; }
+html.instr-guitar .row{
+  border: 1px solid rgba(232,176,98,.18);
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 1px, transparent 1px 14px),
+    linear-gradient(180deg, #4a2c19, #2a170d);
+  box-shadow: inset 0 0 26px rgba(0,0,0,.55);
+}
+html.instr-guitar .row::before{
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, #d9c9a8, #6b5230); opacity: .55;
+}
+/* 按弦区：18 个品位单元，每个都是实体按键（品丝 + 品位点 + 音名 + 电脑按键） */
+html.instr-guitar .key.fret{
+  flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end;
+  align-items: center; padding-bottom: 6px;
+  border-right: 2px solid rgba(225,210,180,.55);
+  background: linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.26));
+}
+html.instr-guitar .key.fret .hit{
+  display: block; position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+  width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f2dfba, #b9976a 60%, #7c5c3a);
+  box-shadow: 0 2px 4px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,240,210,.35);
+}
+html.instr-guitar .key.fret.half .hit{
+  width: 8px; height: 8px;
+  background: radial-gradient(circle at 35% 30%, #8a6642, #3c2515 70%);
+}
+html.instr-guitar .key.fret .pad{
+  position: relative; z-index: 2; width: 88%; min-height: 38px; border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #e8d2ab, #c4a374 72%, #9a7850);
+  border: 1px solid #6d4c2c; box-shadow: inset 0 -3px 7px rgba(60,35,15,.28), 0 2px 0 #4a3019;
+}
+html.instr-guitar .key.fret.half .pad{
+  background: linear-gradient(180deg, #8c7259, #5f4a38 72%, #42301f); border-color: #3d2a1a;
+}
+html.instr-guitar .key.fret .nn{ font-size: 9px; font-weight: 600; color: #4a3118; font-variant-numeric: tabular-nums; }
+html.instr-guitar .key.fret.half .nn{ color: #e3cdae; }
+html.instr-guitar .key.fret .kb{
+  font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #38230f; background: rgba(255,255,255,.38); border-radius: 3px; padding: 2px 3px;
+}
+html.instr-guitar .key.fret.half .kb{ color: #f0dcc0; background: rgba(0,0,0,.32); }
+/* 拨弦区：上排右半 6 格横排，与物理上排 5 T 6 Y 7 U 从左到右一一对应 */
+html.instr-guitar .key.string{
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  padding-bottom: 6px; border-right: 1px solid rgba(232,176,98,.16);
+  background: linear-gradient(180deg, rgba(255,220,170,.06), rgba(0,0,0,.32));
+}
+html.instr-guitar .key.string.zone-start{ border-left: 3px solid rgba(240,190,110,.75); }
+html.instr-guitar .key.string .hit{
+  display: block; position: absolute; left: 14%; right: 14%; top: 30%;
+  height: var(--gauge, 2px);
+  background: linear-gradient(90deg, transparent, #d8bd8e 25%, #b08a58 80%, transparent);
+  box-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+html.instr-guitar .key.string .pad{
+  position: relative; z-index: 2; width: 84%; min-height: 0; padding: 3px 2px; gap: 2px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #e8d2ab, #c4a374 72%, #9a7850);
+  border: 1px solid #6d4c2c; box-shadow: inset 0 -3px 7px rgba(60,35,15,.28), 0 2px 0 #4a3019;
+}
+html.instr-guitar .key.string .disc{
+  width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f6e4c2, #c19a68 60%, #7a5734);
+  border: 1px solid rgba(255,235,200,.35); box-shadow: 0 2px 5px rgba(0,0,0,.6);
+}
+html.instr-guitar .key.string .nn{ font-size: 9px; font-weight: 600; color: #4a3118; min-width: 0; }
+html.instr-guitar .key.string .kb{
+  font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #38230f; background: rgba(255,255,255,.42); border-radius: 3px; padding: 2px 3px;
+}
+/* 两行共用的按下态：整块变色 + 发光 + 弦振动 */
+html.instr-guitar .key.active{
+  background: hsla(var(--h),85%,55%,.22); box-shadow: inset 0 0 22px hsla(var(--h),100%,60%,.40);
+}
+html.instr-guitar .key.fret.active .pad{
+  background: linear-gradient(180deg, hsla(var(--h),100%,88%,1), hsla(var(--h),90%,66%,1));
+  box-shadow: 0 0 16px hsla(var(--h),100%,62%,.75);
+}
+html.instr-guitar .key.fret.active .hit{
+  background: radial-gradient(circle at 35% 30%, #fff2d8, hsla(var(--h),95%,62%,1) 55%, hsla(var(--h),85%,38%,1));
+  box-shadow: 0 0 0 4px hsla(var(--h),100%,60%,.25), 0 0 18px 4px hsla(var(--h),100%,60%,.8);
+}
+html.instr-guitar .key.string.active .disc{
+  background: radial-gradient(circle at 34% 30%, #fff6e2, hsla(var(--h),95%,64%,1) 55%, hsla(var(--h),85%,36%,1));
+  box-shadow: 0 0 16px 3px hsla(var(--h),100%,62%,.85);
+}
+html.instr-guitar .key.string.active .hit{
+  background: hsla(var(--h),100%,72%,.95); box-shadow: 0 0 12px hsla(var(--h),100%,65%,.9);
+  animation: stringWave .12s linear infinite alternate;
+}
+@keyframes stringWave{
+  from{ transform: translateY(-1.5px); }
+  to  { transform: translateY(1.5px); }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <p class="hint" id="hintTxt">点击琴键或按 Z–M / Q–U 弹奏（支持多音同时按）· 空格播放 / 停止示范 · 控制台切换乐器</p>
+  <div class="status"><span class="dot" id="statusDot"></span><span id="statusTxt">音频待启动</span></div>
+
+  <!-- 上半：Canvas 频谱柱状图 + 波形粒子 -->
+  <section class="stage">
+    <canvas id="scope"></canvas>
+    <div class="instrument-badge">
+      <span class="seal" id="instSeal">∿</span>
+      <span class="btxt"><b id="instName">合成器</b><span id="instEn">SYNTHESIZER</span></span>
+    </div>
+    <div class="boot" id="boot">
+      <div class="boot-card">
+        <div class="boot-title">WEB AUDIO SYNTHESIZER</div>
+        <div class="boot-sub">双八度键盘 · AnalyserNode 真实频谱 / 时域波形</div>
+        <button type="button" id="bootBtn">▶ 启动音频引擎</button>
+        <div class="boot-note">浏览器自动播放策略：AudioContext 仅在首次用户手势后创建</div>
+      </div>
+    </div>
+    <div class="stage-meta">
+      <span id="noteReadout">—</span>
+      <span class="level">电平 <i><em id="levelFill"></em></i></span>
+    </div>
+  </section>
+
+  <!-- 中部：参数控制台 -->
+  <section class="controls">
+    <div class="grp">
+      <span class="glabel">乐器</span>
+      <div class="seg inst" id="instSeg">
+        <button type="button" data-inst="synth" class="on">合成器</button>
+        <button type="button" data-inst="guzheng">古筝</button>
+        <button type="button" data-inst="guitar">吉他</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="glabel" id="waveLabel">波形</span>
+      <div class="seg" id="waveSeg">
+        <button type="button" data-wave="sine" class="on">正弦</button>
+        <button type="button" data-wave="square">方波</button>
+        <button type="button" data-wave="sawtooth">锯齿</button>
+        <button type="button" data-wave="triangle">三角</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="glabel">ADSR</span>
+      <div class="sliders">
+        <label class="sld"><span>A <b id="vA">0.02s</b></span><input type="range" id="atk" min="0.005" max="1.5" step="0.005" value="0.02"></label>
+        <label class="sld"><span>D <b id="vD">0.18s</b></span><input type="range" id="dec" min="0.01" max="1.5" step="0.01" value="0.18"></label>
+        <label class="sld"><span>S <b id="vS">65%</b></span><input type="range" id="sus" min="0" max="1" step="0.01" value="0.65"></label>
+        <label class="sld"><span>R <b id="vR">0.35s</b></span><input type="range" id="rel" min="0.02" max="2.5" step="0.01" value="0.35"></label>
+      </div>
+    </div>
+
+    <div class="grp">
+      <span class="glabel">效果</span>
+      <button type="button" class="tgl" id="reverbBtn" aria-pressed="false"><i></i>混响</button>
+      <button type="button" class="tgl" id="scaleBtn" aria-pressed="false" title="循环切换：自由 / 大调 / 五声"><i></i><span id="scaleLabel">音阶:自由</span></button>
+    </div>
+
+    <div class="grp">
+      <span class="glabel">音量</span>
+      <label class="sld" style="width:88px"><span>MASTER <b id="vVol">72%</b></span><input type="range" id="vol" min="0" max="100" step="1" value="72"></label>
+    </div>
+
+    <div class="grp">
+      <span class="glabel">八度</span>
+      <div class="oct">
+        <button type="button" id="octDown" aria-label="降低八度">−</button>
+        <b id="octVal">C4 – B5</b>
+        <button type="button" id="octUp" aria-label="升高八度">+</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <button type="button" class="primary" id="demoBtn">▶ 示范旋律</button>
+      <button type="button" class="ghost" id="panicBtn" title="全部停止（松开所有音）">⏹</button>
+    </div>
+  </section>
+
+  <!-- 下半：两个八度（24 个半音 / 14 白键 + 10 黑键） -->
+  <section class="keyboard"><div class="keys" id="keys"></div></section>
+</div>
+
+<script>
+'use strict';
+/* ==================================================================
+   Web Audio 合成器 + 真实频谱可视化
+
+   音频图：
+     [每个音符] Oscillator / AudioBufferSource → Lowpass → Gain(ADSR) ┐
+                                                                       ├→ Bus ┬→ Dry ────────────┐
+                                                                       │     └→ Convolver → LP → Wet ┤
+                                                                       └──────────────────────────┴→ Compressor → Master → Analyser → Destination
+
+   三种乐器（界面与音色都随乐器切换，交互契约完全一致）：
+     synth   = 钢琴黑白键 + 四种振荡器波形
+     guzheng = 两排各 12 根竖弦 + Karplus-Strong 拨弦（双层微失谐弦 + 揉弦）
+     guitar  = 按弦区（18 品位）+ 拨弦区（6 弦）+ 较暗拨片激励的拨弦
+     拨弦波形由 JS 预渲染成 AudioBuffer 并缓存；按住时叠加低电平延音层，
+     松键才平滑收尾（与钢琴「按住持续 / 松开即停」的操作契约一致）。
+
+   共享内核：24 个单元 slot(0-23) 各自绑定一个电脑按键，三套布局共用
+   事件委托、引用计数复音、ADSR 无爆音释放、示范旋律时钟与可视化。
+   布局差异只体现在 DOM 几何与 CSS 材质。
+
+   可视化：频谱柱来自 analyser.getByteFrequencyData()，
+           波形粒子来自 analyser.getByteTimeDomainData()。
+           没有任何由随机数生成的数据点；光晕强度也由真实 RMS 驱动。
+   ================================================================== */
+
+/* ---------------- 常量 ---------------- */
+const NOTE_NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+// 24 个 slot 对应的电脑按键：三套布局共用，切换乐器后肌肉记忆不变
+const KEY_LABELS = ['Z','S','X','D','C','V','G','B','H','N','J','M',
+                    'Q','2','W','3','E','R','5','T','6','Y','7','U'];
+const KEY_CODES  = ['KeyZ','KeyS','KeyX','KeyD','KeyC','KeyV','KeyG','KeyB','KeyH','KeyN','KeyJ','KeyM',
+                    'KeyQ','Digit2','KeyW','Digit3','KeyE','KeyR','Digit5','KeyT','Digit6','KeyY','Digit7','KeyU'];
+const CODE_TO_IDX = new Map(KEY_CODES.map((c, i) => [c, i]));
+const WHITE_PC = new Set([0, 2, 4, 5, 7, 9, 11]);          // 钢琴白键对应的十二音级
+const PENT_PC = [0, 2, 4, 7, 9];                            // 五声音阶（宫商角徵羽），也是古筝定弦
+const SCALE_PC = { free: null, major: [0,2,4,5,7,9,11], pent: PENT_PC };
+const SCALE_NAMES = { free:'自由', major:'大调', pent:'五声' };
+const SCALE_MODES = ['free', 'major', 'pent'];
+const GUITAR_STRINGS = [40, 45, 50, 55, 59, 64];           // E2 A2 D3 G3 B3 E4 标准调弦
+const GUITAR_STRING_NAMES = ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'];
+const FRET_SLOTS = 18;                                      // 吉他按弦区占 slot 0–17，拨弦区占 18–23
+const EPS = 0.0001;                                          // 增益下限，避免指数/突变爆音
+const BARS = 72;                                             // 频谱柱数量
+const WAVE_POINTS = 170;                                     // 波形采样点（用于粒子）
+
+/* 三种乐器的主题、色带与推荐参数（布局由 LAYOUT 分派，主题只管配色） */
+const THEMES = {
+  // hueMin / hueMax：该乐器专属色带（低音 → 高音），配色随音高变化但不串到别的色系
+  synth:   { name:'合成器', en:'SYNTHESIZER', seal:'∿', hueMin:190, hueMax:320,
+             bg:'#080b14', rgb:'8,11,20', pluck:false },
+  guzheng: { name:'古筝',   en:'GUZHENG',     seal:'箏', hueMin:4,   hueMax:46,
+             bg:'#120d0a', rgb:'18,13,10', pluck:true  },
+  guitar:  { name:'吉他',   en:'GUITAR',      seal:'弦', hueMin:20,  hueMax:55,
+             bg:'#150d09', rgb:'21,13,9',  pluck:true  }
+};
+const PRESETS = {
+  synth:   { A:0.02,  D:0.18, S:0.65, R:0.35, volume:0.72, reverb:false, excite:'bright' },
+  guzheng: { A:0.005, D:0.32, S:0.82, R:0.95, volume:0.80, reverb:true,  excite:'bright' },
+  guitar:  { A:0.005, D:0.22, S:0.55, R:0.48, volume:0.80, reverb:false, excite:'soft'   }
+};
+const HINTS = {
+  synth:   '点击琴键或按 Z–M / Q–U 弹奏（支持多音同时按）· 空格示范 · 控制台切换乐器',
+  guzheng: '下排 Z–M = 低八度 12 弦 · 上排 Q–U = 高八度 12 弦（同排横向滑动 = 刮奏）· 空格示范',
+  guitar:  '下排 Z–M = 品位 0–11 · 上排前 6 键 = 品位 12–17 · 上排后 6 键 = 拨六弦（叠加品位）· 空格示范'
+};
+
+/* ---------------- 状态 ---------------- */
+const state = {
+  instrument: 'synth',
+  wave: 'sine', excite: 'bright', A: 0.02, D: 0.18, S: 0.65, R: 0.35,
+  volume: 0.72, octave: 4, reverb: false,
+  scaleMode: 'free', fret: 0,                                 // 音阶三态 / 吉他当前品位
+  userReverb: false, userExcite: false,                       // 手动调过的项，预设不再覆盖
+  hue: 255, lastNote: null
+};
+const audio = {
+  ready: false, ctx: null, bus: null, dry: null, wet: null,
+  master: null, analyser: null, freq: null, time: null
+};
+
+// 复音管理：一个音高可被多个来源（物理键 / 指针 / 示范）同时按住，用引用计数避免互相掐断
+const holders = new Map();      // sourceId -> { midi, idx }
+const refs = new Map();         // midi -> Set<sourceId>（发声引用计数）
+const lights = new Map();       // slot idx -> Set<sourceId>（单元按下态引用计数）
+const heldVoices = new Map();   // midi -> voice
+const keyEls = new Map();       // slot idx -> DOM 单元
+const flashes = [];             // 音符触发的光晕
+
+const demo = { playing: false, voices: new Set(), timers: [], endTimer: null, seq: 0 };
+
+/* ---------------- 小工具 ---------------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const midiToFreq = m => 440 * Math.pow(2, (m - 69) / 12);
+const noteName = m => NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+const baseMidi = () => 12 * (state.octave + 1);           // octave=4 → C4 = MIDI 60
+const volGain = () => Math.pow(state.volume, 1.6) * 0.9;
+// 配色随音高变化：在当前乐器的专属色带内，按 24 个半音线性插值
+function hueFor(m) {
+  const t = THEMES[state.instrument];
+  const k = clamp((m - baseMidi()) / 23, 0, 1);
+  return t.hueMin + (t.hueMax - t.hueMin) * k;
+}
+/** 渐变/粒子的色相偏移限制在乐器色带内，避免顶部串成别的色系 */
+function hueShift(h, d) {
+  const t = THEMES[state.instrument];
+  return clamp(h + d, t.hueMin, t.hueMax);
+}
+
+/**
+ * 音阶约束（三态：自由 / 大调 / 五声）：把任意 midi 吸附到最近的音级。
+ * 不限制在 24 键范围内——吉他拨弦区的空弦音低于基准八度，也需要正确吸附。
+ */
+function quantize(midi) {
+  const pcs = SCALE_PC[state.scaleMode];
+  if (!pcs) return midi;
+  const pc = ((midi % 12) + 12) % 12;
+  let best = 0, bestDist = Infinity;
+  for (const a of pcs) {
+    for (const c of [a - 12, a, a + 12]) {
+      const d = c - pc;
+      if (Math.abs(d) < bestDist || (Math.abs(d) === bestDist && d > best)) {
+        bestDist = Math.abs(d); best = d;
+      }
+    }
+  }
+  return midi + best;
+}
+function resolveMidi(idx) { return quantize(baseMidi() + idx); }
+
+/** 示范旋律按音高点亮对应单元；吉他只点亮按弦格（不点亮拨弦区） */
+function lightIdxFor(midi) {
+  const max = state.instrument === 'guitar' ? FRET_SLOTS - 1 : 23;
+  return clamp(Math.round(midi - baseMidi()), 0, max);
+}
+
+/**
+ * slot -> 发声信息。三套布局共用同一套 press / release。
+ * 钢琴 / 古筝 / 吉他按弦区：slot 直接对应半音；
+ * 吉他拨弦区：音高 = 该弦空弦音 + 当前品位（按弦区最后按下的 slot）。
+ */
+function resolveUnit(idx) {
+  if (state.instrument === 'guitar') {
+    if (idx >= FRET_SLOTS) {
+      const s = idx - FRET_SLOTS;
+      const base = GUITAR_STRINGS[s] + (state.octave - 4) * 12;
+      return { midi: quantize(base + state.fret), role: 'pluck' };
+    }
+    state.fret = idx;
+    return { midi: quantize(baseMidi() + idx), role: 'fret' };
+  }
+  return { midi: quantize(baseMidi() + idx), role: 'note' };
+}
+
+const $ = id => document.getElementById(id);
+
+/** 把音高色相写入 CSS 变量，供控件、按键按下态、徽标与画布共用 */
+function setAccent(hue) {
+  state.hue = hue;
+  const s = document.documentElement.style;
+  s.setProperty('--h', hue.toFixed(0));
+  s.setProperty('--accent', 'hsl(' + hue.toFixed(0) + ', 95%, 66%)');
+}
+
+/* ==================================================================
+   1. 音频引擎（仅在首次用户手势后创建）
+   ================================================================== */
+
+/** 程序化生成混响脉冲响应：确定性噪声 + 指数衰减，无需任何外部音频文件 */
+function makeImpulseResponse(ctx) {
+  const len = Math.floor(ctx.sampleRate * 2.0);
+  const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < len; i++) {
+      const s = Math.sin(i * 127.1 + ch * 311.7) * 43758.5453;
+      const noise = (s - Math.floor(s)) * 2 - 1;           // 确定性伪噪声
+      d[i] = noise * Math.pow(1 - i / len, 2.8);
+    }
+  }
+  return buf;
+}
+
+/* ==================================================================
+   拨弦音色：Karplus-Strong 预渲染（古筝 / 吉他共用）
+   原理：长度 N = sampleRate / freq 的噪声延迟线，每圈做一次低通平均并乘以
+   衰减系数，即得到带谐波结构、自然衰减的拨弦声。全部为确定性计算。
+   ================================================================== */
+const pluckCache = new Map();      // "乐器:midi" -> AudioBuffer
+
+/** 确定性伪噪声：与混响 IR 同源，不引入 Math.random，保证每次音色一致 */
+function noiseAt(i, seed) {
+  const s = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453;
+  return (s - Math.floor(s)) * 2 - 1;
+}
+
+function ksLine(freq, len, sr, cfg) {
+  const N = Math.max(8, Math.round(sr / freq));
+  const line = new Float32Array(N);
+  let lp = 0, mean = 0;
+  for (let i = 0; i < N; i++) {
+    lp += (noiseAt(i, cfg.seed) - lp) * cfg.bright;         // bright 越大激励越亮
+    line[i] = lp;
+    mean += lp;
+  }
+  mean /= N;
+  for (let i = 0; i < N; i++) line[i] -= mean;               // 去直流
+
+  const damp = Math.exp(-1 / (sr * cfg.tau));                 // 每样本衰减 → 目标时间常数 tau 秒
+  const out = new Float32Array(len);
+  let idx = 0;
+  for (let i = 0; i < len; i++) {
+    const cur = line[idx], nxt = line[(idx + 1) % N];
+    out[i] = cur;
+    line[idx] = damp * (0.5 * cur + 0.5 * nxt);              // 一阶低通环路：高频先衰减，音色逐渐变暗
+    idx = (idx + 1) % N;
+  }
+  return out;
+}
+
+function renderPluck(midi) {
+  const ctx = audio.ctx, sr = ctx.sampleRate;
+  const len = Math.floor(sr * 4.2);
+  const f = midiToFreq(midi);
+  const isZheng = state.instrument === 'guzheng';
+  const seed = midi * 7 + (isZheng ? 3 : 101);
+  // 「拨弦激励」控件：柔 = 低通更重、衰减更快、拨片瞬态更弱；亮 = 反之
+  const soft = state.excite === 'soft';
+  const cfg = isZheng
+    ? { bright: soft ? 0.52 : 0.92, tau: soft ? 1.45 : 2.0, seed: seed }
+    : { bright: soft ? 0.20 : 0.40, tau: soft ? 0.85 : 1.15, seed: seed };
+
+  const main = ksLine(f, len, sr, cfg);
+  let out = main;
+
+  if (isZheng) {
+    // 第二根微失谐弦 → 缓慢拍频，接近筝弦的「嗡」感
+    const det = ksLine(f * 1.0026, len, sr,
+      { bright: soft ? 0.48 : 0.86, tau: soft ? 1.70 : 2.35, seed: seed + 47 });
+    out = new Float32Array(len);
+    for (let i = 0; i < len; i++) out[i] = main[i] * 0.74 + det[i] * 0.26;
+
+    // 揉弦：时变延迟重采样，起音 0.3s 后逐渐加入约 5Hz 的轻微音高摆动
+    const tmp = new Float32Array(out);
+    for (let i = 0; i < len; i++) {
+      const env = Math.min(1, i / (sr * 0.3));
+      const d = 8 + 2.6 * env * Math.sin(2 * Math.PI * 5.0 * i / sr);
+      const pos = Math.max(0, i - d);
+      const i0 = Math.floor(pos), fr = pos - i0;
+      out[i] = tmp[i0] * (1 - fr) + tmp[Math.min(len - 1, i0 + 1)] * fr;
+    }
+  }
+
+  // 指甲 / 拨片瞬态 + 起音淡化 + 尾部淡出，保证起停无爆音
+  let peak = 0.0001;
+  const atk = Math.max(1, Math.floor(sr * 0.002));
+  for (let i = 0; i < len; i++) {
+    if (i < sr * 0.006) out[i] += 0.28 * (soft ? 0.45 : 1) * noiseAt(i + 991, seed + 7) * Math.exp(-i / (sr * 0.0015));
+    const fade = Math.min(1, i / atk, (len - i) / (sr * 0.18));
+    out[i] *= Math.max(0, fade);
+    const a = Math.abs(out[i]);
+    if (a > peak) peak = a;
+  }
+  const norm = 0.88 / peak;
+  for (let i = 0; i < len; i++) out[i] *= norm;
+
+  const buf = ctx.createBuffer(1, len, sr);
+  buf.getChannelData(0).set(out);
+  return buf;
+}
+
+function getPluck(midi) {
+  const key = state.instrument + ':' + state.excite + ':' + midi;   // 激励模式也参与缓存
+  let b = pluckCache.get(key);
+  if (b) return b;
+  if (pluckCache.size > 40) pluckCache.clear();                // 控制内存占用
+  b = renderPluck(midi);
+  pluckCache.set(key, b);
+  return b;
+}
+
+function ensureAudio() {
+  if (audio.ctx) {
+    if (audio.ctx.state === 'suspended') audio.ctx.resume().catch(() => {});
+    return true;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) {
+    $('statusTxt').textContent = '当前浏览器不支持 Web Audio API';
+    return false;
+  }
+  try {
+    const ctx = new AC();
+    const bus = ctx.createGain();
+    const dry = ctx.createGain();
+    const wet = ctx.createGain();
+    const conv = ctx.createConvolver();
+    const revLP = ctx.createBiquadFilter();
+    const comp = ctx.createDynamicsCompressor();
+    const master = ctx.createGain();
+    const analyser = ctx.createAnalyser();
+
+    bus.gain.value = 1;
+    dry.gain.value = 1;
+    wet.gain.value = 0;                                     // 混响默认关闭
+    conv.buffer = makeImpulseResponse(ctx);
+    revLP.type = 'lowpass'; revLP.frequency.value = 6500;   // 让混响尾巴更柔和
+    comp.threshold.value = -16; comp.knee.value = 14;
+    comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.22;
+    master.gain.value = volGain();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.78;
+    analyser.minDecibels = -90; analyser.maxDecibels = -12;
+
+    bus.connect(dry); dry.connect(comp);
+    bus.connect(conv); conv.connect(revLP); revLP.connect(wet); wet.connect(comp);
+    comp.connect(master); master.connect(analyser); analyser.connect(ctx.destination);
+
+    Object.assign(audio, {
+      ctx, bus, dry, wet, master, analyser, ready: true,
+      freq: new Uint8Array(analyser.frequencyBinCount),
+      time: new Uint8Array(analyser.fftSize)
+    });
+    if (state.reverb) { wet.gain.value = 0.42; dry.gain.value = 0.85; }
+    ctx.resume().catch(() => {});
+    $('boot').classList.add('hidden');
+    setStatus();
+  } catch (err) {
+    console.error(err);
+    $('statusTxt').textContent = '音频初始化失败：' + err.message;
+    return false;
+  }
+  return true;
+}
+
+/** 计算某时刻包络的理论值（cancelAndHoldAtTime 不可用时的兜底） */
+function envAt(v, t) {
+  const e = t - v.start;
+  if (e <= 0) return EPS;
+  if (e < v.A) return v.peak * (e / v.A);
+  if (e < v.A + v.D) return v.peak + (v.peak * v.S - v.peak) * ((e - v.A) / v.D);
+  return v.peak * v.S;
+}
+
+/** 统一回收发声节点（拨弦音要等延音层也停止后才能回收） */
+function cleanupVoice(v) {
+  if (v.cleaned) return;
+  v.cleaned = true; v.ended = true;
+  demo.voices.delete(v);
+  if (heldVoices.get(v.midi) === v) heldVoices.delete(v.midi);
+  try {
+    v.src.disconnect();
+    if (v.sustain) v.sustain.disconnect();
+    if (v.sustainGain) v.sustainGain.disconnect();
+    v.filt.disconnect(); v.gain.disconnect();
+  } catch (e) {}
+}
+
+/**
+ * 创建一个发声单元。
+ * duration 为 null → 持续音（由 releaseVoice 收尾）；
+ * duration 为数值 → 用 AudioContext 时间轴预排完整 ADSR + Release（示范旋律用）。
+ *
+ * 拨弦乐器额外挂一层低电平正弦延音：Karplus-Strong 样本自然衰减后，
+ * 按住仍有很轻的持续音，松键才两层一起斜坡收尾。
+ * 这样「按住持续 / 松开即停」的操作契约与钢琴完全一致，
+ * 而拨弦的自然衰减只发生在音色内部。
+ */
+function createVoice(midi, when, duration) {
+  if (!audio.ready) return null;
+  const ctx = audio.ctx;
+  const kind = THEMES[state.instrument].pluck ? 'pluck' : 'osc';
+  let src;
+  if (kind === 'osc') {
+    src = ctx.createOscillator();
+    src.type = state.wave;
+    src.frequency.setValueAtTime(midiToFreq(midi), when);
+  } else {
+    src = ctx.createBufferSource();
+    src.buffer = getPluck(midi);                            // 预渲染的拨弦波形
+  }
+  const filt = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+
+  filt.type = 'lowpass';
+  filt.frequency.setValueAtTime(kind === 'osc'
+    ? Math.min(16000, midiToFreq(midi) * 14 + 1200)
+    : (state.instrument === 'guzheng' ? 8500 : 6200), when);
+  filt.Q.value = 0.5;
+
+  const A = Math.max(0.005, state.A);
+  const D = Math.max(0.005, state.D);
+  const S = state.S;
+  const R = Math.max(0.02, state.R);
+  const peak = 0.22;                                        // 单音峰值，配合压缩器容纳复音
+
+  const p = gain.gain;
+  p.value = EPS;                                           // 起始即静音，杜绝爆音
+  p.setValueAtTime(EPS, when);
+  p.linearRampToValueAtTime(peak, when + A);
+  p.linearRampToValueAtTime(Math.max(EPS, peak * S), when + A + D);
+
+  src.connect(filt); filt.connect(gain); gain.connect(audio.bus);
+
+  const v = { src, kind, filt, gain, midi, start: when, A, D, S, R, peak,
+              ended: false, cleaned: false, srcEnded: false };
+
+  // 延音层与拨弦样本共用一个滤波器 / 包络，松键时一起收尾
+  if (kind === 'pluck') {
+    const sustain = ctx.createOscillator();
+    const sg = ctx.createGain();
+    sustain.type = 'sine';
+    sustain.frequency.setValueAtTime(midiToFreq(midi), when);
+    sg.gain.value = 0.075;                                 // 低电平，不掩盖拨弦瞬态
+    sustain.connect(sg); sg.connect(filt);
+    v.sustain = sustain; v.sustainGain = sg;
+    sustain.onended = () => cleanupVoice(v);
+  }
+
+  src.onended = () => {
+    v.srcEnded = true;
+    demo.voices.delete(v);
+    if (!v.sustain) cleanupVoice(v);                      // 拨弦音要等延音层停止后再回收
+  };
+
+  if (duration != null) {
+    const relAt = when + Math.max(duration, A + D + 0.005);
+    const stopAt = relAt + R + 0.04;
+    p.setValueAtTime(Math.max(EPS, peak * S), relAt);
+    p.linearRampToValueAtTime(EPS, relAt + R);
+    src.start(when); src.stop(stopAt);
+    if (v.sustain) { v.sustain.start(when); v.sustain.stop(stopAt); }
+  } else {
+    src.start(when);
+    if (v.sustain) v.sustain.start(when);                 // 不预排停止，等待 releaseVoice
+  }
+  return v;
+}
+
+/** 平滑释放：从包络当前实际值斜坡降到静音，并同时停止拨弦样本与延音层 */
+function releaseVoice(v, when, relOverride) {
+  if (!v || v.cleaned || !audio.ready) return;
+  const p = v.gain.gain;
+  const R = relOverride != null ? relOverride : v.R;
+  const stopAt = when + R + 0.04;
+  try {
+    if (typeof p.cancelAndHoldAtTime === 'function') {
+      p.cancelAndHoldAtTime(when);
+    } else {
+      const held = envAt(v, when);
+      p.cancelScheduledValues(when);
+      p.setValueAtTime(held, when);
+    }
+    p.linearRampToValueAtTime(EPS, when + R);
+  } catch (e) {}
+  try { if (!v.srcEnded) v.src.stop(stopAt); } catch (e) {}
+  try { if (v.sustain) v.sustain.stop(stopAt); } catch (e) {}
+  // 兜底回收：某些浏览器/后台标签页不派发 onended，避免音频节点残留
+  setTimeout(() => cleanupVoice(v), (R + 0.15) * 1000);
+}
+
+/* ==================================================================
+   2. 键盘与复音逻辑
+   ================================================================== */
+/**
+ * 生成当前乐器的界面。三套布局共用同一套 DOM 契约：
+ *   .key[data-idx=0..23] + .nn 音名 + .kb 电脑按键 + .active 按下态
+ * 因此事件委托、复音引用计数、滑奏、示范旋律亮灯全部无需分支。
+ */
+function buildKeyboard() {
+  const keysEl = $('keys');
+  keysEl.innerHTML = '';
+  keyEls.clear();
+  keysEl.className = 'keys layout-' + state.instrument;
+  const pcs = SCALE_PC[state.scaleMode];
+  const outScale = pc => !!pcs && !pcs.includes(pc);
+
+  // 两行容器：屏幕上行 ↔ 物理上排 Q…U(slot 12–23)，下行 ↔ 物理下排 Z…M(slot 0–11)
+  function makeRows() {
+    const rows = document.createElement('div');
+    rows.className = 'rows';
+    const top = document.createElement('div'); top.className = 'row row-top';
+    const bottom = document.createElement('div'); bottom.className = 'row row-bottom';
+    rows.append(top, bottom);
+    keysEl.appendChild(rows);
+    return { top, bottom };
+  }
+  function rowLabel(row, text) {
+    const s = document.createElement('span');
+    s.className = 'row-label';
+    s.textContent = text;
+    row.appendChild(s);
+  }
+  // 古筝 / 吉他：单元本体是实体按键，音名与按键标注放进 .pad
+  function cell(idx, cls, label, extra, padExtra) {
+    const el = document.createElement('div');
+    el.className = 'key ' + cls;
+    el.dataset.idx = idx;
+    el.innerHTML = '<span class="hit"></span>' + (extra || '') +
+      '<span class="pad">' + (padExtra || '') + '<span class="nn">' + label + '</span>' +
+      '<span class="kb">' + KEY_LABELS[idx] + '</span></span>';
+    keyEls.set(idx, el);
+    return el;
+  }
+  // 钢琴：黑白键沿用原始 DOM（黑键绝对定位叠在白键边界）
+  function pianoCell(idx, cls, label) {
+    const el = document.createElement('div');
+    el.className = 'key ' + cls;
+    el.dataset.idx = idx;
+    el.innerHTML = '<span class="hit"></span><span class="nn">' + label +
+      '</span><span class="kb">' + KEY_LABELS[idx] + '</span>';
+    keyEls.set(idx, el);
+    return el;
+  }
+
+  if (state.instrument === 'synth') {
+    let whiteCount = 0;
+    for (let i = 0; i < 24; i++) {
+      const midi = baseMidi() + i, pc = i % 12, isWhite = WHITE_PC.has(pc);
+      const el = pianoCell(i, (isWhite ? 'white' : 'black') + (outScale(pc) ? ' out-scale' : ''), noteName(midi));
+      if (!isWhite) el.style.left = (whiteCount / 14 * 100).toFixed(4) + '%';
+      keysEl.appendChild(el);
+      if (isWhite) whiteCount++;
+    }
+  } else if (state.instrument === 'guzheng') {
+    // 上下两排各 12 根竖弦：下排 Z…M(低八度) / 上排 Q…U(高八度)，左右顺序与物理键盘一致
+    const rows = makeRows();
+    rowLabel(rows.top, '上排 Q 2 W 3 E R 5 T 6 Y 7 U · 高八度');
+    rowLabel(rows.bottom, '下排 Z S X D C V G B H N J M · 低八度');
+    for (const [row, from] of [[rows.top, 12], [rows.bottom, 0]]) {
+      for (let i = from; i < from + 12; i++) {
+        const midi = baseMidi() + i, pc = i % 12;
+        const el = cell(i, 'zstring ' + (PENT_PC.includes(pc) ? 'main' : 'half') +
+          (outScale(pc) ? ' out-scale' : ''), noteName(midi), '<span class="bridge"></span>');
+        el.style.setProperty('--bridge', (24 + (11 - (i % 12)) * 2.0).toFixed(1) + '%');
+        row.appendChild(el);
+      }
+    }
+  } else {
+    // 吉他两行：下排 12 格 = 品位 0–11 (Z…M)；
+    // 上排左 6 = 品位 12–17 (Q 2 W 3 E R)，右 6 = 拨弦六弦 (5 T 6 Y 7 U)。
+    // 拨弦区由竖排改为横排，屏幕左右顺序 = 物理键位顺序。
+    const rows = makeRows();
+    rowLabel(rows.bottom, '下排 Z S X D C V G B H N J M · 品位 0–11');
+    rowLabel(rows.top, '上排 · 品位 12–17');
+    const tag = document.createElement('span');
+    tag.className = 'zone-tag';
+    tag.textContent = '拨弦区 · 六弦 5 T 6 Y 7 U';
+    rows.top.appendChild(tag);
+    for (let i = 0; i < FRET_SLOTS; i++) {
+      const midi = baseMidi() + i, pc = i % 12;
+      const el = cell(i, 'fret ' + (WHITE_PC.has(pc) ? 'main' : 'half') +
+        (outScale(pc) ? ' out-scale' : ''), noteName(midi));
+      (i < 12 ? rows.bottom : rows.top).appendChild(el);
+    }
+    for (let s = 0; s < 6; s++) {
+      const idx = FRET_SLOTS + s;
+      const openMidi = GUITAR_STRINGS[s] + (state.octave - 4) * 12;
+      const el = cell(idx, 'string' + (s === 0 ? ' zone-start' : ''), noteName(openMidi),
+                      '', '<span class="disc"></span>');
+      el.style.setProperty('--gauge', (1.2 + s * 0.45).toFixed(1) + 'px');  // 低音弦更粗
+      rows.top.appendChild(el);
+    }
+  }
+  $('octVal').textContent = 'C' + state.octave + ' – B' + (state.octave + 1);
+}
+
+/** 按下态按 slot 引用计数，与音高解耦（吉他拨弦区的音高会随品位变化） */
+function addLight(idx, src) {
+  let s = lights.get(idx);
+  if (!s) { s = new Set(); lights.set(idx, s); }
+  s.add(src);
+  const el = keyEls.get(idx);
+  if (el) el.classList.add('active');
+}
+function removeLight(idx, src) {
+  const s = lights.get(idx);
+  if (!s) return;
+  s.delete(src);
+  if (s.size === 0) {
+    lights.delete(idx);
+    const el = keyEls.get(idx);
+    if (el) el.classList.remove('active');
+  }
+}
+
+/** 音符触发：按音高改写主题色，并投下一枚由真实波形驱动的光晕 */
+function triggerVisual(midi) {
+  state.lastNote = midi;
+  setAccent(hueFor(midi));
+  $('noteReadout').textContent = noteName(midi) + ' · ' + midiToFreq(midi).toFixed(1) + ' Hz';
+  const u = 0.10 + 0.80 * clamp((midi - baseMidi()) / 23, 0, 1);
+  flashes.push({ u: u, hue: state.hue, born: performance.now() });
+  if (flashes.length > 14) flashes.shift();
+}
+
+function press(sourceId, idx) {
+  if (!ensureAudio()) return;
+  if (holders.has(sourceId)) return;                        // 忽略按键重复 / 重复触发
+  const unit = resolveUnit(idx);                            // 吉他拨弦区在此换算音高
+  const midi = unit.midi;
+  holders.set(sourceId, { midi, idx });
+
+  let set = refs.get(midi);
+  if (!set) { set = new Set(); refs.set(midi, set); }
+  const first = set.size === 0;
+  set.add(sourceId);
+  if (first) {
+    const v = createVoice(midi, audio.ctx.currentTime + 0.005, null);
+    if (v) heldVoices.set(midi, v);
+  }
+  addLight(idx, sourceId);
+  triggerVisual(midi);
+  setStatus();
+}
+
+function releaseSource(sourceId) {
+  const h = holders.get(sourceId);
+  if (!h) return;
+  holders.delete(sourceId);
+  removeLight(h.idx, sourceId);
+  const set = refs.get(h.midi);
+  if (!set) return;
+  set.delete(sourceId);
+  if (set.size === 0) {
+    refs.delete(h.midi);
+    const v = heldVoices.get(h.midi);
+    if (v) { releaseVoice(v, audio.ctx.currentTime); heldVoices.delete(h.midi); }
+  }
+  setStatus();
+}
+
+function releaseAll() {
+  for (const id of [...holders.keys()]) releaseSource(id);
+}
+
+function setStatus() {
+  $('statusDot').classList.toggle('on', audio.ready);
+  if (!audio.ready) { $('statusTxt').textContent = '音频待启动'; return; }
+  const n = [...heldVoices.values()].filter(v => !v.ended).length +
+            [...demo.voices].filter(v => !v.ended).length;
+  $('statusTxt').textContent = '运行中 · ' + THEMES[state.instrument].name + ' · ' +
+    (audio.ctx.sampleRate / 1000).toFixed(1) + ' kHz · ' + n + ' 音' +
+    (demo.playing ? ' · 示范' : '');
+}
+
+/* ---------------- 物理键盘 / 鼠标 / 触摸 ---------------- */
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (!e.repeat) toggleDemo();
+    return;
+  }
+  const idx = CODE_TO_IDX.get(e.code);
+  if (idx === undefined) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  press('k:' + e.code, idx);
+});
+window.addEventListener('keyup', e => {
+  if (CODE_TO_IDX.has(e.code)) releaseSource('k:' + e.code);
+});
+window.addEventListener('blur', releaseAll);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
+
+const pointerIdx = new Map();                               // pointerId -> 当前所在键的 idx
+const keysEl = $('keys');
+keysEl.addEventListener('pointerdown', e => {
+  const key = e.target.closest && e.target.closest('.key');
+  if (!key) return;
+  e.preventDefault();
+  const idx = +key.dataset.idx;
+  pointerIdx.set(e.pointerId, idx);
+  press('p:' + e.pointerId, idx);
+  try { keysEl.setPointerCapture(e.pointerId); } catch (err) {}
+});
+keysEl.addEventListener('pointermove', e => {
+  if (!pointerIdx.has(e.pointerId)) return;
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  const key = under && under.closest ? under.closest('.key') : null;
+  const idx = key ? +key.dataset.idx : -1;
+  if (idx === pointerIdx.get(e.pointerId)) return;
+  releaseSource('p:' + e.pointerId);                        // 滑奏：旧音平滑释放
+  if (idx >= 0) {
+    pointerIdx.set(e.pointerId, idx);
+    press('p:' + e.pointerId, idx);
+  } else {
+    pointerIdx.delete(e.pointerId);
+  }
+});
+function endPointer(e) {
+  if (!pointerIdx.has(e.pointerId)) return;
+  pointerIdx.delete(e.pointerId);
+  releaseSource('p:' + e.pointerId);
+}
+window.addEventListener('pointerup', endPointer);
+window.addEventListener('pointercancel', endPointer);
+keysEl.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ==================================================================
+   3. 每种乐器一段专属示范旋律（相对当前基准八度的半音偏移 / 拍数）
+   ================================================================== */
+const DEMOS = {
+  // 合成器：C 大调和弦进行，展示持续音与复音
+  synth: [
+    { n: [0, 4, 7],    b: 1.0 }, { n: [12], b: 0.5 }, { n: [7],  b: 0.5 }, { n: [9],  b: 1.0 },
+    { n: [5, 9, 12],   b: 1.0 }, { n: [16], b: 0.5 }, { n: [12], b: 0.5 }, { n: [9],  b: 1.0 },
+    { n: [0, 4, 7],    b: 0.5 }, { n: [12], b: 0.5 }, { n: [11], b: 0.5 }, { n: [7],  b: 0.5 }, { n: [9],  b: 1.0 },
+    { n: [2, 5, 9],    b: 1.0 }, { n: [14], b: 0.5 }, { n: [12], b: 0.5 }, { n: [11], b: 0.5 }, { n: [7],  b: 0.5 },
+    { n: [0, 4, 7, 12],b: 2.0 }, { n: [], b: 0.25 }
+  ],
+  // 古筝：C 宫五声音阶（C D E G A），单音级进 + 尾部刮奏感和音
+  guzheng: [
+    { n: [0],  b: 0.5 }, { n: [2],  b: 0.5 }, { n: [4],  b: 0.5 }, { n: [7],  b: 0.5 },
+    { n: [9],  b: 1.0 }, { n: [7],  b: 0.5 }, { n: [4],  b: 0.5 }, { n: [2],  b: 1.0 },
+    { n: [12], b: 0.5 }, { n: [14], b: 0.5 }, { n: [16], b: 0.5 }, { n: [19], b: 0.5 },
+    { n: [21], b: 1.0 }, { n: [19], b: 0.5 }, { n: [16], b: 0.5 }, { n: [12], b: 1.0 },
+    { n: [9],  b: 0.5 }, { n: [7],  b: 0.5 }, { n: [4],  b: 0.5 }, { n: [2],  b: 0.5 },
+    { n: [0, 7, 12], b: 2.0 }, { n: [], b: 0.25 }
+  ],
+  // 吉他：C–Am–F–G 分解和弦（指弹式低音 + 高音交替）
+  guitar: [
+    { n: [0],  b: 0.5 }, { n: [7],  b: 0.5 }, { n: [12], b: 0.5 }, { n: [16], b: 0.5 },
+    { n: [9],  b: 0.5 }, { n: [12], b: 0.5 }, { n: [16], b: 0.5 }, { n: [21], b: 0.5 },
+    { n: [5],  b: 0.5 }, { n: [9],  b: 0.5 }, { n: [12], b: 0.5 }, { n: [17], b: 0.5 },
+    { n: [7],  b: 0.5 }, { n: [12], b: 0.5 }, { n: [16], b: 0.5 }, { n: [19], b: 0.5 },
+    { n: [0, 4, 7, 12], b: 2.0 }, { n: [], b: 0.25 }
+  ]
+};
+
+function updateDemoUI() {
+  $('demoBtn').textContent = demo.playing ? '■ 停止示范' : '▶ 示范旋律';
+  $('demoBtn').classList.toggle('playing', demo.playing);
+  setStatus();
+}
+
+function playDemo() {
+  if (!ensureAudio()) return;
+  stopDemo();
+  const ctx = audio.ctx;
+  const beat = 0.34;
+  const seq = DEMOS[state.instrument];
+
+  // 拨弦音色需要先渲染 AudioBuffer。先预热，再取 currentTime，避免渲染耗时挤掉开头的音符
+  if (THEMES[state.instrument].pluck) {
+    const used = new Set();
+    for (const ev of seq) for (const off of ev.n) used.add(quantize(baseMidi() + off));
+    for (const m of used) getPluck(m);
+  }
+
+  demo.playing = true;
+  let t = ctx.currentTime + 0.08;                            // 全部按音频时钟预排
+
+  for (const ev of seq) {
+    const dur = ev.b * beat;
+    const onMs = Math.max(0, (t - ctx.currentTime) * 1000);
+    const gate = dur * 0.82;
+    for (const off of ev.n) {
+      const m = quantize(baseMidi() + off);
+      const v = createVoice(m, t, gate);
+      if (v) demo.voices.add(v);
+      const src = 'd' + (demo.seq++);
+      const li = lightIdxFor(m);                            // 按音高找到对应单元的按下态
+      demo.timers.push(setTimeout(() => addLight(li, src), onMs));
+      demo.timers.push(setTimeout(() => removeLight(li, src), onMs + gate * 1000));
+    }
+    if (ev.n.length) {
+      const lead = quantize(baseMidi() + ev.n[ev.n.length - 1]);
+      demo.timers.push(setTimeout(() => triggerVisual(lead), onMs));
+    }
+    t += dur;
+  }
+  demo.endTimer = setTimeout(stopDemo, (t - ctx.currentTime) * 1000 + state.R * 1000 + 150);
+  updateDemoUI();
+}
+
+function stopDemo() {
+  demo.playing = false;
+  clearTimeout(demo.endTimer); demo.endTimer = null;
+  demo.timers.forEach(clearTimeout); demo.timers = [];
+  for (const [idx, set] of [...lights]) {
+    for (const src of [...set]) if (src.charAt(0) === 'd') removeLight(idx, src);
+  }
+  if (audio.ready) {
+    const now = audio.ctx.currentTime;
+    for (const v of demo.voices) releaseVoice(v, now, Math.min(0.18, state.R)); // 短斜坡停止，不爆音
+  }
+  demo.voices.clear();
+  updateDemoUI();
+}
+function toggleDemo() { demo.playing ? stopDemo() : playDemo(); }
+
+/* ==================================================================
+   4. 控件绑定
+   ================================================================== */
+let applyingPreset = false;                 // 程序化载入预设时不标记为「用户手动调过」
+function bindRange(id, outId, format, apply) {
+  const el = $(id), out = $(outId);
+  const update = () => {
+    const v = parseFloat(el.value);
+    el.style.setProperty('--fill', ((v - el.min) / (el.max - el.min) * 100).toFixed(1) + '%');
+    out.textContent = format(v);
+    apply(v);
+  };
+  el.addEventListener('input', () => {
+    if (!applyingPreset) el.dataset.userSet = '1';
+    update();
+  });
+  update();                                                // 初始化不算用户设置
+}
+
+bindRange('atk', 'vA', v => v.toFixed(2) + 's', v => { state.A = v; });
+bindRange('dec', 'vD', v => v.toFixed(2) + 's', v => { state.D = v; });
+bindRange('sus', 'vS', v => Math.round(v * 100) + '%', v => { state.S = v; });
+bindRange('rel', 'vR', v => v.toFixed(2) + 's', v => { state.R = v; });
+bindRange('vol', 'vVol', v => Math.round(v) + '%', v => {
+  state.volume = v / 100;
+  if (audio.ready) audio.master.gain.setTargetAtTime(volGain(), audio.ctx.currentTime, 0.02);
+});
+
+/**
+ * 波形 / 拨弦激励：同一个分段控件在三种乐器下都有实际作用，不留死控件。
+ *   synth   → 正弦 / 方波 / 锯齿 / 三角（振荡器波形）
+ *   拨弦乐器 → 柔 / 亮（改变弦模型的激励亮度、余音长度与拨片瞬态）
+ */
+function renderWaveSeg() {
+  const pluck = THEMES[state.instrument].pluck;
+  const seg = $('waveSeg');
+  $('waveLabel').textContent = pluck ? '激励' : '波形';
+  seg.classList.remove('disabled');
+  seg.title = pluck ? '柔：暗而短；亮：明亮长余音' : '选择振荡器波形';
+  seg.innerHTML = pluck
+    ? '<button type="button" data-excite="soft">柔</button>' +
+      '<button type="button" data-excite="bright">亮</button>'
+    : '<button type="button" data-wave="sine">正弦</button>' +
+      '<button type="button" data-wave="square">方波</button>' +
+      '<button type="button" data-wave="sawtooth">锯齿</button>' +
+      '<button type="button" data-wave="triangle">三角</button>';
+  const on = seg.querySelector(pluck
+    ? '[data-excite="' + state.excite + '"]'
+    : '[data-wave="' + state.wave + '"]');
+  if (on) on.classList.add('on');
+}
+
+$('waveSeg').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.wave) {
+    state.wave = b.dataset.wave;
+    // 正在发声的振荡器即时换波形
+    for (const v of heldVoices.values()) if (v.kind === 'osc') { try { v.src.type = state.wave; } catch (err) {} }
+    for (const v of demo.voices) if (v.kind === 'osc') { try { v.src.type = state.wave; } catch (err) {} }
+  } else if (b.dataset.excite) {
+    state.excite = b.dataset.excite;
+    state.userExcite = true;
+    pluckCache.clear();                                   // 新激励需重新预渲染拨弦样本
+  } else return;
+  [...$('waveSeg').children].forEach(x => x.classList.toggle('on', x === b));
+});
+
+function syncReverb() {
+  $('reverbBtn').classList.toggle('on', state.reverb);
+  $('reverbBtn').setAttribute('aria-pressed', String(state.reverb));
+  if (audio.ready) {
+    const t = audio.ctx.currentTime;
+    audio.wet.gain.setTargetAtTime(state.reverb ? 0.42 : 0, t, 0.06);
+    audio.dry.gain.setTargetAtTime(state.reverb ? 0.85 : 1, t, 0.06);
+  }
+}
+$('reverbBtn').addEventListener('click', () => {
+  state.reverb = !state.reverb;
+  state.userReverb = true;                                // 用户明确调过，切换乐器不再覆盖
+  syncReverb();
+});
+
+/** 音阶约束三态：自由 → 大调 → 五声 → 自由（三种乐器语义一致，不改名、不突变） */
+function syncScale() {
+  const locked = state.scaleMode !== 'free';
+  $('scaleBtn').classList.toggle('on', locked);
+  $('scaleBtn').setAttribute('aria-pressed', String(locked));
+  $('scaleLabel').textContent = '音阶:' + SCALE_NAMES[state.scaleMode];
+  $('app').classList.toggle('scale-on', locked);
+}
+$('scaleBtn').addEventListener('click', () => {
+  releaseAll();
+  state.scaleMode = SCALE_MODES[(SCALE_MODES.indexOf(state.scaleMode) + 1) % SCALE_MODES.length];
+  syncScale();
+  buildKeyboard();                                        // 重算非音级单元的弱化标记
+});
+
+/** 乐器推荐参数：只覆盖用户从未手动调过的项（ADSR / 音量 / 混响 / 激励） */
+function applyPreset(name) {
+  const p = PRESETS[name];
+  const vals = { atk: p.A, dec: p.D, sus: p.S, rel: p.R, vol: Math.round(p.volume * 100) };
+  applyingPreset = true;
+  for (const id in vals) {
+    const el = $(id);
+    if (el.dataset.userSet) continue;
+    el.value = vals[id];
+    el.dispatchEvent(new Event('input'));
+  }
+  applyingPreset = false;
+  if (!state.userReverb) { state.reverb = p.reverb; syncReverb(); }
+  if (!state.userExcite) state.excite = p.excite;
+}
+
+/**
+ * 切换乐器：换界面布局 / 主题 / 音色 / 控件定义 / 示范旋律。
+ * 先平滑释放所有音，避免爆音与残留按下态；用户手调过的参数保持不变。
+ */
+function setInstrument(name) {
+  if (!THEMES[name]) return;
+  releaseAll();
+  stopDemo();
+  state.instrument = name;
+  state.fret = 0;
+  const t = THEMES[name];
+
+  const root = document.documentElement;
+  root.classList.remove('instr-synth', 'instr-guzheng', 'instr-guitar');
+  root.classList.add('instr-' + name);
+  [...$('instSeg').children].forEach(b => b.classList.toggle('on', b.dataset.inst === name));
+
+  $('hintTxt').textContent = HINTS[name];
+  $('instSeal').textContent = t.seal;
+  $('instName').textContent = t.name;
+  $('instEn').textContent = t.en;
+  $('noteReadout').textContent = '—';
+
+  applyPreset(name);
+  renderWaveSeg();
+  syncScale();
+  pluckCache.clear();                                     // 释放上一乐器的样本缓存
+  buildKeyboard();                                        // 生成该乐器的专属界面
+  setAccent(hueFor(baseMidi()));
+  flashes.length = 0;
+  resize();                                               // 用新主题底色重绘画布
+  setStatus();
+}
+
+$('instSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-inst]');
+  if (b) setInstrument(b.dataset.inst);
+});
+
+function shiftOctave(d) {
+  releaseAll();
+  stopDemo();
+  state.octave = clamp(state.octave + d, 2, 6);
+  state.fret = 0;
+  buildKeyboard();                                          // 八度变化要刷新音名标注
+}
+$('octDown').addEventListener('click', () => shiftOctave(-1));
+$('octUp').addEventListener('click', () => shiftOctave(1));
+$('demoBtn').addEventListener('click', toggleDemo);
+$('panicBtn').addEventListener('click', () => { releaseAll(); stopDemo(); });
+$('bootBtn').addEventListener('click', ensureAudio);
+
+// 自动播放策略：首个用户手势（点击或按键）才创建 AudioContext。捕获阶段执行，保证先于音符处理。
+function bootOnce() {
+  ensureAudio();
+  window.removeEventListener('pointerdown', bootOnce, true);
+  window.removeEventListener('keydown', bootOnce, true);
+}
+window.addEventListener('pointerdown', bootOnce, true);
+window.addEventListener('keydown', bootOnce, true);
+
+/* ==================================================================
+   5. Canvas 可视化：所有数据均来自 AnalyserNode
+   ================================================================== */
+const canvas = $('scope');
+const g = canvas.getContext('2d');
+let CW = 1, CH = 1, dpr = 1, frame = 0;
+const barSmooth = new Float32Array(BARS);
+
+function resize() {
+  const r = canvas.getBoundingClientRect();
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  CW = Math.max(1, r.width);
+  CH = Math.max(1, r.height);
+  canvas.width = Math.round(CW * dpr);
+  canvas.height = Math.round(CH * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = THEMES[state.instrument].bg;
+  g.fillRect(0, 0, CW, CH);
+}
+window.addEventListener('resize', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+
+function roundedBar(x, y, w, h, r) {
+  g.beginPath();
+  if (typeof g.roundRect === 'function') {
+    g.roundRect(x, y, w, h, [r, r, 0, 0]);
+  } else {
+    g.moveTo(x, y + h); g.lineTo(x, y + r);
+    g.quadraticCurveTo(x, y, x + r, y);
+    g.lineTo(x + w - r, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h);
+    g.closePath();
+  }
+}
+
+function drawGrid() {
+  const specBase = CH * 0.66, waveMid = CH * 0.84;
+  g.save();
+  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(120,150,205,0.055)';
+  for (let i = 1; i < 5; i++) {
+    const y = CH * i / 5;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(CW, y); g.stroke();
+  }
+  for (let i = 1; i < 10; i++) {
+    const x = CW * i / 10;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, CH); g.stroke();
+  }
+  g.strokeStyle = 'hsla(' + state.hue + ',80%,60%,0.20)';
+  g.beginPath(); g.moveTo(0, specBase + 0.5); g.lineTo(CW, specBase + 0.5); g.stroke();
+  g.setLineDash([3, 6]);
+  g.strokeStyle = 'rgba(140,165,210,0.13)';
+  g.beginPath(); g.moveTo(0, waveMid + 0.5); g.lineTo(CW, waveMid + 0.5); g.stroke();
+  g.restore();
+}
+
+/** 频谱柱：对数分桶读取 getByteFrequencyData 的真实频域数据 */
+function drawSpectrum() {
+  const specBase = CH * 0.66, maxH = CH * 0.50;
+  const pad = Math.max(18, CW * 0.025), W = CW - pad * 2, bw = W / BARS;
+  const bins = audio.freq.length, nyq = audio.ctx.sampleRate / 2;
+  const fMin = 45, fMax = Math.min(14000, nyq * 0.92);
+  const hue = state.hue;
+  g.save();
+  for (let b = 0; b < BARS; b++) {
+    const f0 = fMin * Math.pow(fMax / fMin, b / BARS);
+    const f1 = fMin * Math.pow(fMax / fMin, (b + 1) / BARS);
+    let i0 = clamp(Math.floor(f0 / nyq * bins), 0, bins - 1);
+    let i1 = clamp(Math.ceil(f1 / nyq * bins), i0 + 1, bins);
+    let sum = 0, peak = 0;
+    for (let i = i0; i < i1; i++) {
+      sum += audio.freq[i];
+      if (audio.freq[i] > peak) peak = audio.freq[i];
+    }
+    const raw = (0.62 * (sum / (i1 - i0)) + 0.38 * peak) / 255;
+    barSmooth[b] += (raw - barSmooth[b]) * 0.4;             // 对真实数据做时间插值，非伪造
+    const v = Math.max(0, barSmooth[b]);
+    const h = Math.pow(v, 0.85) * maxH;
+    if (h < 0.6) continue;
+    const x = pad + b * bw, y = specBase - h, w = Math.max(1.5, bw * 0.68);
+    const grad = g.createLinearGradient(0, specBase, 0, y);
+    grad.addColorStop(0,   'hsla(' + hue + ',88%,48%,0.55)');
+    grad.addColorStop(0.55,'hsla(' + hueShift(hue, 25) + ',95%,60%,0.85)');
+    grad.addColorStop(1,   'hsla(' + hueShift(hue, 65) + ',100%,76%,1)');
+    g.fillStyle = grad;
+    g.shadowColor = 'hsla(' + hueShift(hue, 30) + ',100%,65%,' + (0.35 + v * 0.5) + ')';
+    g.shadowBlur = 8 + v * 22;
+    roundedBar(x, y, w, h, Math.min(w / 2, h / 2, 3));
+    g.fill();
+    g.shadowBlur = 0;
+    g.fillStyle = 'hsla(' + hue + ',90%,60%,0.10)';         // 基准线下的淡反射
+    g.fillRect(x, specBase + 2, w, Math.min(h * 0.22, CH * 0.10));
+  }
+  g.restore();
+}
+
+/** 波形粒子：每个点的 y、半径、透明度都取自 getByteTimeDomainData 的采样值 */
+function drawWave() {
+  const pad = Math.max(18, CW * 0.025), W = CW - pad * 2;
+  const mid = CH * 0.84, amp = CH * 0.105, hue = state.hue;
+  const pts = [];
+  const td = audio.time, N = WAVE_POINTS;
+  for (let k = 0; k < N; k++) {
+    const idx = Math.min(td.length - 1, Math.floor(k * (td.length - 1) / (N - 1)));
+    const v = (td[idx] - 128) / 128;                        // 真实时域采样，范围 [-1, 1]
+    pts.push({ x: pad + k * W / (N - 1), y: mid + v * amp, v: v });
+  }
+  g.save();
+  g.beginPath();
+  for (let k = 0; k < N; k++) k ? g.lineTo(pts[k].x, pts[k].y) : g.moveTo(pts[k].x, pts[k].y);
+  g.strokeStyle = 'hsla(' + hueShift(hue, 18) + ',100%,72%,0.5)';
+  g.lineWidth = 1.4;
+  g.shadowColor = 'hsla(' + hue + ',100%,65%,0.8)';
+  g.shadowBlur = 10;
+  g.stroke();
+
+  for (let k = 0; k < N; k += 2) {
+    const p = pts[k], a = Math.abs(p.v);
+    const r = 0.9 + a * 3.6;
+    const ph = hueShift(hue, 20 + p.v * 20);
+    g.beginPath(); g.arc(p.x, p.y, r, 0, Math.PI * 2);
+    g.fillStyle = 'hsla(' + ph + ',100%,' + (62 + a * 24) + '%,' + (0.28 + a * 0.7) + ')';
+    g.shadowColor = 'hsla(' + hue + ',100%,70%,' + a + ')';
+    g.shadowBlur = 6 + a * 10;
+    g.fill();
+  }
+  g.restore();
+}
+
+/** 音符光晕：扩散半径按时间推进，但亮度由真实 RMS 决定，纵向位置取自真实波形 */
+function drawFlashes(rms) {
+  const now = performance.now();
+  const mid = CH * 0.84, amp = CH * 0.105, td = audio.time;
+  for (let i = flashes.length - 1; i >= 0; i--) {
+    const f = flashes[i];
+    const age = (now - f.born) / 1000;
+    if (age > 1.2) { flashes.splice(i, 1); continue; }
+    const k = 1 - age / 1.2;
+    const idx = Math.min(td.length - 1, Math.floor(f.u * (td.length - 1)));
+    const v = (td[idx] - 128) / 128;
+    const x = CW * f.u, y = mid + v * amp * 1.6;
+    const r = 14 + age * Math.max(CW, CH) * 0.36;
+    const a = Math.min(0.55, k * k * (0.12 + rms * 1.8));
+    const grd = g.createRadialGradient(x, y, 0, x, y, r);
+    grd.addColorStop(0,    'hsla(' + f.hue + ',100%,72%,' + a + ')');
+    grd.addColorStop(0.35, 'hsla(' + hueShift(f.hue, 30) + ',100%,60%,' + (a * 0.45) + ')');
+    grd.addColorStop(1,    'hsla(' + f.hue + ',100%,50%,0)');
+    g.fillStyle = grd;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'hsla(' + f.hue + ',100%,78%,' + (k * 0.35) + ')';
+    g.lineWidth = 1.2;
+    g.beginPath(); g.arc(x, y, r * 0.55, 0, Math.PI * 2); g.stroke();
+  }
+}
+
+function draw() {
+  requestAnimationFrame(draw);
+  // 半透明覆盖形成拖影（不是动画数据源，只是余晖）；底色随乐器主题变化
+  g.fillStyle = 'rgba(' + THEMES[state.instrument].rgb + ',0.32)';
+  g.fillRect(0, 0, CW, CH);
+  drawGrid();
+
+  if (!audio.ready) {
+    // 未启动时显示真实的「静音」基线，不伪造任何频谱/波形
+    g.strokeStyle = 'rgba(140,170,220,0.28)';
+    g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(0, CH * 0.84); g.lineTo(CW, CH * 0.84); g.stroke();
+    $('levelFill').style.width = '0%';
+    return;
+  }
+
+  audio.analyser.getByteFrequencyData(audio.freq);
+  audio.analyser.getByteTimeDomainData(audio.time);
+
+  // RMS：直接从时域数据计算，用于电平条与光晕亮度
+  let acc = 0, count = 0;
+  for (let i = 0; i < audio.time.length; i += 4) {
+    const v = (audio.time[i] - 128) / 128;
+    acc += v * v; count++;
+  }
+  const rms = Math.sqrt(acc / count);
+
+  drawSpectrum();
+  drawWave();
+  drawFlashes(rms);
+  $('levelFill').style.width = Math.min(100, rms * 260).toFixed(1) + '%';
+  if ((frame++ & 15) === 0) setStatus();
+}
+
+/* ---------------- 启动 ---------------- */
+setInstrument('synth');   // 内部完成主题、预设、键盘构建与画布初始化
+setStatus();
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
