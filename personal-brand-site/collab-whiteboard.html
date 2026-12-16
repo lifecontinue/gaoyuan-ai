@@ -523,6 +523,40 @@
     #botbar .grid-label{font-size:0;padding:5px;}
     #botbar .sep{margin:0 2px;}
   }
+#saveRecovery{position:absolute;top:100%;right:12px;max-width:calc(100vw - 24px);display:flex;align-items:flex-end;flex-direction:column;gap:4px;pointer-events:none}#saveMobile{display:none}#saveActions{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--surface);color:var(--text);border:1px solid var(--danger);border-radius:8px;padding:6px 9px;font-size:12px}#saveActions[hidden]{display:none}#saveActions button{min-height:36px;padding:0 8px;cursor:pointer;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:6px}#saveActions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:1060px){#saveDot{display:none}#saveMobile{display:block;padding:2px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:11px}#saveActions button{min-height:44px}}
+</style>
+<style id="gy-editorial-v1">
+/* GY editorial system · independently authored */
+:root{
+ --gy-ink:#242821;--gy-muted:#5e6256;--gy-paper:#f6f5ee;--gy-card:#fffdf8;
+ --gy-line:#d7d9cb;--gy-green:#405744;--gy-tint:#e8eee3;--gy-copper:#894a33;
+ --gy-serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+ --gy-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+ --gy-ease:cubic-bezier(.2,.72,.25,1);--gy-radius:12px;
+}
+
+html:not([data-theme=dark]) body:not([data-theme=dark]) #emptyBoard{
+ background:var(--gy-card);border-color:var(--gy-line);border-radius:var(--gy-radius)}
+#emptyBoard h1{font-family:var(--gy-serif)}
+.zone .tool,.zone .iconbtn,.empty-action{transition:background .18s var(--gy-ease),border-color .18s var(--gy-ease),color .18s var(--gy-ease)}
+@media(prefers-reduced-motion:reduce){.zone .tool,.zone .iconbtn,.empty-action{transition:none}}
+
+</style>
+<style id="gy-editorial-reference-v2">
+
+:root{
+ --gy-reading:#edf0f3;--gy-page:#f5f7fa;--gy-raised:#fff;
+ --gy-text:#222c36;--gy-text-alt:#53616d;--gy-divider:#d5dce3;
+ --gy-divider-quiet:#e4e9ee;--gy-link:#264f9b;--gy-link-soft:#e7eefb;
+ --gy-section-band:#e6ebf1;--gy-shadow:0 4px 13px #25364916;
+ --gy-shadow-float:0 14px 34px #25364923;
+ --gy-response:150ms cubic-bezier(.2,.8,.26,1);
+}
+
+html:not([data-theme=dark]) body:not([data-theme=dark]) #emptyBoard{background:var(--gy-raised);border-color:var(--gy-divider);box-shadow:var(--gy-shadow)}
+.zone .tool:not(:disabled):active,.zone .iconbtn:not(:disabled):active,.empty-action:not(:disabled):active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.zone .tool:not(:disabled):active,.zone .iconbtn:not(:disabled):active,.empty-action:not(:disabled):active{transform:none}}
+
 </style>
 </head>
 <body>
@@ -540,7 +574,7 @@
     <div class="vline"></div>
     <div class="board-id">
       <input class="board-title" id="boardTitle" value="Untitled board" aria-label="Board name" spellcheck="false" />
-      <div class="save-dot" id="saveDot" role="status"><i></i><span>已保存</span></div>
+      <div class="save-dot" id="saveDot" role="status" title="正在载入"><i aria-hidden="true"></i><span>正在载入…</span></div>
     </div>
   </div>
 
@@ -598,6 +632,7 @@
     <div class="vline"></div>
     <button class="acct" id="acctBtn" title="Account &amp; cloud sync"><span class="dot"></span><span id="acctLabel">Local</span></button>
   </div>
+<div id="saveRecovery"><span id="saveMobile" role="status">正在载入…</span><div id="saveActions" hidden><span id="saveRecoveryHint"></span><button type="button" id="saveRetry">重试保存</button><button type="button" id="saveBackup">下载 JSON 备份</button></div></div>
 </div>
 
 <!-- ============ Menu dropdown ============ -->
@@ -2348,12 +2383,26 @@
   }
 
   const saveDot=document.getElementById('saveDot');
+  const saveMobile=document.getElementById('saveMobile'), saveActions=document.getElementById('saveActions');
+  const saveRetry=document.getElementById('saveRetry'), saveBackup=document.getElementById('saveBackup');
+  const saveRecoveryHint=document.getElementById('saveRecoveryHint');
+  let recoveryOpen=false;
   function setSaveState(s){
+    const cloud=useCloud();
+    const label=s==='saving'?(cloud?'同步中…':'保存中…'):s==='dirty'?(cloud?'待同步':'未保存'):s==='err'?(cloud?'云端同步失败':'浏览器保存失败'):(cloud?'已同步到云端':'已保存到此浏览器');
     saveDot.className='save-dot'+(s==='saved'?'':' '+s);
-    saveDot.querySelector('span').textContent =
-      s==='saving'?'保存中…': s==='dirty'?'未保存': s==='err'?'保存失败':'已保存';
+    saveDot.title=label;
+    saveDot.querySelector('span').textContent=label;
+    saveMobile.textContent=label;
+    if(s==='err') recoveryOpen=true;
+    if(s==='saved') recoveryOpen=false;
+    saveActions.hidden=!recoveryOpen;
+    saveRetry.disabled=s==='saving';
+    if(s==='err') saveRecoveryHint.textContent=cloud?'同步未完成。关闭前可先下载备份。':'未存入此浏览器。关闭前可先下载备份。';
   }
-
+  saveRetry.addEventListener('click',()=>{if(!saveRetry.disabled) void saveCurrent();});
+  saveBackup.addEventListener('click',()=>exportJSON());
+  
   function checkDirty(){
     if(!curId || loadingBoard) return;
     if(serialize()===lastSaved) return;
