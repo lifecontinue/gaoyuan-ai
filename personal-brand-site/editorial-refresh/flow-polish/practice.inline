@@ -1,0 +1,17 @@
+<style id="gy-practice-onboarding">
+.gy-practice-modes{padding:10px max(14px,calc((100% - 1260px)/2));background:#101726;color:#e6edff;border-bottom:1px solid #293951;font:14px/1.45 system-ui,sans-serif}
+.gy-practice-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gy-practice-actions button{min-height:38px;border:1px solid #50668b;border-radius:8px;padding:6px 11px;background:#202f49;color:#ecf2ff;cursor:pointer;font-weight:650}
+.gy-practice-actions button:first-child{background:#baccfb;color:#141e30}
+.gy-practice-actions button:focus-visible{outline:2px solid #d2dfff;outline-offset:2px}
+.gy-practice-actions button:disabled{opacity:.65;cursor:default}
+.gy-practice-modes p{margin:5px 0 0;color:#c9d3ea;font-size:12px}
+.gy-practice-modes [hidden],.gy-practice-existing[hidden]{display:none!important}
+</style>
+<aside id="gy-practice-modes" class="gy-practice-modes" aria-label="练习模式">
+<div class="gy-practice-actions" id="gy-practice-actions" hidden>
+<button type="button" data-gy-source="demo">直接试玩 · 不用麦克风</button>
+<button type="button" data-gy-source="mic">用麦克风练习</button>
+</div>
+<p id="gy-practice-hint" aria-live="polite">这是练习原型。页面里的练习建议是预设示例，不是对你演奏的评分。</p>
+</aside>
