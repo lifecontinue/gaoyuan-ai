@@ -14,7 +14,7 @@
 @media(max-width:850px){.shell{width:calc(100% - 38px)}.chart-layout{grid-template-columns:1fr;gap:13px}.evidence{min-height:0}.layout{grid-template-columns:minmax(0,1fr) 190px}.intro{grid-template-columns:1fr 195px}}
 @media(max-width:600px){.shell{width:calc(100% - 28px)}.top{height:53px}.top nav{gap:12px}.top a{font-size:12px}.intro{display:block;padding:25px 0 18px}.intro p{margin-top:9px}.forecast{padding:12px}.mobile-hint{display:block}.chart svg{min-width:460px}.sectionhead .eyebrow{font-size:9px}.layout{display:flex;flex-direction:column;gap:24px;padding-top:24px}.archive{position:static;align-self:stretch;order:-1}.archive #archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.archive .summary{display:none}.archive a{font-size:12px}.article h2{font-size:23px}.article h3{font-size:19px}.foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#fullBrief{max-width:72ch;padding-top:25px;overflow-wrap:anywhere}#fullBrief h3{font:650 29px/1.22 var(--serif);margin:.25em 0 .4em}#fullBrief .brief-lead{font-size:18px;line-height:1.6;margin-bottom:17px}#fullBrief p{margin-bottom:.72em}#fullBrief .brief-decisions,#fullBrief ul{padding-left:1.35em}#fullBrief li{margin-bottom:.75em}.brief-details{border:1px solid var(--line);background:var(--panel);margin:12px 0;padding:0 14px}.brief-details summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}.brief-details summary span,.brief-key{font-size:12px;color:var(--muted);font-weight:400}.brief-details summary span{margin-left:.45em}.brief-pane{border-top:1px solid var(--line);padding:11px 0 4px}.brief-pane h4{font:650 20px/1.3 var(--serif);margin:0 0 .24em}#originalLabel{margin-top:25px;border-top:1px solid var(--line);padding-top:13px}
+#fullBrief{max-width:72ch;padding-top:25px;overflow-wrap:anywhere}#fullBrief h3{font:650 29px/1.22 var(--serif);margin:.25em 0 .4em}#fullBrief .brief-lead{font-size:18px;line-height:1.6;margin-bottom:17px}#fullBrief p{margin-bottom:.72em}#fullBrief .brief-decisions,#fullBrief ul{padding-left:1.35em}#fullBrief li{margin-bottom:.75em}.brief-pane{border-top:1px solid var(--line);padding:11px 0 4px}.brief-pane h4{font:650 20px/1.3 var(--serif);margin:0 0 .24em}#originalLabel{margin-top:25px;border-top:1px solid var(--line);padding-top:13px}
 .review-log{margin-top:24px;padding:16px 17px;border-left:2px solid var(--accent);background:var(--panel)}.review-log h3{font:650 23px/1.25 var(--serif);margin:.25em 0 .55em}.review-log ul{padding-left:1.2em;margin:0}.review-log li+li{margin-top:.7em}.chart circle{stroke-width:2}.evidence a{min-height:44px;display:inline-flex;align-items:center}.point-index button{min-width:47px}
 @media(max-width:600px){.chart svg{min-width:570px}.chart text{font-size:14px}.point-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:6px}.point-index button{font-size:12px;min-height:44px}.archive a{display:flex;align-items:center;gap:4px;min-height:44px}.switcher button{min-height:44px}}
 .intro h1{max-width:none;text-wrap:wrap}[hidden]{display:none!important}.static-forecast{margin-top:16px}.static-forecast details{border-top:1px solid var(--line);padding:0 0 6px}.static-forecast summary{min-height:44px;cursor:pointer;padding-top:9px;font-weight:650}.static-forecast p{font-size:13px;margin:8px 0}
@@ -70,18 +70,7 @@
 .outlook-rail .evidence{margin-bottom:0}
 .outlook-footer{padding:8px 19px 14px;font-size:13px}
 .static-readmore{display:inline-block;font-size:13px;min-height:30px;padding-top:6px}
-.body-insights{margin-top:36px;max-width:70ch;border-top:2px solid var(--ink);padding-top:14px;scroll-margin-top:18px;min-width:0;outline-offset:5px}
-.body-insights h3{font:650 clamp(23px,3vw,32px)/1.22 var(--serif);margin:0 0 12px}
-.insight-nav{display:flex;gap:4px 8px;flex-wrap:wrap;margin-bottom:10px}
-.insight-nav a{display:inline-flex;align-items:center;min-height:40px;border-bottom:2px solid transparent;padding:4px 6px;color:var(--muted);font-size:13px;text-decoration:none}
-.insight-nav a[aria-current=true]{color:var(--ink);border-color:var(--accent);font-weight:650}
-.insight-strip{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;border:1px solid var(--line);background:#fbf8f0}
-.insight-slide{min-width:0;scroll-snap-align:start;padding:clamp(15px,2.8vw,25px);overflow-wrap:anywhere}
-.insight-slide h4{font:650 clamp(19px,2.35vw,25px)/1.25 var(--serif);margin:0 0 10px}
-.insight-slide p,.insight-slide dd{font-size:15px;line-height:1.72;margin:0 0 9px}
-.insight-slide dt{margin-bottom:2px;font-weight:650;color:#763d2c}
-.insight-slide .outlook-source{font-size:13px;color:#59483c}
-@media(max-width:600px){.outlook-rail .outlook,.outlook-rail[data-point-open=true] .outlook{padding-bottom:0}.outlook-footer{padding-inline:14px}.insight-nav a{min-height:44px}.outlook-rail .outlook-overview,.outlook-rail .evidence{block-size:9.25rem}}
+@media(max-width:600px){.outlook-rail .outlook,.outlook-rail[data-point-open=true] .outlook{padding-bottom:0}.outlook-footer{padding-inline:14px}.outlook-rail .outlook-overview,.outlook-rail .evidence{block-size:9.25rem}}
 
 .strategy-matrix{background:var(--panel);padding:clamp(15px,2.4vw,28px);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .strategy-matrix h2{margin:0;font:650 clamp(27px,3.5vw,43px)/1.15 var(--serif);letter-spacing:-.035em}
@@ -94,9 +83,9 @@
 .matrix-table tbody h3{margin:4px 0 6px;font:650 clamp(17px,1.65vw,22px)/1.3 var(--serif)}
 .matrix-table p,.strategy-matrix dd,.signal-list p{margin:0 0 7px}.matrix-table p:last-child{margin-bottom:0}
 .matrix-kicker,.matrix-stance{font-size:12px;font-weight:650;color:#763d2c}
-.matrix-muted{color:#594d40}.matrix-links{font-size:12px}.matrix-conditions summary,.matrix-notes summary,.trial-archive>summary{cursor:pointer}
-.matrix-conditions summary{color:#763d2c;font-size:12px;padding:4px 0;min-height:30px}
-.matrix-conditions[open] summary{margin-bottom:4px}
+.matrix-muted{color:#594d40}.matrix-links{font-size:12px}
+
+
 .matrix-notes{margin-top:10px;max-width:83ch}
 .matrix-notes details{border-bottom:1px solid var(--line);font-size:14px;line-height:1.7}
 .matrix-notes summary,.trial-archive>summary{min-height:42px;padding:8px 1px;font-weight:650}
@@ -109,7 +98,7 @@
 .matrix-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .matrix-table tr{border-top:1px solid var(--line);padding:10px 0}.matrix-table tbody :is(th,td){border:0;padding:4px 0}
 .matrix-table td[data-label]:before{content:attr(data-label);display:block;color:#763d2c;font-size:12px;font-weight:650;margin-bottom:3px}
-.matrix-table .matrix-links{margin-bottom:4px}.matrix-conditions summary,.matrix-notes summary{min-height:44px}}
+.matrix-table .matrix-links{margin-bottom:4px}}
 
 :root{--nav-space:68px;--nav-short:52px}
 html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
@@ -142,7 +131,7 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 .trend-key{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:7px;color:var(--muted);font-size:12px}
 .trend-key span:nth-child(-n+2):before{content:"";display:inline-block;vertical-align:middle;width:17px;margin-right:5px;border-top:2px solid #8b4732}
 .trend-key span:nth-child(2):before{border-top-style:dashed}
-@supports(grid-template-rows:subgrid){@media(min-width:751px){.visual-direction{grid-row:span 5;grid-template-rows:subgrid}}}
+
 .peek-trigger{font:inherit;color:#713d2b;cursor:pointer;text-underline-offset:3px}
 .peek-trigger:not(.trend-pill){border:0;background:none;text-decoration:underline;padding:4px 0;text-align:left}
 .matrix-tools{border-top:1px solid var(--line);padding-top:10px;gap:8px 19px;font-size:13px}
@@ -157,7 +146,7 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 #info-pop-body :is(p,ul,ol,dd){margin-bottom:8px}#info-pop-body dd{margin-left:0}
 .popup-fields dt{font-weight:650;color:#763d2c;margin-top:8px}
 #info-pop[data-mobile=true]{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;width:auto;max-height:76vh}
-@media(max-width:750px){.visual-direction{grid-template-rows:auto;gap:9px}.trend-points button,.trend-switch button,.matrix-tools button{min-height:44px}.trend-viewport svg{max-height:none}}
+@media(max-width:750px){.trend-points button,.trend-switch button,.matrix-tools button{min-height:44px}.trend-viewport svg{max-height:none}}
 
 .trend-stack{display:grid;isolation:isolate}
 .trend-stack .trend-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.53fr) minmax(260px,1fr);align-items:start;gap:clamp(14px,2.25vw,29px);min-width:0}
@@ -188,16 +177,24 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 .watch-list strong,.watch-list span{display:block}
 .tracking-original{margin-top:6px;padding-top:7px;border-top:1px solid #deceba;font-size:13px;line-height:1.62;overflow-wrap:anywhere}
 .tracking-original :is(ol,ul){padding-left:1.2em}.tracking-original li,.tracking-original p{margin:0 0 6px}
-.body-insights{border:1px solid #dacbb7;background:#f7efe2;padding:clamp(13px,2.3vw,21px);max-width:none}
-.body-insights .insight-strip{background:#fffaf0}.case-axis{font-size:12px;font-weight:650;color:#763d2c}
-.insight-slide h4{margin-top:3px}.case-check{margin:12px 0}
-.case-check>div{border-top:1px solid #e1d4c3;padding-top:8px;margin-bottom:8px}
-.case-check dt{font-size:13px}.insight-slide>a{font-size:13px}
-#matrix,#reading,#archive,#tracking,#outlookDetail{scroll-margin-top:10px}
+
+.case-check dt{font-size:13px}
+#matrix,#reading,#archive,#tracking{scroll-margin-top:10px}
 [data-in-view=true]{outline:1px solid #a56b4e88;outline-offset:2px}
 @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) minmax(210px,30%)}}
 @media(max-width:600px){.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "reader";gap:16px}.reading-rail .archive #archiveList{grid-template-columns:repeat(2,minmax(0,1fr))}.layout .reader{padding:13px}}
 @media(prefers-reduced-motion:reduce){[data-in-view=true]{transition:none}}
+
+.reader-tabs{display:flex;gap:11px;margin:3px 0 10px;border-bottom:1px solid #dfd0bd}
+.reader-tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:5px 3px;min-height:40px;font-size:13px;color:#5b4c3f}
+.reader-tabs button[aria-pressed=true]{border-color:#8b4732;color:#713d2b;font-weight:650}
+.reader-strip{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.reader-pane{min-width:0;overflow-wrap:anywhere;scroll-snap-align:start;padding:1px 2px}
+.reader-case h4{font:650 clamp(18px,1.7vw,23px)/1.28 var(--serif);margin:0 0 6px}
+.reader-case .case-check{margin:7px 0 0;border-top:1px solid #dfd0bd;padding-top:6px;font-size:14px;line-height:1.58}
+.reader-case .case-check dt{color:#763d2c;font-weight:650}.reader-case .case-check dd{margin:0 0 7px}
+.info-pop{transform-origin:top left}.info-pop[data-mobile=true]{transform-origin:bottom center}
+@media(max-width:600px){.reader-tabs button{min-height:44px}}
 </style></head>
 <body>
 <a class="skip" href="#reading">跳到周报正文</a>
@@ -214,9 +211,9 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <button type="button" data-trend="D02" aria-pressed="false" aria-controls="trend-D02">能力验收</button>
 <button type="button" data-trend="D03" aria-pressed="false" aria-controls="trend-D03">持续更新</button>
 </nav><div class="trend-stack">
-<section class="trend-panel" id="trend-D01" aria-labelledby="direction-title-D01"><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="学习从课程入口走到工作现场折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M130 224 L192 171 L254 171" class="trend-line"/><path d="M254 171 L663 118" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="224" r="17"/><circle class="trend-dot" cx="130" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S002" aria-label="10/30 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="192" cy="171" r="17"/><circle class="trend-dot" cx="192" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S003" aria-label="11/06 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="254" cy="171" r="17"/><circle class="trend-dot" cx="254" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D01" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="118" r="17"/><circle class="trend-dot" cx="663" cy="118" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S002" aria-controls="info-pop" aria-expanded="false">10/30</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S003" aria-controls="info-pop" aria-expanded="false">11/06</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D01" aria-controls="info-pop" aria-expanded="false">2027 Q2 · 看验证条件</button></nav><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p></div><aside class="direction-reader" aria-labelledby="direction-title-D01"><h3 id="direction-title-D01">学习从课程入口走到工作现场</h3><p>员工不是等排课才学，而是在一笔商机、一张工单或一次新操作出现时，直接得到相关的指导与短练习。学习平台仍保留记录，前台入口不必是课程页。</p><div class="direction-check"><p><strong>已见产品入口。</strong>员工不被催，也会回来用吗？</p><p><strong>2027 Q2 看什么</strong><br>在销售新人等少数岗位，会先出现由业务事件触发、可在日常工作中重复使用的学习入口；不会先替换整套 LMS。</p></div><button class="peek-trigger direction-peek" type="button" data-peek="peek-D01" aria-controls="info-pop" aria-expanded="false">证据与改判条件 ↗</button></aside></section>
-<section class="trend-panel" id="trend-D02" aria-labelledby="direction-title-D02" hidden><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="培训交付从完成率走向能力证据折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M130 224 L316 171 L440 171 L564 171" class="trend-line"/><path d="M564 171 L740 65" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="224" r="17"/><circle class="trend-dot" cx="130" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="171" r="17"/><circle class="trend-dot" cx="316" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S006" aria-label="11/27 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="440" cy="171" r="17"/><circle class="trend-dot" cx="440" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S008T" aria-label="12/11 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="564" cy="171" r="17"/><circle class="trend-dot" cx="564" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D02" aria-label="2027 Q3 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="740" cy="65" r="17"/><circle class="trend-dot" cx="740" cy="65" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S006" aria-controls="info-pop" aria-expanded="false">11/27</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S008T" aria-controls="info-pop" aria-expanded="false">12/11</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D02" aria-controls="info-pop" aria-expanded="false">2027 Q3 · 看验证条件</button></nav><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p></div><aside class="direction-reader" aria-labelledby="direction-title-D02"><h3 id="direction-title-D02">培训交付从完成率走向能力证据</h3><p>完成率告诉培训部门有多少人学过，却不能告诉业务主管谁能独立做事。如果后者开始用岗位表现验收，供应商交付的就不只是课程与席位，还要交能复测的能力证据。</p><div class="direction-check"><p><strong>有评测方法。</strong>买方会拿结果决定扩展或续约吗？</p><p><strong>2027 Q3 看什么</strong><br>部分有明确岗位标准的训练项目会把独立表现写入验收，与完成率并存；短期先改变验收，还不能断言改变收费方式。</p></div><button class="peek-trigger direction-peek" type="button" data-peek="peek-D02" aria-controls="info-pop" aria-expanded="false">证据与改判条件 ↗</button></aside></section>
-<section class="trend-panel" id="trend-D03" aria-labelledby="direction-title-D03" hidden><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="课程生产从一次性交付走向持续更新折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M316 224 L378 171" class="trend-line"/><path d="M378 171 L663 118" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="224" r="17"/><circle class="trend-dot" cx="316" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S005" aria-label="11/20 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="378" cy="171" r="17"/><circle class="trend-dot" cx="378" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D03" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="118" r="17"/><circle class="trend-dot" cx="663" cy="118" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S005" aria-controls="info-pop" aria-expanded="false">11/20</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D03" aria-controls="info-pop" aria-expanded="false">2027 Q2 · 看验证条件</button></nav><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p></div><aside class="direction-reader" aria-labelledby="direction-title-D03"><h3 id="direction-title-D03">课程生产从一次性交付走向持续更新</h3><p>制度和业务流程一变，已经发布的课程也要跟着变。价值不只在更快生成草稿，而在能不能从源文件找齐受影响的课程，审完之后改对版本。</p><div class="direction-check"><p><strong>已有平台内创作。</strong>把审核也算进去，更新真的省时吗？</p><p><strong>2027 Q2 看什么</strong><br>在制度更新频繁的课程里，先行客户会先把“源变更 → 找到受影响内容 → 人审 → 重发”接起来，而不只买更快的生成入口。</p></div><button class="peek-trigger direction-peek" type="button" data-peek="peek-D03" aria-controls="info-pop" aria-expanded="false">证据与改判条件 ↗</button></aside></section>
+<section class="trend-panel" id="trend-D01" aria-labelledby="direction-title-D01"><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="学习从课程入口走到工作现场折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M130 224 L192 171 L254 171" class="trend-line"/><path d="M254 171 L663 118" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="224" r="17"/><circle class="trend-dot" cx="130" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S002" aria-label="10/30 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="192" cy="171" r="17"/><circle class="trend-dot" cx="192" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S003" aria-label="11/06 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="254" cy="171" r="17"/><circle class="trend-dot" cx="254" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D01" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="118" r="17"/><circle class="trend-dot" cx="663" cy="118" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S002" aria-controls="info-pop" aria-expanded="false">10/30</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S003" aria-controls="info-pop" aria-expanded="false">11/06</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D01" aria-controls="info-pop" aria-expanded="false">2027 Q2 · 看验证条件</button></nav><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p></div><aside class="direction-reader" data-reading-root="D01" aria-labelledby="direction-title-D01"><h3 id="direction-title-D01">学习从课程入口走到工作现场</h3><nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-D01">判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-D01">验证案例</button></nav><div class="reader-strip" id="reader-D01" tabindex="0" aria-label="左右滑动切换判断和验证案例"><div class="reader-pane" data-reader-page="0"><p>员工不是等排课才学，而是在一笔商机、一张工单或一次新操作出现时，直接得到相关的指导与短练习。学习平台仍保留记录，前台入口不必是课程页。</p><div class="direction-check"><p><strong>已见产品入口。</strong>员工不被催，也会回来用吗？</p><p><strong>2027 Q2 看什么</strong><br>在销售新人等少数岗位，会先出现由业务事件触发、可在日常工作中重复使用的学习入口；不会先替换整套 LMS。</p></div><button class="peek-trigger direction-peek" type="button" data-peek="peek-D01" aria-controls="info-pop" aria-expanded="false">证据与改判条件 ↗</button></div><div class="reader-pane reader-case" data-reader-page="1"><h4>让练习出现在真实工单旁</h4><p>客服新人打开一张退款工单时，系统递上一道两分钟的例外判断题。另一组做同一道题，但要去课程页自行找到。两组练的是同一件事，区别只是入口。</p><dl class="case-check"><dt>观察什么</dt><dd>先看新人没有打卡提醒还会不会用，再看后续工单是否少求助、少返工。</dd><dt>什么情况先不做</dt><dd>只在主管催着用时才活跃，或接每个客户都要重做集成，就先不扩到其他岗位。</dd></dl></div></div></aside></section>
+<section class="trend-panel" id="trend-D02" aria-labelledby="direction-title-D02" hidden><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="培训交付从完成率走向能力证据折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M130 224 L316 171 L440 171 L564 171" class="trend-line"/><path d="M564 171 L740 65" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="224" r="17"/><circle class="trend-dot" cx="130" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="171" r="17"/><circle class="trend-dot" cx="316" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S006" aria-label="11/27 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="440" cy="171" r="17"/><circle class="trend-dot" cx="440" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S008T" aria-label="12/11 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="564" cy="171" r="17"/><circle class="trend-dot" cx="564" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D02" aria-label="2027 Q3 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="740" cy="65" r="17"/><circle class="trend-dot" cx="740" cy="65" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S001" aria-controls="info-pop" aria-expanded="false">10/22</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S006" aria-controls="info-pop" aria-expanded="false">11/27</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S008T" aria-controls="info-pop" aria-expanded="false">12/11</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D02" aria-controls="info-pop" aria-expanded="false">2027 Q3 · 看验证条件</button></nav><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p></div><aside class="direction-reader" data-reading-root="D02" aria-labelledby="direction-title-D02"><h3 id="direction-title-D02">培训交付从完成率走向能力证据</h3><nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-D02">判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-D02">验证案例</button></nav><div class="reader-strip" id="reader-D02" tabindex="0" aria-label="左右滑动切换判断和验证案例"><div class="reader-pane" data-reader-page="0"><p>完成率告诉培训部门有多少人学过，却不能告诉业务主管谁能独立做事。如果后者开始用岗位表现验收，供应商交付的就不只是课程与席位，还要交能复测的能力证据。</p><div class="direction-check"><p><strong>有评测方法。</strong>买方会拿结果决定扩展或续约吗？</p><p><strong>2027 Q3 看什么</strong><br>部分有明确岗位标准的训练项目会把独立表现写入验收，与完成率并存；短期先改变验收，还不能断言改变收费方式。</p></div><button class="peek-trigger direction-peek" type="button" data-peek="peek-D02" aria-controls="info-pop" aria-expanded="false">证据与改判条件 ↗</button></div><div class="reader-pane reader-case" data-reader-page="1"><h4>让复测结果参与上线决定</h4><p>两组客服都交了结业记录。一周后，换成没见过的投诉，让学员关掉 AI 独立处理；主管不知道学员属于哪组，按同一标准判分。</p><dl class="case-check"><dt>观察什么</dt><dd>除了比较独立完成率，先请业务负责人说清楚：如果结果不好，他会不会推迟扩班，还是照常安排？</dd><dt>什么情况先不做</dt><dd>如果复测有改善但业务方从不用它作决定，就保留为培训反馈，不宣称它已成采购理由。</dd></dl></div></div></aside></section>
+<section class="trend-panel" id="trend-D03" aria-labelledby="direction-title-D03" hidden><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 266" role="group" aria-label="课程生产从一次性交付走向持续更新折线"><rect x="604" y="30" width="157" height="207" rx="3" class="trend-future"/><text x="621" y="47">条件性预测</text><line x1="126" x2="758" y1="224" y2="224" class="trend-grid"/><text x="13" y="228">发现线索</text><line x1="126" x2="758" y1="171" y2="171" class="trend-grid"/><text x="13" y="175">出现产品或方法</text><line x1="126" x2="758" y1="118" y2="118" class="trend-grid"/><text x="13" y="122">真实客户试点</text><line x1="126" x2="758" y1="65" y2="65" class="trend-grid"/><text x="13" y="69">影响业务决策</text><text x="130" y="252" text-anchor="middle">10/22</text><text x="192" y="252" text-anchor="middle">10/30</text><text x="254" y="252" text-anchor="middle">11/06</text><text x="316" y="252" text-anchor="middle">11/13</text><text x="378" y="252" text-anchor="middle">11/20</text><text x="440" y="252" text-anchor="middle">11/27</text><text x="502" y="252" text-anchor="middle">12/04</text><text x="564" y="252" text-anchor="middle">12/11</text><text x="663" y="252" text-anchor="middle">27 Q2</text><text x="740" y="252" text-anchor="middle">27 Q3</text><path d="M316 224 L378 171" class="trend-line"/><path d="M378 171 L663 118" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="224" r="17"/><circle class="trend-dot" cx="316" cy="224" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S005" aria-label="11/20 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="378" cy="171" r="17"/><circle class="trend-dot" cx="378" cy="171" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D03" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="118" r="17"/><circle class="trend-dot" cx="663" cy="118" r="5.5"/></g></svg></div><nav class="trend-points" aria-label="证据与预测节点"><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S004" aria-controls="info-pop" aria-expanded="false">11/13</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-signal-S005" aria-controls="info-pop" aria-expanded="false">11/20</button><button class="peek-trigger trend-pill" type="button" data-peek="peek-D03" aria-controls="info-pop" aria-expanded="false">2027 Q2 · 看验证条件</button></nav><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p></div><aside class="direction-reader" data-reading-root="D03" aria-labelledby="direction-title-D03"><h3 id="direction-title-D03">课程生产从一次性交付走向持续更新</h3><nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-D03">判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-D03">验证案例</button></nav><div class="reader-strip" id="reader-D03" tabindex="0" aria-label="左右滑动切换判断和验证案例"><div class="reader-pane" data-reader-page="0"><p>制度和业务流程一变，已经发布的课程也要跟着变。价值不只在更快生成草稿，而在能不能从源文件找齐受影响的课程，审完之后改对版本。</p><div class="direction-check"><p><strong>已有平台内创作。</strong>把审核也算进去，更新真的省时吗？</p><p><strong>2027 Q2 看什么</strong><br>在制度更新频繁的课程里，先行客户会先把“源变更 → 找到受影响内容 → 人审 → 重发”接起来，而不只买更快的生成入口。</p></div><button class="peek-trigger direction-peek" type="button" data-peek="peek-D03" aria-controls="info-pop" aria-expanded="false">证据与改判条件 ↗</button></div><div class="reader-pane reader-case" data-reader-page="1"><h4>用一次制度换版检验总成本</h4><p>差旅上限调整后，运营先从制度源找出受影响的课程和题目，再让 AI 提修改。专家逐条核对并发布，旧版本保留。用另一组相近的材料走现有流程对照。</p><dl class="case-check"><dt>观察什么</dt><dd>从发现变更到正式发布，合计查找、改稿和人审工时；同时记漏改条目和重大错误。</dd><dt>什么情况先不做</dt><dd>起草快但总工时不降，或旧题剩得更多，就暂不承诺持续更新，只做辅助起草。</dd></dl></div></div></aside></section>
 </div></section>
 <nav class="matrix-tools" aria-label="研究资料">
 <button class="peek-trigger " type="button" data-peek="matrix-evidence" aria-controls="info-pop" aria-expanded="false">证据台账</button>
@@ -389,23 +386,7 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <div class="article" id="article"></div><p class="fallback" id="loadStatus" role="status" hidden></p>
 <section class="notes" id="notes" aria-labelledby="notesTitle" hidden><div class="eyebrow">EDITORIAL ADDENDUM / 2026.12.16</div><h2 id="notesTitle">补充研判</h2><div id="addendum"></div></section>
 <section class="review-log" id="retroReview" aria-labelledby="retroTitle" hidden><div class="eyebrow">2026.12.16 补录 · 非当期原文</div><h3 id="retroTitle">预测复核</h3><ul id="retroEntries"></ul></section>
-<section class="body-insights" id="outlookDetail" tabindex="-1" aria-labelledby="insight-heading">
-<h3 id="insight-heading">验证案例</h3>
-<nav class="insight-nav" aria-label="切换验证案例"><a href="#insight-0" data-insight-nav="0" aria-current="true">工作现场</a><a href="#insight-1" data-insight-nav="1">能力验收</a><a href="#insight-2" data-insight-nav="2">持续更新</a></nav>
-<div id="insightStrip" class="insight-strip" role="region" tabindex="0" aria-label="左右滑动阅读验证案例，也可以使用左右方向键"><article class="insight-slide" id="insight-0" aria-labelledby="insight-title-0">
-<span class="case-axis">工作现场</span><h4 id="insight-title-0">让练习出现在真实工单旁</h4>
-<p>客服新人打开一张退款工单时，系统递上一道两分钟的例外判断题。另一组做同一道题，但要去课程页自行找到。两组练的是同一件事，区别只是入口。</p>
-<dl class="case-check"><div><dt>观察什么</dt><dd>先看新人没有打卡提醒还会不会用，再看后续工单是否少求助、少返工。</dd></div><div><dt>什么情况先不做</dt><dd>只在主管催着用时才活跃，或接每个客户都要重做集成，就先不扩到其他岗位。</dd></div></dl>
-<a href="#direction-D01">回看这个方向 ↗</a></article><article class="insight-slide" id="insight-1" aria-labelledby="insight-title-1">
-<span class="case-axis">能力验收</span><h4 id="insight-title-1">让复测结果参与上线决定</h4>
-<p>两组客服都交了结业记录。一周后，换成没见过的投诉，让学员关掉 AI 独立处理；主管不知道学员属于哪组，按同一标准判分。</p>
-<dl class="case-check"><div><dt>观察什么</dt><dd>除了比较独立完成率，先请业务负责人说清楚：如果结果不好，他会不会推迟扩班，还是照常安排？</dd></div><div><dt>什么情况先不做</dt><dd>如果复测有改善但业务方从不用它作决定，就保留为培训反馈，不宣称它已成采购理由。</dd></div></dl>
-<a href="#direction-D02">回看这个方向 ↗</a></article><article class="insight-slide" id="insight-2" aria-labelledby="insight-title-2">
-<span class="case-axis">持续更新</span><h4 id="insight-title-2">用一次制度换版检验总成本</h4>
-<p>差旅上限调整后，运营先从制度源找出受影响的课程和题目，再让 AI 提修改。专家逐条核对并发布，旧版本保留。用另一组相近的材料走现有流程对照。</p>
-<dl class="case-check"><div><dt>观察什么</dt><dd>从发现变更到正式发布，合计查找、改稿和人审工时；同时记漏改条目和重大错误。</dd></div><div><dt>什么情况先不做</dt><dd>起草快但总工时不降，或旧题剩得更多，就暂不承诺持续更新，只做辅助起草。</dd></div></dl>
-<a href="#direction-D03">回看这个方向 ↗</a></article></div>
-</section>
+
 
 
 </div>
@@ -833,38 +814,6 @@ for(const a of document.querySelectorAll('[data-archive-jump]')){
 }
 let issues=[...seed].reverse(), activeTrack=0, selected=-1, current=null, loadSeq=0;
 
-const insightStrip=$('insightStrip');
-const insightLinks=[...document.querySelectorAll('[data-insight-nav]')];
-const reduceReadingMotion=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
-function markInsight(index){
- insightLinks.forEach((a,i)=>i===index?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-}
-function currentInsight(){
- return Math.max(0,Math.min(2,Math.round(insightStrip.scrollLeft/(insightStrip.clientWidth||1))));
-}
-function goInsight(index,smooth=false){
- insightStrip.scrollTo({left:$('insight-'+index).offsetLeft,behavior:smooth&&!reduceReadingMotion()?'smooth':'instant'});
- markInsight(index);
-}
-insightStrip.addEventListener('scroll',()=>markInsight(currentInsight()),{passive:true});
-insightStrip.addEventListener('keydown',event=>{
- if(event.target!==insightStrip||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
- event.preventDefault();const now=currentInsight();
- goInsight(event.key==='Home'?0:event.key==='End'?2:Math.max(0,Math.min(2,now+(event.key==='ArrowLeft'?-1:1))),true);
-});
-insightLinks.forEach((a,i)=>a.addEventListener('click',event=>{
- if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- event.preventDefault();goInsight(i,true);
-}));
-$('outlookReadMore').addEventListener('click',event=>{
- if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- event.preventDefault();goInsight(activeTrack);
- $('outlookDetail').scrollIntoView({block:'start'});
- $('outlookDetail').focus({preventScroll:true});
-});
-const requestedInsight=/^#insight-([0-2])$/.exec(location.hash);
-if(requestedInsight)goInsight(Number(requestedInsight[1]));
-
 const cache=new Map();
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
 const link=(text,href)=>{const a=el('a',text);a.href=href;return a;};
@@ -894,12 +843,11 @@ function updateNav(){
  const sideIntent=document.activeElement===$('archive')||location.hash==='#archive'||location.hash==='#tracking';
  const narrow=(window.innerWidth||1200)<=600;
  let section='matrix';
- if(reached('outlookDetail',.55)&&reading.top<=top+60)section='outlookDetail';
- else if((narrow||sideIntent)&&reached('tracking',.45))section='tracking';
+ if((narrow||sideIntent)&&reached('tracking',.45))section='tracking';
  else if((narrow||sideIntent)&&reached('archive',.46))section='archive';
  else if(reading.top<=top+(bottom-top)*.22&&reading.bottom>top+30)section='reading';
- for(const id of ['matrix','reading','outlookDetail','archive','tracking'])$(id).dataset.inView=String(id===section);
- markNav(section==='tracking'?'archive':section==='outlookDetail'?'reading':section);
+ for(const id of ['matrix','reading','archive','tracking'])$(id).dataset.inView=String(id===section);
+ markNav(section==='tracking'?'archive':section);
 }
 function queueNav(){if(!navFrame)navFrame=window.requestAnimationFrame(updateNav);}
 window.addEventListener('scroll',queueNav,{passive:true});
@@ -908,6 +856,10 @@ for(const link of headerLinks)link.addEventListener('click',()=>markNav(link.dat
 queueNav();
 
 
+const motionAllowed=()=>!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false);
+const tween=(node,frames,ms)=>{
+ if(motionAllowed()&&node?.animate)node.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.75,.21,1)'});
+};
 const infoPop=$('info-pop'),infoBody=$('info-pop-body'),infoClose=$('info-pop-close');
 let peekAnchor=null, peekKey='', peekTimer=0, peekFocused=false;
 function placePeek(){
@@ -926,7 +878,8 @@ function showPeek(key,target,focus=false){
  const anchor=infoPop.contains(target)?peekAnchor:target;if(!anchor)return;
  clearTimeout(peekTimer);
  if(peekAnchor&&peekAnchor!==anchor)peekAnchor.setAttribute('aria-expanded','false');
- const same=peekKey===key&&peekAnchor===anchor&&!infoPop.hidden;
+ const alreadyVisible=!infoPop.hidden;
+ const same=peekKey===key&&peekAnchor===anchor&&alreadyVisible;
  peekAnchor=anchor;peekKey=key;peekFocused=focus||peekFocused&&same;
  if(!same){
   $('info-pop-title').textContent=area.dataset.peekTitle;
@@ -936,6 +889,11 @@ function showPeek(key,target,focus=false){
  }
  anchor.setAttribute('aria-expanded','true');infoPop.dataset.wide=area.dataset.peekWide||'false';
  infoPop.hidden=false;placePeek();
+ if(!same){
+  infoPop.scrollTop=0;
+  if(!alreadyVisible)tween(infoPop,[{opacity:0,transform:'translateY(6px) scale(.984)'},{opacity:1,transform:'none'}],180);
+  else tween(infoBody,[{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'none'}],145);
+ }
  if(focus)infoClose.focus({preventScroll:true});
 }
 function closePeek(restore=false){
@@ -963,8 +921,13 @@ document.addEventListener('pointerdown',event=>{
  if(!infoPop.hidden&&!infoPop.contains(event.target)&&!peekTarget(event.target))closePeek();
 });
 document.addEventListener('click',event=>{
+ const switcher=event.target.closest('[data-reader-mode]');
+ if(switcher){
+  const scope=switcher.closest('[data-reading-root]');
+  flipReader(scope.dataset.readingRoot,Number(switcher.dataset.readerMode),true);return;
+ }
  const trend=event.target.closest('[data-trend]');
- if(trend){selectDirection(trend.dataset.trend);return;}
+ if(trend){selectDirection(trend.dataset.trend,true);return;}
  const target=peekTarget(event.target);
  if(target){
   event.preventDefault();showPeek(target.dataset.peek,target,event.detail===0);return;
@@ -987,17 +950,53 @@ window.addEventListener('resize',placePeek,{passive:true});
 window.addEventListener('scroll',()=>{
  if(!infoPop.hidden&&!infoPop.matches(':hover')&&window.innerWidth>640&&!peekFocused)closePeek();
 },{passive:true});
-function selectDirection(id){
+let activeDirection='D01', readingMode=0;
+function markReader(id,index){
+ const panel=$('trend-'+id);
+ if(!panel)return;
+ panel.querySelectorAll('[data-reader-mode]').forEach(tab=>tab.setAttribute('aria-pressed',String(Number(tab.dataset.readerMode)===index)));
+ panel.querySelectorAll('[data-reader-page]').forEach(page=>{page.inert=Number(page.dataset.readerPage)!==index;});
+}
+function flipReader(id,index,animate=false){
+ const viewport=$('reader-'+id);if(!viewport)return;
+ const page=viewport.querySelector('[data-reader-page="'+index+'"]');if(!page)return;
+ readingMode=index;markReader(id,index);
+ viewport.scrollTo({left:page.offsetLeft,behavior:animate&&motionAllowed()?'smooth':'instant'});
+}
+for(const strip of document.querySelectorAll('.reader-strip')){
+ const id=strip.id.slice('reader-'.length);
+ let moving=0;
+ strip.addEventListener('scroll',()=>{
+  clearTimeout(moving);
+  moving=setTimeout(()=>{
+   if(id!==activeDirection)return;
+   readingMode=Math.round(strip.scrollLeft/(strip.clientWidth||1))>0?1:0;
+   markReader(id,readingMode);
+  },100);
+ },{passive:true});
+ strip.addEventListener('keydown',event=>{
+  if(event.target!==strip||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();flipReader(id,['ArrowRight','End'].includes(event.key)?1:0,true);
+ });
+ markReader(id,0);
+}
+function selectDirection(id,animate=false){
  const panel=$('trend-'+id);
  if(!panel)return false;
  closePeek();
+ const changed=activeDirection!==id;activeDirection=id;
  document.querySelectorAll('[data-trend]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trend===id)));
  document.querySelectorAll('.trend-panel').forEach(p=>p.hidden=p!==panel);
+ flipReader(id,readingMode);
+ if(changed&&animate)tween(panel,[{opacity:.25,transform:'translateY(3px)'},{opacity:1,transform:'none'}],175);
  return true;
 }
 function matrixHash(){
  const key=location.hash;
- if(/^#direction-D[0-9]{2}$/.test(key)){
+ if(/^#validation-D[0-9]{2}$/.test(key)||/^#insight-[0-2]$/.test(key)||key==='#outlookDetail'){
+  const id=key.startsWith('#validation-')?key.slice('#validation-'.length):key.startsWith('#insight-')?'D0'+(Number(key.slice(-1))+1):'D01';
+  if(selectDirection(id)){flipReader(id,1);$('forecast').scrollIntoView({block:'start'});}
+ }else if(/^#direction-D[0-9]{2}$/.test(key)){
   if(selectDirection(key.slice('#direction-'.length)))$('forecast').scrollIntoView({block:'start'});
  }else if(key==='#trialChart'){
   $('trialArchive').hidden=false;$('trialChart').scrollIntoView({block:'start'});

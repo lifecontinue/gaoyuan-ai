@@ -58,7 +58,16 @@ def render(d):
         gap=visual.get('gap',r['gap']).removeprefix('还要看：')
         legend='<p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>纵轴是证据阶段，不是增长率。</span></p>'
         left=f'<div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线">{svg}</div><nav class="trend-points" aria-label="证据与预测节点">{footer}</nav>{legend}</div>'
-        right=f'<aside class="direction-reader" aria-labelledby="direction-title-{e(r["id"])}"><h3 id="direction-title-{e(r["id"])}">{e(r["title"])}</h3><p>{e(r["shift"])}</p><div class="direction-check"><p><strong>{e(status)}。</strong>{e(gap)}</p><p><strong>{e(deadline)} 看什么</strong><br>{e(f["claim"])}</p></div>{peek("peek-"+r["id"],"证据与改判条件 ↗","direction-peek")}</aside>'
+        key=e(r['id'])
+        v=r.get('validation')
+        summary=f'<div class="reader-pane" data-reader-page="0"><p>{e(r["shift"])}</p><div class="direction-check"><p><strong>{e(status)}。</strong>{e(gap)}</p><p><strong>{e(deadline)} 看什么</strong><br>{e(f["claim"])}</p></div>{peek("peek-"+r["id"],"证据与改判条件 ↗","direction-peek")}</div>'
+        if v:
+            controls=f'<nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-{key}">判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-{key}">验证案例</button></nav>'
+            study=f'<div class="reader-pane reader-case" data-reader-page="1"><h4>{e(v["title"])}</h4><p>{e(v["scene"])}</p><dl class="case-check"><dt>观察什么</dt><dd>{e(v["measure"])}</dd><dt>什么情况先不做</dt><dd>{e(v["stop"])}</dd></dl></div>'
+            content=controls+f'<div class="reader-strip" id="reader-{key}" tabindex="0" aria-label="左右滑动切换判断和验证案例">{summary}{study}</div>'
+        else:
+            content=summary
+        right=f'<aside class="direction-reader" data-reading-root="{key}" aria-labelledby="direction-title-{key}"><h3 id="direction-title-{key}">{e(r["title"])}</h3>{content}</aside>'
         return f'<section class="trend-panel" id="trend-{e(r["id"])}" aria-labelledby="direction-title-{e(r["id"])}"{hidden}>{left}{right}</section>'
     table_open=out.pop()
     out.append('<section class="strategy-chart" id="forecast" aria-label="选择一个方向查看"><nav class="trend-switch" aria-label="切换预测方向">')
