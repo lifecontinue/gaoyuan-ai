@@ -1,45 +1,497 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>企业学习 AI 战略研判周报 · gaoyuan</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="企业学习与 AI 产品战略研判周报目录。每周一份，按期查阅。" />
-  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
-  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="../assets/css/tokens.css" />
-  <link rel="stylesheet" href="../assets/css/weekly.css" />
-</head>
-<body class="wk">
-  <header class="wk-bar">
-    <a href="../index.html">Yuan Gao</a>
-    <span class="sep">/</span>
-    <span>周报</span>
-    <span class="spacer"></span>
-    <a href="../essay.html">写作</a>
-    <a href="../about.html">关于</a>
-  </header>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>企业学习与 AI 产品战略研判周报 · 高源</title>
+<meta name="description" content="按期阅读企业学习与 AI 产品战略周报，查看可回溯、可验证的技术方向预测。">
+<style>
+:root{--paper:#f4f0e7;--panel:#fffdf8;--ink:#201d19;--muted:#625a50;--line:#ccc1b2;--accent:#824631;--shade:#ebe3d4;--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,-apple-system, 'PingFang SC',sans-serif}a{color:#713c2a;text-underline-offset:.22em}a:hover{color:#4c2619}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #8c4a34;outline-offset:4px}h1,h2,h3,p{margin:0}section{scroll-margin-top:14px}.shell{width:min(1200px,calc(100% - 72px));margin-inline:auto}.skip{position:absolute;top:5px;left:5px;background:var(--panel);padding:10px;transform:translateY(-150%);z-index:4}.skip:focus{transform:none}.top{height:65px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}.top a{text-decoration:none;color:var(--ink);font-size:13px;font-weight:650}.top nav{display:flex;gap:clamp(10px,4vw,33px)}.mark{font:700 18px var(--serif)!important;letter-spacing:-.035em}
+.intro{padding:40px 0 26px;display:grid;grid-template-columns:1fr minmax(220px,29%);gap:24px;align-items:end}.eyebrow,.volume{font:650 11px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}.intro h1{margin-top:9px;max-width:17ch;font:650 clamp(34px,5.45vw,69px)/1.06 var(--serif);letter-spacing:-.06em;text-wrap:balance}.intro p{color:var(--muted);font-size:14px;max-width:31ch}
+.forecast{background:var(--panel);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:clamp(14px,3vw,30px)}.sectionhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sectionhead h2,.edition h2,.notes h2,.archive h2{font:650 clamp(24px,3.4vw,43px)/1.18 var(--serif);letter-spacing:-.05em}.sectionhead .eyebrow{text-align:right}.switcher{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.switcher button,.point-index button{border:1px solid var(--line);background:transparent;padding:8px 10px;min-height:42px;font-size:13px;border-radius:3px}.switcher button[aria-pressed="true"],.point-index button[aria-pressed="true"]{background:#30251f;border-color:#30251f;color:#fff6e7}.switcher button:hover:not([aria-pressed="true"]),.point-index button:hover:not([aria-pressed="true"]){background:var(--shade)}.chart-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);gap:24px}.chart-layout > *{min-width:0}.chart{position:relative;overflow:auto;border:1px solid #e1d9cb;background:#fbf8f0;border-radius:3px}.chart svg{display:block;width:100%;min-width:480px;height:auto}.chart text{font:12px system-ui,sans-serif;fill:#42362b}.chart .grid{stroke:#ded1bf;stroke-width:1}.chart .future{fill:#f2e6d7}.chart .actual{fill:none;stroke:#8b4732;stroke-width:2.5}.chart .prediction{fill:none;stroke:#8b4732;stroke-width:2.5;stroke-dasharray:6 5}.chart circle{fill:#fffaf2;stroke:#8b4732;stroke-width:2.5}.chart circle.active{fill:#8b4732}.chart [data-point]{cursor:pointer}
+.mobile-hint{display:none;font-size:11px;color:var(--muted);margin-top:5px}.legend{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:6px 0 8px}.legend span:before{content:"";width:18px;display:inline-block;vertical-align:middle;border-top:2px solid var(--accent);margin-right:6px}.legend span:nth-child(2):before{border-top-style:dashed}
+.point-index{display:flex;gap:5px;flex-wrap:wrap}.point-index button{padding:4px 7px;font-size:11px;min-height:34px}.evidence{padding:16px 15px 15px 19px;border-left:2px solid #a76f53;background:#f6efe3;min-height:249px}.evidence h3{font:650 22px/1.18 var(--serif);margin:6px 0 8px}.evidence p{font-size:13px;color:#3c342b;margin-bottom:9px}.evidence a{display:inline-block;font-size:13px;margin-right:12px}.model-note{font-size:12px;color:var(--muted);margin-top:13px;max-width:76ch}.layout{display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:clamp(25px,5vw,72px);padding-top:46px}.reader{min-width:0}.edition{border-bottom:1px solid var(--line);padding-bottom:17px}.edition h2{margin-top:5px}.edition p{font-size:15px;color:var(--muted);margin:9px 0 10px}.edition a{font-size:12px}.article{max-width:72ch;overflow-wrap:anywhere;padding-top:21px}.article h1,.article h2,.article h3,.article h4{font-family:var(--serif);line-height:1.26;letter-spacing:-.035em;margin:1.65em 0 .55em}.article h1:first-child,.article h2:first-child{margin-top:0}.article h1{font-size:30px}.article h2{font-size:26px;border-bottom:1px solid var(--line);padding-bottom:8px}.article h3{font-size:21px}.article p,.article ul,.article ol,.article blockquote{margin:0 0 1em}.article ul,.article ol{padding-left:1.3em}.article blockquote{border-left:3px solid #ab7559;padding-left:14px;color:var(--muted)}.article img{max-width:100%;height:auto}.article pre{overflow:auto;padding:10px;background:#ece5d9}.article table{width:100%;border-collapse:collapse;display:block;overflow:auto}.article :is(th,td){min-width:6em;border:1px solid var(--line);padding:6px 8px;text-align:left}.fallback{color:var(--muted);border-left:2px solid var(--line);padding:9px 13px;margin:18px 0}.notes{background:#eee5d5;border-top:1px solid #a18b72;margin-top:24px;padding:19px}.notes h2{font-size:28px;margin:4px 0 11px}.notes p{font-size:14px;margin:8px 0;color:#453b2d}.notes a{font-size:13px}.archive{align-self:start;position:sticky;top:15px}.archive h2{font-size:27px;margin-bottom:7px}.archive a{display:block;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);padding:9px 0 10px}.archive a:hover,.archive a[aria-current="true"]{color:var(--accent)}.archive a[aria-current="true"]{border-top-color:var(--accent);font-weight:700}.archive .number{font:650 11px var(--mono);color:var(--accent);margin-right:4px}.archive .summary{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px}.foot{margin-top:36px;border-top:1px solid var(--line);padding:15px 0 24px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;font-size:12px}.archive noscript a{display:inline;text-decoration:underline}
+@media(max-width:850px){.shell{width:calc(100% - 38px)}.chart-layout{grid-template-columns:1fr;gap:13px}.evidence{min-height:0}.layout{grid-template-columns:minmax(0,1fr) 190px}.intro{grid-template-columns:1fr 195px}}
+@media(max-width:600px){.shell{width:calc(100% - 28px)}.top{height:53px}.top nav{gap:12px}.top a{font-size:12px}.intro{display:block;padding:25px 0 18px}.intro p{margin-top:9px}.forecast{padding:12px}.mobile-hint{display:block}.chart svg{min-width:460px}.sectionhead .eyebrow{font-size:9px}.layout{display:flex;flex-direction:column;gap:24px;padding-top:24px}.archive{position:static;align-self:stretch;order:-1}.archive #archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.archive .summary{display:none}.archive a{font-size:12px}.article h2{font-size:23px}.article h3{font-size:19px}.foot{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<a class="skip" href="#reading">跳到周报正文</a>
+<header class="top shell"><a class="mark" href="https://gaoyuan-ai.xyz/">Gao Yuan</a><nav aria-label="周报页导航"><a href="#forecast">预测</a><a href="#reading">阅读</a><a href="#archive">往期</a><a href="https://gaoyuan-ai.xyz/essay.html">写作 ↗</a></nav></header>
+<main class="shell"><div class="intro">
+<div><div class="eyebrow">WEEKLY RESEARCH / ENTERPRISE LEARNING</div><h1>企业学习与 AI 产品战略研判周报</h1></div>
+<p>每一期是证据的一帧。把它们放在同一条线上，看哪些变化只是功能发布，哪些值得用真实任务验证。</p>
+</div>
+<section class="forecast" id="forecast" aria-labelledby="forecastTitle">
+<div class="sectionhead"><h2 id="forecastTitle">方向预测</h2><span class="eyebrow">更新于 2026.12.16 · 基于 VOL. 001–008</span></div>
+<div id="switcher" class="switcher" role="group" aria-label="选择预测方向"></div>
+<div class="chart-layout"><div>
+<div class="chart" id="chart" role="region" tabindex="0" aria-label="证据与预测曲线"></div>
+<p class="mobile-hint">可左右滑动查看完整曲线，下方也可逐点选择。</p>
+<div class="legend"><span>回看已见证据</span><span>条件性预测</span></div>
+<div class="point-index" id="pointIndex" role="group" aria-label="选择一个时间点查看证据"></div>
+</div><div class="evidence" id="evidence" aria-live="polite"><div class="eyebrow">判断口径</div><h3>进展阶段，不是概率</h3><p>实线是对历期证据的回看。虚线是带验证条件的预测，不代表市场规模、普及比例或行业事实。</p></div></div>
+<p class="model-note">纵轴是四个有序阶段：「出现信号 → 方法验证 → 流程试点 → 纳入验收」。只画有对应证据的回看节点；横轴左侧是期次，右侧是预测检查点，间距不表示经过时间。后续复盘看验证条件是否成立，不补画不存在的进展。</p>
+</section>
+<div class="layout">
+<div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2><p id="editionSummary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</p><a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md" id="raw">打开原始 Markdown ↗</a></header>
+<div class="article" id="article"></div><p class="fallback" id="loadStatus" role="status">正在读取原文…</p>
+<section class="notes" id="notes" aria-labelledby="notesTitle" hidden><div class="eyebrow">EDITORIAL ADDENDUM / 2026.12.16</div><h2 id="notesTitle">补充研判</h2><div id="addendum"></div></section>
+</div>
+<aside class="archive" id="archive" aria-labelledby="archiveTitle"><h2 id="archiveTitle">往期周报</h2><div id="archiveList"></div><noscript><p>请开启 JavaScript 在页内读周报，或 <a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md">打开最新原文</a>。</p></noscript></aside>
+</div>
+</main>
+<footer class="shell foot"><span>企业学习与 AI 产品战略研判 · 高源</span><a href="https://gaoyuan-ai.xyz/">个人主页 ↗</a></footer>
+<script>
+/* md-render.js — 零依赖 Markdown 渲染器
+ *
+ * 只覆盖公众号文章会用到的语法子集，换来的是：不引入任何第三方库、
+ * 不需要 bundler、和站点现有的纯 ES Modules 架构一致。
+ *
+ * 安全性：先对全文做 HTML 转义，再生成标签。所以原文里的任何 HTML/脚本
+ * 都会被当作纯文本显示，天然免疫 XSS —— 迁移来的内容不必无条件信任。
+ */
 
-  <div class="wk-shell">
-    <aside class="wk-index" aria-label="周报目录">
-      <p class="wk-index__eyebrow">Weekly</p>
-      <h1>企业学习 AI 战略研判</h1>
-      <p class="wk-index__note">每周一份。收藏只存在这台浏览器里。</p>
-      <div class="wk-filters" role="group" aria-label="目录筛选">
-        <button class="wk-filter is-on" type="button" data-filter="all" aria-pressed="true">全部</button>
-        <button class="wk-filter" type="button" data-filter="saved" aria-pressed="false">收藏</button>
-      </div>
-      <nav class="wk-list" data-weekly-list></nav>
-      <div class="wk-outline" data-weekly-outline hidden></div>
-    </aside>
+const ESCAPE_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
-    <main class="wk-read">
-      <p class="wk-status" data-weekly-status>正在打开周报…</p>
-      <article data-weekly-article></article>
-    </main>
-  </div>
-  <p class="wk-toast" data-toast hidden role="status"></p>
-  <script type="module" src="../assets/js/weekly.js"></script>
-</body>
-</html>
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (ch) => ESCAPE_MAP[ch]);
+}
+
+/** 只允许安全协议，挡掉 javascript: 之类的链接 */
+function safeUrl(url) {
+  const trimmed = String(url || '').trim();
+  if (!trimmed) return '#';
+  // XSS prevention: block dangerous URI schemes.
+  // Allow http(s), mailto, tel, absolute paths, relative paths (assets/...), and fragments.
+  if (/^\s*(javascript|vbscript|data):/i.test(trimmed)) return '#';
+  return trimmed;
+}
+
+/* ------------------------------------------------------------------ front-matter */
+
+/**
+ * 拆出 YAML front-matter。这里只做浅层解析（字符串、布尔、数字、行内数组），
+ * 因为导出端产出的结构是固定的，不需要完整 YAML 解析器。
+ */
+function parseFrontMatter(raw) {
+  const text = String(raw).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const match = /^---\n([\s\S]*?)\n---\n?/.exec(text);
+  if (!match) return { meta: {}, body: text };
+
+  const meta = {};
+  let currentKey = null;
+
+  for (const line of match[1].split('\n')) {
+    if (!line.trim()) continue;
+
+    // 多行数组的续行：  - item
+    const listItem = /^\s+-\s+(.*)$/.exec(line);
+    if (listItem && currentKey) {
+      if (!Array.isArray(meta[currentKey])) meta[currentKey] = [];
+      meta[currentKey].push(unquote(listItem[1]));
+      continue;
+    }
+
+    const kv = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line);
+    if (!kv) continue;
+    currentKey = kv[1];
+    const rawValue = kv[2].trim();
+
+    if (rawValue === '') { meta[currentKey] = []; continue; }
+    if (rawValue === '[]') { meta[currentKey] = []; continue; }
+    if (/^\[.*\]$/.test(rawValue)) {
+      meta[currentKey] = rawValue.slice(1, -1).split(',')
+        .map((s) => unquote(s)).filter(Boolean);
+      continue;
+    }
+    if (rawValue === 'true' || rawValue === 'false') {
+      meta[currentKey] = rawValue === 'true'; continue;
+    }
+    if (/^-?\d+(\.\d+)?$/.test(rawValue)) { meta[currentKey] = Number(rawValue); continue; }
+    meta[currentKey] = unquote(rawValue);
+  }
+
+  return { meta, body: text.slice(match[0].length) };
+}
+
+function unquote(value) {
+  const v = String(value).trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    return v.slice(1, -1);
+  }
+  return v;
+}
+
+/* ---------------------------------------------------------------------- inline */
+
+const CODE_TOKEN = '\u0000CODE';
+
+function renderInline(text) {
+  const codeSpans = [];
+  let s = escapeHtml(text);
+
+  // 行内代码先抽出来占位，避免内部的 * _ 被当成强调语法
+  s = s.replace(/`([^`\n]+)`/g, (_, code) => {
+    codeSpans.push(code);
+    return `${CODE_TOKEN}${codeSpans.length - 1}\u0000`;
+  });
+
+  // 图片必须在链接之前处理，否则 ![]() 会被当成 []()
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g,
+    (_, alt, src) => `<img src="${safeUrl(src)}" alt="${alt}" loading="lazy" decoding="async" />`);
+
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, label, href) => {
+    const url = safeUrl(href);
+    const external = /^https?:\/\//i.test(url);
+    const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${url}"${attrs}>${label}</a>`;
+  });
+
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/__([^_\n]+)__/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*\w])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
+
+  // markdownify 用行尾反斜杠表示硬换行
+  s = s.replace(/\\$/gm, '<br />');
+
+  return s.replace(new RegExp(`${CODE_TOKEN}(\\d+)\\u0000`, 'g'),
+    (_, i) => `<code>${codeSpans[Number(i)]}</code>`);
+}
+
+/* ----------------------------------------------------------------------- block */
+
+const RE_FENCE = /^\s*```(\w*)\s*$/;
+const RE_HEADING = /^(#{1,6})\s+(.*)$/;
+const RE_HR = /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/;
+const RE_QUOTE = /^\s*>\s?(.*)$/;
+const RE_UL = /^\s*[-*+]\s+(.*)$/;
+const RE_OL = /^\s*(\d+)[.)]\s+(.*)$/;
+const RE_TABLE_SEP = /^\s*\|?[\s:-]*\|[\s|:-]*$/;
+const RE_LONE_IMAGE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+
+function renderMarkdown(markdown) {
+  const lines = String(markdown).replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (!line.trim()) { i += 1; continue; }
+
+    // 围栏代码块
+    const fence = RE_FENCE.exec(line);
+    if (fence) {
+      const lang = fence[1] ? ` class="language-${escapeHtml(fence[1])}"` : '';
+      const buf = [];
+      i += 1;
+      while (i < lines.length && !RE_FENCE.test(lines[i])) { buf.push(lines[i]); i += 1; }
+      i += 1; // 吃掉收尾的 ```
+      out.push(`<pre><code${lang}>${escapeHtml(buf.join('\n'))}</code></pre>`);
+      continue;
+    }
+
+    if (RE_HR.test(line)) { out.push('<hr />'); i += 1; continue; }
+
+    const heading = RE_HEADING.exec(line);
+    if (heading) {
+      const level = heading[1].length;
+      const text = renderInline(heading[2].trim());
+      const id = slugifyHeading(heading[2]);
+      out.push(`<h${level} id="${id}">${text}</h${level}>`);
+      i += 1;
+      continue;
+    }
+
+    // 独占一行的图片 → figure + 图注，阅读体验比裸 img 好得多
+    const loneImage = RE_LONE_IMAGE.exec(line.trim());
+    if (loneImage) {
+      const alt = escapeHtml(loneImage[1]);
+      const caption = alt ? `<figcaption>${alt}</figcaption>` : '';
+      out.push(
+        `<figure class="post-figure">` +
+        `<img src="${safeUrl(loneImage[2])}" alt="${alt}" loading="lazy" decoding="async" />` +
+        `${caption}</figure>`
+      );
+      i += 1;
+      continue;
+    }
+
+    if (RE_QUOTE.test(line)) {
+      const buf = [];
+      while (i < lines.length && RE_QUOTE.test(lines[i])) {
+        buf.push(RE_QUOTE.exec(lines[i])[1]);
+        i += 1;
+      }
+      out.push(`<blockquote>${renderMarkdown(buf.join('\n'))}</blockquote>`);
+      continue;
+    }
+
+    // 表格：| a | b |  +  |---|---|
+    if (line.includes('|') && i + 1 < lines.length && RE_TABLE_SEP.test(lines[i + 1])) {
+      const header = splitRow(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+        rows.push(splitRow(lines[i]));
+        i += 1;
+      }
+      out.push(
+        '<div class="post-table-wrap"><table><thead><tr>' +
+        header.map((c) => `<th>${renderInline(c)}</th>`).join('') +
+        '</tr></thead><tbody>' +
+        rows.map((r) => `<tr>${r.map((c) => `<td>${renderInline(c)}</td>`).join('')}</tr>`).join('') +
+        '</tbody></table></div>'
+      );
+      continue;
+    }
+
+    if (RE_UL.test(line) || RE_OL.test(line)) {
+      const ordered = RE_OL.test(line);
+      const items = [];
+      while (i < lines.length) {
+        const m = ordered ? RE_OL.exec(lines[i]) : RE_UL.exec(lines[i]);
+        if (!m) break;
+        items.push(renderInline((ordered ? m[2] : m[1]).trim()));
+        i += 1;
+      }
+      const tag = ordered ? 'ol' : 'ul';
+      out.push(`<${tag}>${items.map((t) => `<li>${t}</li>`).join('')}</${tag}>`);
+      continue;
+    }
+
+    // 段落：吃到下一个空行或下一个块级起始
+    const para = [];
+    while (i < lines.length && lines[i].trim()
+      && !RE_FENCE.test(lines[i]) && !RE_HEADING.test(lines[i])
+      && !RE_HR.test(lines[i]) && !RE_QUOTE.test(lines[i])
+      && !RE_UL.test(lines[i]) && !RE_OL.test(lines[i])
+      && !RE_LONE_IMAGE.test(lines[i].trim())) {
+      para.push(lines[i]);
+      i += 1;
+    }
+    if (para.length) out.push(`<p>${renderInline(para.join('\n'))}</p>`);
+  }
+
+  return out.join('\n');
+}
+
+function splitRow(line) {
+  return line.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map((c) => c.trim());
+}
+
+function slugifyHeading(text) {
+  return 'h-' + String(text).trim().toLowerCase()
+    .replace(/[^\w\u4e00-\u9fa5]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+}
+
+/** 从渲染后的正文里提取 h2/h3，供文章页生成目录 */
+function extractOutline(html) {
+  const outline = [];
+  const re = /<h([23])\s+id="([^"]+)">([\s\S]*?)<\/h[23]>/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    outline.push({
+      level: Number(m[1]),
+      id: m[2],
+      text: m[3].replace(/<[^>]+>/g, '').trim(),
+    });
+  }
+  return outline;
+}
+
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const host='https://gaoyuan-ai.xyz', origin=/^(gaoyuan-ai\.xyz|www\.gaoyuan-ai\.xyz)$/.test(location.hostname)?location.origin:host;
+const source=d=>origin+'/content/weekly/'+d+'.md';
+const seed=[
+ ['2026-10-22','从岗位任务验证训练效果','优先验证岗位任务上的训练效果，语音体验与模型成本同时看。'],
+ ['2026-10-30','把学习接到工作表现','竞争不只是生成课程，更是连接企业知识、岗位能力和真实工作表现。'],
+ ['2026-11-06','把练习嵌入真实工作','情境模拟开始连接工作任务；长期工作表现还需要验证。'],
+ ['2026-11-13','把训练资产做成可复用流程','快速交付之外，还要验证判断力、培训迁移和业务价值。'],
+ ['2026-11-20','课程创作融入学习平台','看知识转内容有没有提速，也看岗位能力有没有改善。'],
+ ['2026-11-27','给 Agent 技能做测试和维护','同一套岗位任务标准，也可以用于员工训练和 Agent 评价。'],
+ ['2026-12-04','在岗位练习里验证 AI 就绪度','AI 使用增长快于部分培训与指导，先用真实任务判断能力缺口。'],
+ ['2026-12-11','从结果评分走向过程与迁移','评价任务过程、教学策略和能力迁移，而不只看最终答案。']
+].map(([slug,title,summary],i)=>({slug,title,summary,volume:'Vol. '+String(i+1).padStart(3,'0')}));
+const srcIBM='https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills';
+const srcUber='https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/';
+const srcTutor='https://arxiv.org/abs/2612.14193';
+const srcAkkodis='https://www.akkodis.com/en/newsroom/press-releases/enterprises-are-not-engineered-for-next-wave-ai-akkodis-report-finds';
+const srcDesign='https://trainingindustry.com/articles/content-development/forward-deployed-learning-design-for-changing-training-needs/';
+const srcPanopto='https://trainingindustry.com/press-release/content-development/panopto-introduces-panopto-develop-accelerating-organizations-ability-to-deliver-high-quality-ai-enabled-visual-learning-at-scale/';
+const srcCo='https://trainingindustry.com/press-release/learning-technologies/coassemble-is-now-a-moodle-certified-integration/';
+const tracks=[
+ {name:'Agent 过程评测', points:[
+ [1,1,'平台开始把 Agent 纳入工作流','第 2 期看到 LMS 的产品边界往知识、技能与工作流扩展。它说明评测对象开始出现，但并不证明过程评分已形成惯例。'],
+ [5,2,'技能复用带来回归测试需求','第 6 期讨论 Uber 对共享 Skills 的测试和维护。单一企业的工程经验适合借来设计测试，不代表通用市场渗透。',srcUber],
+ [6,2,'把“何时交给人”变成一道题','第 7 期把风险治理具体化为复核、暂停、人工升级。这里是岗位练习的产品建议，不等于已落地的企业流程。'],
+ [7,2,'结果通过，并不保证步骤合格','第 8 期的 IBM 实验在特定 Agent Skills 上并行检查结果和过程。这支持双维验收的必要性，不能外推成生产故障率。',srcIBM],
+ [8,3,'2027 Q1 · 先试双维验收','预计有团队会在 1–2 个高风险任务中同时记录结果、工具使用、关键步骤和人工升级。验证：至少一个流程指标能在复盘时发现最终分数漏掉的问题。若误报和人工复核成本过高，维持“方法验证”。'],
+ [9,4,'2027 Q2 · 有条件进入发布门槛','若连续两个版本都能复用同一组用例、且每次改版能识别可复现的回归，才预测过程检查会进入该团队的发布门槛。只写检查清单、不运行回归，不算达成。']
+ ]},
+ {name:'岗位训练与迁移', points:[
+ [0,1,'把岗位任务定为训练对象','第 1 期提出先验证能否完成岗位任务，而不把流畅对话或内容生成作为效果本身。'],
+ [2,2,'情境模拟连到真实业务','第 3 期报道销售工作流与 AI Roleplay 的连接，产品方向更具体；员工独立表现与远期效果仍未建立。'],
+ [3,2,'开始区分练过和能迁移','第 4 期强调可验证判断力和培训迁移。整理出共通评价标准，是搭建实验的前提，不是结果。'],
+ [5,2,'把有 AI 和无 AI 表现分开','第 6 期提出对照辅助练习和独立作答，记录核查、解释和处理例外。它是可以验证的假设。'],
+ [7,2,'参与度和独立完成应与结果并看','第 8 期的 Tutor 预印本主要用模拟学习者观察退出与教学策略。它能启发指标，不足以证明真实员工学习迁移。',srcTutor],
+ [8,3,'2027 Q1 · 用带延迟的实测替代满意度','看真实学员在训练后一至两周，能否独立完成等难度的新任务。先挑一个岗位，比较辅助组与对照组，同时跟踪退出率。'],
+ [9,4,'2027 Q2 · 迁移指标有条件成为验收项','只有当跨两批学员趋势一致、评分员判分稳定，而且训练能改善独立完成而非只提高练习分，才预测团队会用迁移指标验收。']
+ ]},
+ {name:'内容生产与人工审核', points:[
+ [1,1,'内容不再是独立产物','第 2 期把知识、技能与工作表现连起来；在产品设计上，生成的内容需要可追原材料和适用任务。'],
+ [3,2,'快做一版，再复用审核与标准','第 4 期记录 Forward-Deployed Learning Design 的实践案例。它支持把共性目标、评价标准和人工审核做成可复用方法，不是对照实验。',srcDesign],
+ [4,2,'内容创作进入已有平台','第 5 期的 Panopto 和 Moodle 相关发布说明集成路线存在。发布不能证明编辑工时下降，也不能证明内容更准确。',srcPanopto],
+ [6,2,'培训支持是否跟上仍是约束','第 7 期报告的调查提示部分样本中 AI 使用和实操培训并不同步。该调查是背景信号，不代表所有企业都缺同样的培训。',srcAkkodis],
+ [8,3,'2027 Q1 · 从生成器到可审核工作流','预计团队会优先试点“用资料起草、专家审核、回写原平台”，而不是另开一个创作工具。验证：同题材比较发布时间、重大纠错率和专家审核分钟数。'],
+ [9,4,'2027 Q2 · 版本和溯源有条件进入验收','如果两个更新周期都能追到来源、确认谁审核、找出哪些课程受影响，才预测其中的溯源与版本检查会成为发布门槛。只生成更快不算达成。']
+ ]}
+];
+const addenda={
+ '2026-11-20':{title:'先测“能不能更快发”，再测“有没有学会”',blocks:[
+ ['证据','Panopto、Coassemble 的发布支持一种集成路径：在已有学习系统里把企业知识转成训练内容。厂商发布不能给出准确率、审核成本或工作迁移效果。'],
+ ['试点','用同一资料和同一受众要求，一组在原流程制作，另一组用 AI 辅助、由业务专家审核。两组按同一审核规则上线。上线一周后，给学员一道未见过的等难度任务。'],
+ ['指标与反证','同时记录从资料到发布的耗时、重大事实更正、审核人时、独立通过率。如果只是初稿快，而审核更久或独立成绩下降，就不把它算作效率提升。']
+ ],links:[['Panopto 发布稿',srcPanopto],['Coassemble / Moodle 集成发布',srcCo]]},
+ '2026-11-27':{title:'让员工训练和 Agent 评测共用任务标准',blocks:[
+ ['证据','Uber 的工程实践可用于参考技能复用和测试；不把单公司调用量当市场规模。人员训练还要额外看解释理由和遇到例外时的判断。'],
+ ['试点','从一个真实岗位取 10 个可以脱敏的任务，标注目标、可用工具、必须复核的节点和升级条件。让 Agent 执行一轮；让员工练习后，在无 AI 辅助下完成同类新题。'],
+ ['指标与反证','对比结果通过率、过程违规率、合理升级率和复核分钟数。如果标准只能评分 Agent 的技术动作、不能评分员工的判断，就拆开两套评分，不强求共用。']
+ ],links:[['Uber 工程实践',srcUber],['Anthropic：Working with AI','https://www.anthropic.com/research/working-with-ai']]},
+ '2026-12-04':{title:'把 AI 就绪度变成能被观察的行为',blocks:[
+ ['证据','Akkodis 调查中的使用与培训变化用于提出问题，不足以证明使用增加导致训练变差。岗位任务测试比“你会不会用 AI”的自报问卷更适合做试点基线。'],
+ ['试点','选择两个岗位，各挑一个低风险常规任务和一个需要升级的异常任务。先做摸底，再给有例子的练习，一周后使用同难度的新情境复测。'],
+ ['指标与反证','记录证据核查率、必要时的正确升级、冗余升级，以及首次和复测耗时。只看到任务更快但错误放行增加，不算就绪度提升。']
+ ],links:[['Akkodis 调查发布稿',srcAkkodis]]},
+ '2026-12-11':{title:'从“答对了”追到“为什么答对”',blocks:[
+ ['证据','IBM 在两类企业 Agent Skills 上做过程检查；Tutor 预印本观察的是模拟学习者。两者都说明只看最终结果会漏掉信息，但不能证明某一种检查适用于所有岗位。'],
+ ['试点','做两条并行小实验：Agent 侧选 10–20 个带真实故障边界的脱敏任务，分别记结果和关键步骤；学习侧为同一个任务设计“直接提示”和“追问引导”，一至两周后用新题测独立完成。'],
+ ['指标与反证','Agent 记录“结果通过但关键步骤异常”的个案及误报率；学习记录独立完成率、延迟迁移与退出率。若过程指标没有复现价值，或新策略只是增加退出，就先不设为硬门槛。']
+ ],links:[['IBM Research 论文摘要',srcIBM],['Tutor 预印本',srcTutor]]}
+};
+let issues=[...seed].reverse(), activeTrack=0, selected=0, current=null, loadSeq=0;
+const cache=new Map();
+const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
+const link=(text,href)=>{const a=el('a',text);a.href=href;return a;};
+const pointLabel=x=>x<8?String(x+1).padStart(3,'0'):x===8?'27 Q1':'27 Q2';
+const stageLabel={1:'出现信号',2:'方法验证',3:'流程试点',4:'纳入验收'};
+const coords=x=>x<8?87+x*46:x===8?503:580;
+const y=s=>206-(s-1)*50;
+const path=points=>points.map(([x,s],i)=>(i?'L':'M')+coords(x)+' '+y(s)).join(' ');
+const issueHash=slug=>'#/'+slug;
+function showEvidence(track,idx) {
+ const p=track.points[idx], [x,stage,title,desc,url]=p;
+ const box=$('evidence');box.replaceChildren(
+  el('div',(x<8?'回看 · VOL. ':'预测 · ')+pointLabel(x)+' / '+stageLabel[stage],'eyebrow'),
+  el('h3',title),el('p',desc)
+ );
+ if(x<8){
+   const issue=seed[x];const a=link('打开这期周报 ↗',issueHash(issue.slug));
+   a.addEventListener('click',()=>openFromAnchor(issue.slug));box.append(a);
+ }
+ if(url)box.append(link('周报所引来源 ↗',url));
+}
+function setPoint(idx){
+ selected=idx;
+ const track=tracks[activeTrack];
+ $('pointIndex').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+ $('chart').querySelectorAll('[data-point]').forEach((c,i)=>c.classList.toggle('active',i===idx));
+ showEvidence(track,idx);
+}
+function drawTrack(i){
+ activeTrack=i;const t=tracks[i], historic=t.points.filter(p=>p[0]<8), future=t.points.filter(p=>p[0]>=8);
+ const grid=[1,2,3,4].map(s=>'<line class="grid" x1="85" x2="600" y1="'+y(s)+'" y2="'+y(s)+'"/><text x="10" y="'+(y(s)+4)+'">'+stageLabel[s]+'</text>').join('');
+ const labels=Array.from({length:10},(_,x)=>'<text text-anchor="middle" x="'+coords(x)+'" y="234">'+pointLabel(x)+'</text>').join('');
+ const pts=t.points.map(([x,s],n)=>'<circle data-point="'+n+'" cx="'+coords(x)+'" cy="'+y(s)+'" r="'+(x<8?5:6)+'"></circle>').join('');
+ $('chart').innerHTML='<svg viewBox="0 0 624 250" role="img" aria-label="'+t.name+'：左侧回看已见证据，右侧是条件性预测。也可用下方按钮选择。"><rect class="future" x="448" y="28" width="161" height="190"/><text x="466" y="44">未来 · 待验证</text>'+grid+'<path class="actual" d="'+path(historic)+'"/><path class="prediction" d="'+path([historic[historic.length-1],...future])+'"/>'+pts+labels+'</svg>';
+ $('switcher').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('pointIndex').replaceChildren(...t.points.map(([x],j)=>{
+  const b=el('button',x<8?'Vol. '+pointLabel(x):pointLabel(x)+' 预测');b.type='button';
+  b.addEventListener('click',()=>setPoint(j));return b;
+ }));
+ $('chart').querySelectorAll('[data-point]').forEach((p,j)=>p.addEventListener('click',()=>setPoint(j)));
+ setPoint(historic.length-1);
+}
+function openFromAnchor(slug){
+ if(current===slug){$('reading').scrollIntoView({block:'start'});$('reading').focus({preventScroll:true});}
+}
+function drawArchive(slug){
+ $('archiveList').replaceChildren(...issues.map(issue=>{
+  const a=link('',issueHash(issue.slug));
+  const label=el('span',issue.volume,'number');a.append(label,document.createTextNode(' '+issue.slug),el('span',issue.summary,'summary'));
+  if(slug===issue.slug)a.setAttribute('aria-current','true');
+  a.addEventListener('click',()=>openFromAnchor(issue.slug));return a;
+ }));
+}
+function drawAddendum(slug){
+ const payload=addenda[slug], box=$('addendum');
+ $('notes').hidden=!payload;box.replaceChildren();if(!payload)return;
+ box.append(el('p',payload.title));
+ for(const [name,text] of payload.blocks){const p=el('p');p.append(el('strong',name+'：'),document.createTextNode(text));box.append(p);}
+ if(payload.links.length){const p=el('p');for(const [label,url] of payload.links){const a=link(label+' ↗',url);p.append(a,document.createTextNode('　'));}box.append(p);}
+}
+async function openIssue(issue, move){
+ if(!issue)return;
+ current=issue.slug;const seq=++loadSeq;
+ $('editionVolume').textContent=issue.volume+(issue.period?' / '+issue.period:' / '+issue.slug);
+ $('editionTitle').textContent=issue.title;$('editionSummary').textContent=issue.summary;
+ $('raw').href=source(issue.slug);
+ const state=$('loadStatus'), body=$('article');
+ state.hidden=false;state.textContent='正在读取原文…';body.replaceChildren();drawAddendum(issue.slug);drawArchive(issue.slug);
+ if(move){$('reading').scrollIntoView({block:'start'});$('reading').focus({preventScroll:true});}
+ try{
+   let rendered=cache.get(issue.slug);
+   if(rendered===undefined){
+     const r=await fetch(source(issue.slug),{credentials:'same-origin'});
+     if(!r.ok)throw new Error('cannot fetch original');
+     const raw=await r.text();
+     if(!raw.replace(/^\uFEFF/,'').startsWith('---')||!raw.includes('slug: '+issue.slug))throw new Error('not a recognized issue');
+     const parsed=parseFrontMatter(raw);
+     rendered=renderMarkdown(parsed.body);
+     if(!rendered)throw new Error('empty issue');
+     cache.set(issue.slug,rendered);
+   }
+   if(seq!==loadSeq)return;
+   body.innerHTML=rendered;state.hidden=true;
+ }catch{
+   if(seq!==loadSeq)return;
+   state.textContent='暂时读不到周报原文。可用上方「打开原始 Markdown」，本页的补充研判和预测仍可阅读。';
+ }
+}
+const slugFromHash=()=>/^#\/(\d{4}-\d{2}-\d{2})$/.exec(location.hash)?.[1]??null;
+async function loadCatalog(){
+ try{
+  const r=await fetch(origin+'/assets/js/data/weekly.json',{credentials:'same-origin'});
+  if(!r.ok)return;
+  const obj=await r.json();if(!Array.isArray(obj.issues))return;
+  const known=new Map(issues.map(i=>[i.slug,i]));
+  for(const item of obj.issues){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(item.slug)||typeof item.title!=='string'||typeof item.summary!=='string')continue;
+   known.set(item.slug,{...item,title:known.get(item.slug)?.title??item.title,volume:item.volume??known.get(item.slug)?.volume??item.slug});
+  }
+  issues=[...known.values()].sort((a,b)=>b.slug.localeCompare(a.slug));
+ }catch{}
+}
+$('switcher').replaceChildren(...tracks.map((t,i)=>{
+ const b=el('button',t.name);b.type='button';b.addEventListener('click',()=>drawTrack(i));return b;
+}));
+drawTrack(0);drawArchive(current);
+let first=issues.find(i=>i.slug===slugFromHash())??issues[0];
+openIssue(first,false);
+loadCatalog().then(()=>{
+ const slug=slugFromHash();
+ const issue=issues.find(i=>i.slug===slug)??(current===first.slug&&!slug?issues[0]:issues.find(i=>i.slug===current));
+ if(issue&&issue.slug!==current)openIssue(issue,false);else drawArchive(current);
+});
+window.addEventListener('hashchange',()=>{
+ const slug=slugFromHash();
+ if(!slug)return;
+ const issue=issues.find(i=>i.slug===slug);
+ if(issue)openIssue(issue,true);
+});
+})();
+</script></body></html>
