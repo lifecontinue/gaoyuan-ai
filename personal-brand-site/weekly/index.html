@@ -97,7 +97,7 @@
 <section class="outlook" aria-label="2027 年上半年预测图景">
 <div class="eyebrow">2027 年上半年 · 预测</div>
 <h3>Agent 发布前，先检查关键步骤</h3>
-<p class="compact-lead">操作助手可能碰巧答对，却引用了过期制度。只看答案发现不了这个错，发布前就得多查一步：它是凭什么答对的？</p>
+<p class="compact-lead">员工问「出差住宿能报销吗？」新旧制度都说能，助手查了旧版也答得对。但换成「每晚 450 元能全报吗？」如果报销上限已经调高，照旧版回答就会少报。</p>
 <div class="outlook-overview">
 <dl class="compact-milestones">
 <div><dt>Q1</dt><dd>用同一批任务对比：多查步骤，能多发现多少真问题？</dd></div>
@@ -143,7 +143,7 @@
 </div><div class="outlook-rail" id="outlookRail"><section class="outlook" id="outlook0" aria-label="2027 年上半年预测图景">
 <div class="eyebrow">2027 年上半年 · 预测</div>
 <h3>Agent 发布前，先检查关键步骤</h3>
-<p class="compact-lead">操作助手可能碰巧答对，却引用了过期制度。只看答案发现不了这个错，发布前就得多查一步：它是凭什么答对的？</p>
+<p class="compact-lead">员工问「出差住宿能报销吗？」新旧制度都说能，助手查了旧版也答得对。但换成「每晚 450 元能全报吗？」如果报销上限已经调高，照旧版回答就会少报。</p>
 <div class="outlook-overview">
 <dl class="compact-milestones">
 <div><dt>Q1</dt><dd>用同一批任务对比：多查步骤，能多发现多少真问题？</dd></div>
@@ -238,7 +238,7 @@
 <section class="body-insights" id="outlookDetail" tabindex="-1" aria-labelledby="insight-heading">
 <h3 id="insight-heading">方向推演</h3>
 <nav class="insight-nav" aria-label="选择推演方向"><a href="#insight-0" data-insight-nav="0" aria-current="true">Agent 过程评测</a><a href="#insight-1" data-insight-nav="1">岗位训练与迁移</a><a href="#insight-2" data-insight-nav="2">内容生产与人工审核</a></nav>
-<div id="insightStrip" class="insight-strip" role="region" tabindex="0" aria-label="左右滑动阅读三个方向，也可以使用左右方向键"><article class="insight-slide" id="insight-0" aria-labelledby="insight-title-0"><h4 id="insight-title-0">Agent 过程评测</h4><p>一名员工问：“这笔差旅费能报吗？”助手给出的答案恰好正确，却引用了已失效的制度。只按答案评分，这次就过了；等到新旧规定恰好不一致，出错才会显出来。</p><p>所以这里预测的不是把每一步都审一遍。更可能的做法，是先在容易造成业务后果的任务里检查来源、权限和是否该交给人工，再看哪些检查值得写进发布规则。</p>
+<div id="insightStrip" class="insight-strip" role="region" tabindex="0" aria-label="左右滑动阅读三个方向，也可以使用左右方向键"><article class="insight-slide" id="insight-0" aria-labelledby="insight-title-0"><h4 id="insight-title-0">Agent 过程评测</h4><p>假设公司把住宿报销上限从每晚 300 元调到 500 元。员工先问「出差住酒店能报销吗？」新旧制度都允许，助手翻到旧版也能答对。如果验收只核对这一个答案，问题就漏过去了。</p><p>换个问法：「订了 450 元一晚的酒店，能全额报吗？」如果其他条件都符合，按新版可以全报；按旧版只能报 300 元。两次提问用的是同一份旧制度。第一题看不出差别，第二题会让员工少报 150 元。</p><p>所以，报销助手上线前要核对两件事：给出的金额是不是对的，引用的是不是现行制度。预测也只到这一步：先把容易影响员工或业务的检查加进测试，再看哪些值得成为发布门槛。</p>
 <p class="outlook-source">IBM 的受控实验支持“结果正确仍可能漏掉流程异常”，不代表企业生产事故率。 <a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></p>
 <dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>挑 1–2 类高风险任务，用同一批样本对比「只看答案」和「也查关键步骤」。人工确认多发现了哪些真问题，以及多花了多少审核时间。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>同一组用例能跨两个版本复用，并反复抓到会影响业务的漏检，才把关键步骤纳入发布门槛。其他步骤仍抽查。</dd></div></dl>
 <p class="outlook-no"><strong>改判条件：</strong>抓不到实质错误，或复核忙不过来，就只抽查，不设硬门槛。</p>
