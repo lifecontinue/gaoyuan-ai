@@ -14,6 +14,7 @@
 @media(max-width:850px){.shell{width:calc(100% - 38px)}.chart-layout{grid-template-columns:1fr;gap:13px}.evidence{min-height:0}.layout{grid-template-columns:minmax(0,1fr) 190px}.intro{grid-template-columns:1fr 195px}}
 @media(max-width:600px){.shell{width:calc(100% - 28px)}.top{height:53px}.top nav{gap:12px}.top a{font-size:12px}.intro{display:block;padding:25px 0 18px}.intro p{margin-top:9px}.forecast{padding:12px}.mobile-hint{display:block}.chart svg{min-width:460px}.sectionhead .eyebrow{font-size:9px}.layout{display:flex;flex-direction:column;gap:24px;padding-top:24px}.archive{position:static;align-self:stretch;order:-1}.archive #archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.archive .summary{display:none}.archive a{font-size:12px}.article h2{font-size:23px}.article h3{font-size:19px}.foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#fullBrief{max-width:72ch;padding-top:25px;overflow-wrap:anywhere}#fullBrief h3{font:650 29px/1.22 var(--serif);margin:.25em 0 .4em}#fullBrief .brief-lead{font-size:18px;line-height:1.6;margin-bottom:17px}#fullBrief p{margin-bottom:.72em}#fullBrief .brief-decisions,#fullBrief ul{padding-left:1.35em}#fullBrief li{margin-bottom:.75em}.brief-details{border:1px solid var(--line);background:var(--panel);margin:12px 0;padding:0 14px}.brief-details summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}.brief-details summary span,.brief-key{font-size:12px;color:var(--muted);font-weight:400}.brief-details summary span{margin-left:.45em}.brief-pane{border-top:1px solid var(--line);padding:11px 0 4px}.brief-pane h4{font:650 20px/1.3 var(--serif);margin:0 0 .24em}#originalLabel{margin-top:25px;border-top:1px solid var(--line);padding-top:13px}
 </style></head>
 <body>
 <a class="skip" href="#reading">跳到周报正文</a>
@@ -35,6 +36,8 @@
 </section>
 <div class="layout">
 <div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2><p id="editionSummary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</p><a href="https://gaoyuan-ai.xyz/content/weekly/2026-12-11.md" id="raw">打开原始 Markdown ↗</a></header>
+<section id="fullBrief" aria-label="本期完整版" hidden></section>
+<h3 id="originalLabel" hidden>原刊 · 本周速览</h3>
 <div class="article" id="article"></div><p class="fallback" id="loadStatus" role="status">正在读取原文…</p>
 <section class="notes" id="notes" aria-labelledby="notesTitle" hidden><div class="eyebrow">EDITORIAL ADDENDUM / 2026.12.16</div><h2 id="notesTitle">补充研判</h2><div id="addendum"></div></section>
 </div>
@@ -42,6 +45,58 @@
 </div>
 </main>
 <footer class="shell foot"><span>企业学习与 AI 产品战略研判 · 高源</span><a href="https://gaoyuan-ai.xyz/">个人主页 ↗</a></footer>
+<template id="full-008">
+<div class="eyebrow">VOL. 008 · 12 月 5–11 日 · 12 月 16 日补编</div>
+<h3>管理层速读</h3>
+<p class="brief-lead">先试跑一条能验收的流程，再决定是否扩张。要回答的不是“AI 能做多少”，而是“结果正确时，哪些错误仍会漏掉，以及多花的审核时间值不值”。</p>
+<ol class="brief-decisions">
+<li><strong>Act · Agent 验收从看结果变成查关键步骤</strong><p>IBM 的 240 次实验中，175 次通过结果检查，其中 162 次仍有至少一项流程检查异常。这是两类任务的结果，不是企业通用故障率。产品上先把取证、权限和交接这类漏检代价高的步骤做成试点验收项，不急着铺全流程。<a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research</a></p></li>
+<li><strong>Explore · AI Tutor 的卖点要经得住“关掉 AI 再做一遍”</strong><p>一篇数学辅导预印本显示，模拟学习者可以退出时，单靠“不直接给答案”不够；还要兼顾参与。这不等于真实员工学会了。机会是把情境演练和延迟复测打包，而不是只加一个对话入口。<a href="https://arxiv.org/abs/2612.14193">arXiv</a></p></li>
+<li><strong>Explore · 企业规模化卡在运营，不只卡在模型</strong><p>HPE 调查里，近九成受访组织有正式 AI 战略，约一半将其与明确的企业运营模式相连；Gartner 另一样本中，35% 仍仅在少数生产环节使用 AI。两个样本不可合并，也不能证明因果。商业上先验证客户是否愿为能交付验收证据的试点付费，再考虑规模定价。<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">HPE</a> · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">Gartner</a></p></li>
+</ol>
+<p><strong>本期建议：</strong>先选一个有标准答案与人工复核记录的低风险流程，跑一轮对照。另取一个高频岗位场景做 Tutor 小样；两条试点都先约定何时停，不以使用量代替业务或学习结果。</p>
+<details class="brief-details"><summary>研发详读 <span>5 个方向 · 可执行试点</span></summary>
+<p class="brief-key">证据评分为编辑判断，1–5 分，依次是可信度／相关性／新颖性／可行动性，不代表预测概率。B＝有明确方法或样本，但外推有限；C＝模拟或间接证据，需实测。</p>
+<div class="brief-pane">
+<h4>01 · 学习科学与 AI Tutor</h4>
+<p class="brief-key"><a href="https://arxiv.org/abs/2612.14193">12 月 9 日 · Li 等，预印本</a> · C · 3／5／4／5</p>
+<p><strong>入选理由：</strong>研究把“学员会退出”纳入模拟，指出答题指导和参与率可能相互牵制；公开结果不是实际岗位迁移。</p>
+<p><strong>验证：</strong>同一岗位情境随机分配“直接提示”或“先追问、再逐级给提示”，统一时长和评分标准。记录独立完成率、在哪一步退出、每次练习的提示数；盲评一周后无 AI 的新题。需要可复用题库和双人评分；若点击或对话变多但复测不升，不推广。</p>
+</div>
+<div class="brief-pane">
+<h4>02 · 企业 L&amp;D 商业战略</h4>
+<p class="brief-key"><a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">12 月 9 日 · HPE 委托调查，2,450 名 IT 决策者</a> · B · 3／4／3／4</p>
+<p><strong>入选理由：</strong>调查显示战略、运营责任和价值追踪并不同步，值得检验客户要买的是功能、可交付的结果，还是两者都要。</p>
+<p><strong>验证：</strong>用相同培训场景向 5 家客户访谈两份概念报价：按席位与按“试点＋验收报告”。记录谁是预算负责人、是否愿进付费试点、可接受的客户与实施工时；问清续约需要的证据。访谈为意向，不计入收入，不从小样本外推价格。</p>
+</div>
+<div class="brief-pane">
+<h4>03 · AI-native 产品迭代</h4>
+<p class="brief-key"><a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">12 月 6 日 · IBM Research，NeurIPS Workshop 技术实验</a> · B · 4／5／4／5</p>
+<p><strong>入选理由：</strong>用工具选择、参数、顺序等规则补足结果评分，有现成的回归测试思路，但还未证明长期线上效果。</p>
+<p><strong>验证：</strong>建一套 20 条脱敏回归用例，覆盖正常、证据冲突、缺失证据与越权拒绝，给同一批结果分别跑“只看结果”和“结果＋过程”，由人工判定新增报警是否值得处理。记录有效新增检出、误报与复核分钟数；日志仅保留必要字段。无复现价值的检查不设为发布门槛。</p>
+</div>
+<div class="brief-pane">
+<h4>04 · Agent 与组织工作变革</h4>
+<p class="brief-key"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">12 月 8 日 · Gartner，298 名 I&amp;O／AI 负责人调查</a> · B · 3／4／3／4</p>
+<p><strong>入选理由：</strong>I&amp;O 样本提示试点之后的责任、授权和人工接管是独立问题；并非培训部门的采用率。</p>
+<p><strong>验证：</strong>用一条低风险工单模拟“仅建议”和“生成待确认草稿”两种授权模式。标明谁批准、谁接管、如何撤回；记接管率、未归属异常、复核耗时。没有授权或留痕就不允许真实写入；先让运营负责人确认责任分工。</p>
+</div>
+<div class="brief-pane">
+<h4>05 · 训练效果与技能评价</h4>
+<p class="brief-key"><a href="https://arxiv.org/abs/2612.14193">12 月 9 日 · Li 等，预印本；迁移方案为本刊推演</a> · C · 3／5／3／5</p>
+<p><strong>入选理由：</strong>辅导时的表现不等于独立操作。训练成绩需要区分即时正确、延迟独立和换场景迁移。</p>
+<p><strong>验证：</strong>预先写清关键动作和失误分级，用等难度的不同题做前测、即时测和 7 天复测，另设一题换了条件的场景。以无提示完成率为主指标，记录评分一致性与失访人数。依赖业务专家审题；若仅即时分数上升，将结果标为练习收益，不称岗位迁移。</p>
+</div>
+</details>
+<details class="brief-details"><summary>预测复核 <span>12 月 11 日期 · 建立基线</span></summary>
+<p class="brief-key">12 月 16 日补录。这里只记证据如何影响判断；没有试点结果就不把曲线往上抬。</p>
+<ul>
+<li><strong>Agent 过程评测 · 依据增强，不升阶：</strong>IBM 提供方法证据。2027 Q1 用本地对照查新增有效检出和复核成本；若新增报警大多无业务意义，不纳入验收。</li>
+<li><strong>岗位训练与迁移 · 维持：</strong>Tutor 预印本支持试验教学策略，未证明真实员工迁移。2027 Q1 看一周后的无提示新题；只改善参与度不升阶。</li>
+<li><strong>内容生产与人工审核 · 维持：</strong>本期未找到可直接更新该预测的证据。2027 Q2 再看人审后的可发布率、重大错误和净节省工时；速度提升但质量或净工时不改善则下修。</li>
+</ul>
+</details>
+
 <script>
 /* md-render.js — 零依赖 Markdown 渲染器
  *
@@ -366,12 +421,7 @@ const addenda={
  ['证据','Akkodis 调查中的使用与培训变化用于提出问题，不足以证明使用增加导致训练变差。岗位任务测试比“你会不会用 AI”的自报问卷更适合做试点基线。'],
  ['试点','选择两个岗位，各挑一个低风险常规任务和一个需要升级的异常任务。先做摸底，再给有例子的练习，一周后使用同难度的新情境复测。'],
  ['指标与反证','记录证据核查率、必要时的正确升级、冗余升级，以及首次和复测耗时。只看到任务更快但错误放行增加，不算就绪度提升。']
- ],links:[['Akkodis 调查发布稿',srcAkkodis]]},
- '2026-12-11':{title:'从“答对了”追到“为什么答对”',blocks:[
- ['证据','IBM 在两类企业 Agent Skills 上做过程检查；Tutor 预印本观察的是模拟学习者。两者都说明只看最终结果会漏掉信息，但不能证明某一种检查适用于所有岗位。'],
- ['试点','做两条并行小实验：Agent 侧选 10–20 个带真实故障边界的脱敏任务，分别记结果和关键步骤；学习侧为同一个任务设计“直接提示”和“追问引导”，一至两周后用新题测独立完成。'],
- ['指标与反证','Agent 记录“结果通过但关键步骤异常”的个案及误报率；学习记录独立完成率、延迟迁移与退出率。若过程指标没有复现价值，或新策略只是增加退出，就先不设为硬门槛。']
- ],links:[['IBM Research 论文摘要',srcIBM],['Tutor 预印本',srcTutor]]}
+ ],links:[['Akkodis 调查发布稿',srcAkkodis]]}
 };
 let issues=[...seed].reverse(), activeTrack=0, selected=0, current=null, loadSeq=0;
 const cache=new Map();
@@ -437,6 +487,10 @@ function drawAddendum(slug){
 async function openIssue(issue, move){
  if(!issue)return;
  current=issue.slug;const seq=++loadSeq;
+ const full=$('fullBrief'), isExpanded=issue.slug==='2026-12-11';
+ full.replaceChildren();full.hidden=!isExpanded;
+ $('originalLabel').hidden=!isExpanded;
+ if(isExpanded){full.append($('full-008').content.cloneNode(true));}
  $('editionVolume').textContent=issue.volume+(issue.period?' / '+issue.period:' / '+issue.slug);
  $('editionTitle').textContent=issue.title;$('editionSummary').textContent=issue.summary;
  $('raw').href=source(issue.slug);
