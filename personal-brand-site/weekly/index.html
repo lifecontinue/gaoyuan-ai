@@ -15,8 +15,8 @@
 @media(max-width:600px){.shell{width:calc(100% - 28px)}.top{height:53px}.top nav{gap:12px}.top a{font-size:12px}.intro{display:block;padding:25px 0 18px}.intro p{margin-top:9px}.forecast{padding:12px}.mobile-hint{display:block}.chart svg{min-width:460px}.sectionhead .eyebrow{font-size:9px}.layout{display:flex;flex-direction:column;gap:24px;padding-top:24px}.archive{position:static;align-self:stretch;order:-1}.archive #archiveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.archive .summary{display:none}.archive a{font-size:12px}.article h2{font-size:23px}.article h3{font-size:19px}.foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #fullBrief{max-width:72ch;padding-top:25px;overflow-wrap:anywhere}#fullBrief h3{font:650 29px/1.22 var(--serif);margin:.25em 0 .4em}#fullBrief .brief-lead{font-size:18px;line-height:1.6;margin-bottom:17px}#fullBrief p{margin-bottom:.72em}#fullBrief .brief-decisions,#fullBrief ul{padding-left:1.35em}#fullBrief li{margin-bottom:.75em}.brief-details{border:1px solid var(--line);background:var(--panel);margin:12px 0;padding:0 14px}.brief-details summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}.brief-details summary span,.brief-key{font-size:12px;color:var(--muted);font-weight:400}.brief-details summary span{margin-left:.45em}.brief-pane{border-top:1px solid var(--line);padding:11px 0 4px}.brief-pane h4{font:650 20px/1.3 var(--serif);margin:0 0 .24em}#originalLabel{margin-top:25px;border-top:1px solid var(--line);padding-top:13px}
-.archive-jump{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);font-size:13px;text-decoration:none;background:var(--panel)}.archive-jump:hover{background:var(--shade)}.edition-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.reader-end{margin-top:24px}.review-log{margin-top:24px;padding:16px 17px;border-left:2px solid var(--accent);background:var(--panel)}.review-log h3{font:650 23px/1.25 var(--serif);margin:.25em 0 .55em}.review-log ul{padding-left:1.2em;margin:0}.review-log li+li{margin-top:.7em}.chart circle{stroke-width:2}.evidence a{min-height:44px;display:inline-flex;align-items:center}.point-index button{min-width:47px}
-@media(max-width:600px){.chart svg{min-width:570px}.chart text{font-size:14px}.point-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:6px}.point-index button{font-size:12px;min-height:44px}.archive a{display:flex;align-items:center;gap:4px;min-height:44px}.switcher button{min-height:44px}.reader-end{margin-top:18px}}
+.review-log{margin-top:24px;padding:16px 17px;border-left:2px solid var(--accent);background:var(--panel)}.review-log h3{font:650 23px/1.25 var(--serif);margin:.25em 0 .55em}.review-log ul{padding-left:1.2em;margin:0}.review-log li+li{margin-top:.7em}.chart circle{stroke-width:2}.evidence a{min-height:44px;display:inline-flex;align-items:center}.point-index button{min-width:47px}
+@media(max-width:600px){.chart svg{min-width:570px}.chart text{font-size:14px}.point-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:6px}.point-index button{font-size:12px;min-height:44px}.archive a{display:flex;align-items:center;gap:4px;min-height:44px}.switcher button{min-height:44px}}
 .intro h1{max-width:none;text-wrap:wrap}[hidden]{display:none!important}.static-forecast{margin-top:16px}.static-forecast details{border-top:1px solid var(--line);padding:0 0 6px}.static-forecast summary{min-height:44px;cursor:pointer;padding-top:9px;font-weight:650}.static-forecast p{font-size:13px;margin:8px 0}
 
 .outlook-rail{display:grid;gap:12px;min-width:0;align-content:start}
@@ -55,15 +55,15 @@
 .compact-milestones>div{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #dfd1bf}
 .compact-milestones dt{font:650 12px/1.7 var(--mono);color:#763d2c}
 .outlook .compact-milestones dd{font-size:13px;line-height:1.55;margin:0}
-.outlook-more{margin-top:5px}.outlook-more>summary{font-size:13px;color:#713d2b;cursor:pointer;min-height:28px;padding-top:6px}
-.outlook-extra{border-top:1px solid #dfd1bf;padding-top:10px}
+
+
 .outlook-rail[data-point-open=true] .outlook-overview{display:none}
 .outlook-rail[data-point-open=true] .outlook{padding-bottom:0}
 .outlook-rail .evidence{margin:0 19px 14px;padding:9px 0 1px;border:0;border-top:1px solid #dfd1bf;background:none}
 .outlook-rail .evidence p{font-size:14px;line-height:1.62}
 .point-back{display:block;margin-top:5px;padding:4px 0;min-height:32px;border:0;background:none;color:#713d2b;text-decoration:underline;text-underline-offset:3px;font-size:13px}
-.static-forecast .outlook-more>summary{padding-top:5px;min-height:30px}
-@media(max-width:600px){.outlook-rail .outlook{padding:14px}.outlook-rail .evidence{margin-inline:14px}.outlook .compact-milestones dd{font-size:14px}.outlook-more>summary,.point-back{min-height:44px}}
+.static-forecast 
+@media(max-width:600px){.outlook-rail .outlook{padding:14px}.outlook-rail .evidence{margin-inline:14px}.outlook .compact-milestones dd{font-size:14px}}
 
 .outlook-rail .outlook,.outlook-rail[data-point-open=true] .outlook{padding-bottom:0}
 .outlook-rail .outlook-overview,.outlook-rail .evidence{block-size:8.35rem;overflow:auto;overscroll-behavior-y:contain}
@@ -123,22 +123,8 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 @media(max-width:600px){:root{--nav-space:58px;--nav-short:49px}.site-head .top nav{gap:clamp(6px,2vw,12px)}.site-head .top nav a{white-space:nowrap}.site-head .top .mark{flex:none}.site-head .top nav a:last-child{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-head:before,.site-head .top{transition:none}}
 
-.visual-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 12px}
-.visual-direction{--card-tone:#87452f;--card-wash:#f3e4d4;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-top:2px solid var(--card-tone);padding:clamp(12px,1.75vw,19px);background:#fcf9f2}
-.visual-direction[data-tone=olive]{--card-tone:#5f613d;--card-wash:#edead8}.visual-direction[data-tone=slate]{--card-tone:#4c6470;--card-wash:#e6edec}
-.visual-axis{font-size:12px;font-weight:650;color:var(--card-tone)}
-.visual-direction h3{font:650 clamp(18px,2.05vw,26px)/1.28 var(--serif);letter-spacing:-.018em;margin:4px 0 12px;text-wrap:balance}
-.visual-figure{display:grid;grid-template-columns:minmax(0,1fr) 19px minmax(0,1fr);align-items:start;gap:4px;padding:11px 4px 9px;border-radius:3px;background:var(--card-wash)}
-.visual-step{min-width:0;display:grid;justify-items:center;text-align:center;gap:3px;color:var(--card-tone);font-size:12px;line-height:1.4}
-.visual-step svg{width:48px;height:43px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.visual-step span{color:var(--ink);font-weight:650;text-wrap:balance}
-.visual-arrow{align-self:start;justify-self:center;margin-top:11px;color:var(--card-tone);font-size:18px}
-.visual-gap{font-size:14px;line-height:1.54;margin:11px 0 12px}.visual-gap strong{font-size:12px;color:var(--card-tone)}
-.visual-footer{margin-top:auto;border-top:1px solid var(--line);padding-top:7px;display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.visual-footer a{display:inline-flex;align-items:center;min-height:25px}
-.matrix-full{border-top:1px solid var(--line);margin-top:12px}.matrix-full>summary{min-height:44px;padding:8px 0;cursor:pointer;font-weight:650}
-.matrix-full table tr[id]{scroll-margin-top:10px}
-@media(max-width:750px){.visual-directions{grid-template-columns:1fr}.visual-direction h3{font-size:22px}.visual-footer a{min-height:40px}.visual-figure{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)}}
+
+
 
 .strategy-chart{margin:16px 0 20px;scroll-margin-top:12px}
 .strategy-chart h3{font:650 24px/1.3 var(--serif);margin:0 0 6px}
@@ -156,14 +142,9 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 .trend-key{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:7px;color:var(--muted);font-size:12px}
 .trend-key span:nth-child(-n+2):before{content:"";display:inline-block;vertical-align:middle;width:17px;margin-right:5px;border-top:2px solid #8b4732}
 .trend-key span:nth-child(2):before{border-top-style:dashed}
-.visual-directions{column-gap:12px;row-gap:9px}
-.visual-direction{display:grid;grid-template-rows:auto minmax(2.56em,auto) auto 1fr auto;gap:9px}
-.visual-direction h3,.visual-direction .visual-gap{margin:0}
-.visual-direction .visual-footer{margin:0}
 @supports(grid-template-rows:subgrid){@media(min-width:751px){.visual-direction{grid-row:span 5;grid-template-rows:subgrid}}}
 .peek-trigger{font:inherit;color:#713d2b;cursor:pointer;text-underline-offset:3px}
 .peek-trigger:not(.trend-pill){border:0;background:none;text-decoration:underline;padding:4px 0;text-align:left}
-.visual-footer .peek-trigger{min-height:30px}
 .matrix-tools{border-top:1px solid var(--line);padding-top:10px;gap:8px 19px;font-size:13px}
 .matrix-tools .peek-trigger{min-height:34px}
 .article-peek{display:inline-block;margin:2px 18px 2px 0;min-height:44px}
@@ -193,6 +174,30 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 .matrix-tools{margin-top:12px}
 @media(max-width:880px){.trend-stack .trend-panel{grid-template-columns:minmax(0,1fr);gap:12px}.direction-reader{align-self:start}}
 @media(max-width:600px){.direction-reader .direction-peek{min-height:44px}.direction-reader h3{font-size:23px}}
+
+.layout{grid-template-columns:minmax(0,1fr) minmax(255px,30%);grid-template-areas:"reader rail";gap:clamp(17px,3vw,36px);padding-top:31px}
+.reading-rail{grid-area:rail;min-width:0;display:grid;gap:14px;align-content:start}
+.layout .reader{grid-area:reader;background:#fdfaf3;border:1px solid var(--line);padding:clamp(14px,2.8vw,27px);min-width:0}
+.reading-rail .archive,.week-watch{position:static;background:#f9f5eb;border:1px solid var(--line);padding:clamp(12px,1.85vw,18px);min-width:0}
+.reading-rail .archive h2,.week-watch h2{font:650 clamp(19px,2vw,25px)/1.28 var(--serif);margin:0 0 6px}
+.reading-rail .archive a{padding:6px 4px;display:block;line-height:1.4}
+.week-watch{background:#f3e9d8;border-top:2px solid #8b4732}
+.week-watch header{display:flex;align-items:baseline;justify-content:space-between;gap:3px 8px}
+#trackingIssue,.tracking-source{font-size:11px;color:#763d2c;font-weight:650}
+.watch-list{list-style:none;padding:0;margin:0}.watch-list li{border-top:1px solid #d8c9b5;padding:7px 0;font-size:13px;line-height:1.58}
+.watch-list strong,.watch-list span{display:block}
+.tracking-original{margin-top:6px;padding-top:7px;border-top:1px solid #deceba;font-size:13px;line-height:1.62;overflow-wrap:anywhere}
+.tracking-original :is(ol,ul){padding-left:1.2em}.tracking-original li,.tracking-original p{margin:0 0 6px}
+.body-insights{border:1px solid #dacbb7;background:#f7efe2;padding:clamp(13px,2.3vw,21px);max-width:none}
+.body-insights .insight-strip{background:#fffaf0}.case-axis{font-size:12px;font-weight:650;color:#763d2c}
+.insight-slide h4{margin-top:3px}.case-check{margin:12px 0}
+.case-check>div{border-top:1px solid #e1d4c3;padding-top:8px;margin-bottom:8px}
+.case-check dt{font-size:13px}.insight-slide>a{font-size:13px}
+#matrix,#reading,#archive,#tracking,#outlookDetail{scroll-margin-top:10px}
+[data-in-view=true]{outline:1px solid #a56b4e88;outline-offset:2px}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) minmax(210px,30%)}}
+@media(max-width:600px){.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "reader";gap:16px}.reading-rail .archive #archiveList{grid-template-columns:repeat(2,minmax(0,1fr))}.layout .reader{padding:13px}}
+@media(prefers-reduced-motion:reduce){[data-in-view=true]{transition:none}}
 </style></head>
 <body>
 <a class="skip" href="#reading">跳到周报正文</a>
@@ -360,7 +365,11 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <p class="model-note">实线回看往期证据，虚线是条件性预测。纵轴是进展阶段，不是概率；横轴间距不代表时间长短。</p>
 </section>
 </div>
-<div class="layout">
+<div class="layout"><div class="reading-rail" id="readingRail"><aside class="archive" id="archive" tabindex="-1" aria-labelledby="archiveTitle"><h2 id="archiveTitle">往期周报</h2><div id="archiveList"><a href="/content/weekly/2026-12-11.md"><span class="number">Vol. 008</span> 2026-12-11<span class="summary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</span></a><a href="/content/weekly/2026-12-04.md"><span class="number">Vol. 007</span> 2026-12-04<span class="summary">AI 使用增长快于部分培训与指导，先用真实任务判断能力缺口。</span></a><a href="/content/weekly/2026-11-27.md"><span class="number">Vol. 006</span> 2026-11-27<span class="summary">同一套岗位任务标准，也可以用于员工训练和 Agent 评价。</span></a><a href="/content/weekly/2026-11-20.md"><span class="number">Vol. 005</span> 2026-11-20<span class="summary">看知识转内容有没有提速，也看岗位能力有没有改善。</span></a><a href="/content/weekly/2026-11-13.md"><span class="number">Vol. 004</span> 2026-11-13<span class="summary">快速交付之外，还要验证判断力、培训迁移和业务价值。</span></a><a href="/content/weekly/2026-11-06.md"><span class="number">Vol. 003</span> 2026-11-06<span class="summary">情境模拟开始连接工作任务；长期工作表现还需要验证。</span></a><a href="/content/weekly/2026-10-30.md"><span class="number">Vol. 002</span> 2026-10-30<span class="summary">竞争不只是生成课程，更是连接企业知识、岗位能力和真实工作表现。</span></a><a href="/content/weekly/2026-10-22.md"><span class="number">Vol. 001</span> 2026-10-22<span class="summary">优先验证岗位任务上的训练效果，语音体验与模型成本同时看。</span></a></div></aside><section class="week-watch" id="tracking" aria-labelledby="tracking-title">
+<header><h2 id="tracking-title">下周追踪</h2><span id="trackingIssue">12/11 之后</span></header>
+<ul class="watch-list" id="nextSignals"><li><strong>工作现场</strong><span>找有真实工单触发的使用记录。员工不靠打卡还能回来用，再考虑多接一个业务入口。</span></li><li><strong>能力验收</strong><span>问业务负责人：独立复测结果会影响扩点吗？如果不会，暂不把它当续约卖点。</span></li><li><strong>持续更新</strong><span>跟一次真实制度换版，连找课和专家审阅的人时一起算。只让起草变快，不加大范围。</span></li></ul>
+<div id="trackingOriginal" class="tracking-original" aria-live="polite"><p>原刊也继续追踪：过程评分是否对应业务风险，AI 辅导实验能否在真实企业人群中重现。</p></div>
+</section></div>
 <div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2></header>
 <section id="fullBrief" aria-label="本期完整版">
 <div class="eyebrow">VOL. 008 · 12 月 5–11 日 · 12 月 16 日补编</div>
@@ -382,28 +391,25 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <section class="review-log" id="retroReview" aria-labelledby="retroTitle" hidden><div class="eyebrow">2026.12.16 补录 · 非当期原文</div><h3 id="retroTitle">预测复核</h3><ul id="retroEntries"></ul></section>
 <section class="body-insights" id="outlookDetail" tabindex="-1" aria-labelledby="insight-heading">
 <h3 id="insight-heading">验证案例</h3>
-<nav class="insight-nav" aria-label="选择推演方向"><a href="#insight-0" data-insight-nav="0" aria-current="true">Agent 过程评测</a><a href="#insight-1" data-insight-nav="1">岗位训练与迁移</a><a href="#insight-2" data-insight-nav="2">内容生产与人工审核</a></nav>
-<div id="insightStrip" class="insight-strip" role="region" tabindex="0" aria-label="左右滑动阅读三个方向，也可以使用左右方向键"><article class="insight-slide" id="insight-0" aria-labelledby="insight-title-0"><h4 id="insight-title-0">Agent 过程评测</h4><p>假设公司把住宿报销上限从每晚 300 元调到 500 元。员工先问「出差住酒店能报销吗？」新旧制度都允许，助手翻到旧版也能答对。如果验收只核对这一个答案，问题就漏过去了。</p><p>换个问法：「订了 450 元一晚的酒店，能全额报吗？」如果其他条件都符合，按新版可以全报；按旧版只能报 300 元。两次提问用的是同一份旧制度。第一题看不出差别，第二题会让员工少报 150 元。</p><p>所以，报销助手上线前要核对两件事：给出的金额是不是对的，引用的是不是现行制度。预测也只到这一步：先把容易影响员工或业务的检查加进测试，再看哪些值得成为发布门槛。</p>
-<p class="outlook-source">IBM 的受控实验支持“结果正确仍可能漏掉流程异常”，不代表企业生产事故率。 <a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>挑 1–2 类高风险任务，用同一批样本对比「只看答案」和「也查关键步骤」。人工确认多发现了哪些真问题，以及多花了多少审核时间。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>同一组用例能跨两个版本复用，并反复抓到会影响业务的漏检，才把关键步骤纳入发布门槛。其他步骤仍抽查。</dd></div></dl>
-<p class="outlook-no"><strong>改判条件：</strong>抓不到实质错误，或复核忙不过来，就只抽查，不设硬门槛。</p>
-
-</article><article class="insight-slide" id="insight-1" aria-labelledby="insight-title-1"><h4 id="insight-title-1">岗位训练与迁移</h4><p>客服新人在陪练中把投诉处理得井井有条，因为每次卡住，AI 都给了下一步提示。换个场景，顾客提出没练过的例外，没人提示时，他还会先核对规则再决定要不要升级吗？</p><p>一个月练了多少次，答不了这个问题。更有用的是隔一周换一道题，再看新人能否独立做成。只有这种表现改善，培训团队才有理由用它安排补练或验收。</p>
-<p class="outlook-source">Tutor 预印本提供参与度和提示策略的设计线索；模拟学员的结果不能证明真实员工迁移。 <a href="https://arxiv.org/abs/2612.14193">arXiv 原文 ↗</a></p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>选一个岗位，对比 AI 陪练和现有训练。1–2 周后用等难度新题盲评，主看无提示独立完成率，同时记录退出和评分差异。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>两批学员都能在无 AI 的新题上表现更好，且不同评分员判分一致，才把复测纳入岗位验收，用结果安排补练。</dd></div></dl>
-<p class="outlook-no"><strong>改判条件：</strong>只提高练习分或时长，没有改善隔周的独立表现，就只算陪练体验改善。</p>
-
-</article><article class="insight-slide" id="insight-2" aria-labelledby="insight-title-2"><h4 id="insight-title-2">内容生产与人工审核</h4><p>差旅制度改了一条，但它已经写进入职课、岗位手册和随堂测验。AI 十分钟写完一份新稿，并不等于旧答案都被找到了，也不等于业务专家少花了时间。</p><p>因此更值得预测的变化发生在更新流程里：系统先把受影响的课程找齐，AI 提出修改，专家点回条款核对后再发布。只有把最后的审核时间一起算进去，才知道它是不是真的省力。</p>
-<p class="outlook-source">Moodle 的认证集成表明 AI 创作可嵌入原平台，不证明审核成本下降或内容更准。 <a href="https://marketplace.moodle.com/plugins/mod_coassemble">Moodle Marketplace ↗</a></p>
-<dl class="outlook-timeline"><div data-window="q1"><dt>Q1 · 先验证</dt><dd>用同一份制度，对比现有制作和 AI 起草加人工审核。比较从接稿到可发布的总工时、专家审核时间和重大纠错，不只比初稿速度。</dd></div><div data-window="q2"><dt>Q2 · 可能落地</dt><dd>两个更新周期都能定位来源、受影响课程和审核人，而且确实省时、不增加重大错误，才把溯源和审批纳入发布检查。</dd></div></dl>
-<p class="outlook-no"><strong>改判条件：</strong>如果审核更慢、课程找不到有效条款，或重大错误变多，就只让 AI 起草，不让它更新正式课程。</p>
-
-</article></div>
+<nav class="insight-nav" aria-label="切换验证案例"><a href="#insight-0" data-insight-nav="0" aria-current="true">工作现场</a><a href="#insight-1" data-insight-nav="1">能力验收</a><a href="#insight-2" data-insight-nav="2">持续更新</a></nav>
+<div id="insightStrip" class="insight-strip" role="region" tabindex="0" aria-label="左右滑动阅读验证案例，也可以使用左右方向键"><article class="insight-slide" id="insight-0" aria-labelledby="insight-title-0">
+<span class="case-axis">工作现场</span><h4 id="insight-title-0">让练习出现在真实工单旁</h4>
+<p>客服新人打开一张退款工单时，系统递上一道两分钟的例外判断题。另一组做同一道题，但要去课程页自行找到。两组练的是同一件事，区别只是入口。</p>
+<dl class="case-check"><div><dt>观察什么</dt><dd>先看新人没有打卡提醒还会不会用，再看后续工单是否少求助、少返工。</dd></div><div><dt>什么情况先不做</dt><dd>只在主管催着用时才活跃，或接每个客户都要重做集成，就先不扩到其他岗位。</dd></div></dl>
+<a href="#direction-D01">回看这个方向 ↗</a></article><article class="insight-slide" id="insight-1" aria-labelledby="insight-title-1">
+<span class="case-axis">能力验收</span><h4 id="insight-title-1">让复测结果参与上线决定</h4>
+<p>两组客服都交了结业记录。一周后，换成没见过的投诉，让学员关掉 AI 独立处理；主管不知道学员属于哪组，按同一标准判分。</p>
+<dl class="case-check"><div><dt>观察什么</dt><dd>除了比较独立完成率，先请业务负责人说清楚：如果结果不好，他会不会推迟扩班，还是照常安排？</dd></div><div><dt>什么情况先不做</dt><dd>如果复测有改善但业务方从不用它作决定，就保留为培训反馈，不宣称它已成采购理由。</dd></div></dl>
+<a href="#direction-D02">回看这个方向 ↗</a></article><article class="insight-slide" id="insight-2" aria-labelledby="insight-title-2">
+<span class="case-axis">持续更新</span><h4 id="insight-title-2">用一次制度换版检验总成本</h4>
+<p>差旅上限调整后，运营先从制度源找出受影响的课程和题目，再让 AI 提修改。专家逐条核对并发布，旧版本保留。用另一组相近的材料走现有流程对照。</p>
+<dl class="case-check"><div><dt>观察什么</dt><dd>从发现变更到正式发布，合计查找、改稿和人审工时；同时记漏改条目和重大错误。</dd></div><div><dt>什么情况先不做</dt><dd>起草快但总工时不降，或旧题剩得更多，就暂不承诺持续更新，只做辅助起草。</dd></div></dl>
+<a href="#direction-D03">回看这个方向 ↗</a></article></div>
 </section>
 
 
 </div>
-<aside class="archive" id="archive" tabindex="-1" aria-labelledby="archiveTitle"><h2 id="archiveTitle">往期周报</h2><div id="archiveList"><a href="/content/weekly/2026-12-11.md"><span class="number">Vol. 008</span> 2026-12-11<span class="summary">评价任务过程、教学策略和能力迁移，而不只看最终答案。</span></a><a href="/content/weekly/2026-12-04.md"><span class="number">Vol. 007</span> 2026-12-04<span class="summary">AI 使用增长快于部分培训与指导，先用真实任务判断能力缺口。</span></a><a href="/content/weekly/2026-11-27.md"><span class="number">Vol. 006</span> 2026-11-27<span class="summary">同一套岗位任务标准，也可以用于员工训练和 Agent 评价。</span></a><a href="/content/weekly/2026-11-20.md"><span class="number">Vol. 005</span> 2026-11-20<span class="summary">看知识转内容有没有提速，也看岗位能力有没有改善。</span></a><a href="/content/weekly/2026-11-13.md"><span class="number">Vol. 004</span> 2026-11-13<span class="summary">快速交付之外，还要验证判断力、培训迁移和业务价值。</span></a><a href="/content/weekly/2026-11-06.md"><span class="number">Vol. 003</span> 2026-11-06<span class="summary">情境模拟开始连接工作任务；长期工作表现还需要验证。</span></a><a href="/content/weekly/2026-10-30.md"><span class="number">Vol. 002</span> 2026-10-30<span class="summary">竞争不只是生成课程，更是连接企业知识、岗位能力和真实工作表现。</span></a><a href="/content/weekly/2026-10-22.md"><span class="number">Vol. 001</span> 2026-10-22<span class="summary">优先验证岗位任务上的训练效果，语音体验与模型成本同时看。</span></a></div></aside>
+
 </div>
 </main>
 <footer class="shell foot"><span>企业学习与 AI 产品战略研判 · 高源</span><a href="https://gaoyuan-ai.xyz/">个人主页 ↗</a></footer>
@@ -881,16 +887,19 @@ function updateNav(){
  navFrame=0;
  const y=window.scrollY||0, compact=siteHead.dataset.compact==='true';
  if((!compact&&y>90)||(compact&&y<50))siteHead.dataset.compact=String(!compact);
- const line=siteHead.offsetHeight+24;
- const readTop=$('reading').getBoundingClientRect().top;
- const archiveRect=$('archive').getBoundingClientRect();
- if(archiveRect.top<=line&&archiveRect.bottom>=line&&(archiveRect.top<readTop-12||document.activeElement===$('archive')||location.hash==='#archive')){
-  markNav('archive');
- }else if(readTop<=line){
-  markNav('reading');
- }else{
-  markNav('matrix');
- }
+
+ const top=siteHead.offsetHeight+12, bottom=window.innerHeight||850;
+ const reading=$('reading').getBoundingClientRect();
+ const reached=(name,ratio=.57)=>{const r=$(name).getBoundingClientRect();return r.top<=top+(bottom-top)*ratio&&r.bottom>top+36;};
+ const sideIntent=document.activeElement===$('archive')||location.hash==='#archive'||location.hash==='#tracking';
+ const narrow=(window.innerWidth||1200)<=600;
+ let section='matrix';
+ if(reached('outlookDetail',.55)&&reading.top<=top+60)section='outlookDetail';
+ else if((narrow||sideIntent)&&reached('tracking',.45))section='tracking';
+ else if((narrow||sideIntent)&&reached('archive',.46))section='archive';
+ else if(reading.top<=top+(bottom-top)*.22&&reading.bottom>top+30)section='reading';
+ for(const id of ['matrix','reading','outlookDetail','archive','tracking'])$(id).dataset.inView=String(id===section);
+ markNav(section==='tracking'?'archive':section==='outlookDetail'?'reading':section);
 }
 function queueNav(){if(!navFrame)navFrame=window.requestAnimationFrame(updateNav);}
 window.addEventListener('scroll',queueNav,{passive:true});
@@ -1072,6 +1081,48 @@ function drawAddendum(slug){
  for(const [name,text] of payload.blocks){const p=el('p');p.append(el('strong',name+'：'),document.createTextNode(text));box.append(p);}
  if(payload.links.length){const p=el('p');for(const [label,url] of payload.links){const a=link(label+' ↗',url);p.append(a,document.createTextNode('　'));}box.append(p);}
 }
+
+function splitTracking(markdown){
+ const rows=String(markdown).replace(/\r\n/g,'\n').split('\n');
+ const head=row=>/^(#{1,6})[ \t]+(.+?)\s*#*\s*$/.exec(row);
+ let start=-1,end=-1;
+ for(let i=0;i<rows.length;i++){
+  const h=head(rows[i]);
+  if(!h||!/^(?:[一二三四五六七八九十\d]+[、.．]\s*)?下(?:一)?周(?:重点)?追[踪蹤](?:项|计划)?$/.test(h[2].trim()))continue;
+  start=i;end=i+1;
+  for(;end<rows.length;end++){const x=head(rows[end]);if(x&&x[1].length<=h[1].length)break;}
+  const side=rows.slice(i+1,end).join('\n').trim();
+  return {body:[...rows.slice(0,start),...rows.slice(end)].join('\n'),watch:side};
+ }
+ const combined=rows.findIndex(row=>/^下周(?:重点)?追[踪蹤]/.test(row.trim()));
+ if(combined>=0)return {body:[...rows.slice(0,combined),...rows.slice(combined+1)].join('\n'),watch:rows[combined].trim()};
+ return {body:markdown,watch:''};
+}
+function compactTracking(md){
+ const lines=md.split('\n');
+ const col=row=>row.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(s=>s.trim());
+ const start=lines.findIndex((row,i)=>/^\s*\|/.test(row)&&/^[\s|:\-]+$/.test(lines[i+1]||'')&&(lines[i+1]||'').includes('---'));
+ if(start<0)return md;
+ let end=start+2, simple=[];
+ for(;end<lines.length&&/^\s*\|/.test(lines[end]);end++){
+  const [first,...other]=col(lines[end]);if(first)simple.push('- **'+first+'**：'+other.filter(Boolean).join('；'));
+ }
+ return [...lines.slice(0,start),...simple,...lines.slice(end)].join('\n');
+}
+const baseTracking='2026-12-11';
+const trackingDate=slug=>Number(slug.slice(5,7))+'/'+Number(slug.slice(8,10))+' 之后';
+function renderTracking(issue,text,failed=false){
+ const latest=issue.slug===baseTracking, here=$('trackingOriginal');
+ $('trackingIssue').textContent=trackingDate(issue.slug);
+ $('nextSignals').hidden=!latest;
+ if(text){
+  here.innerHTML=renderMarkdown(compactTracking(text));
+  if(latest)here.prepend(el('span','原刊追踪','tracking-source'));
+ }else{
+  here.textContent=latest?'原刊也继续追踪过程评分是否对应业务风险，以及 AI 辅导能否在真实企业人群中重现。':failed?'暂时读不到该期追踪。':'这期没有单列下周追踪。';
+ }
+}
+
 async function openIssue(issue, move){
  if(!issue)return;
  current=issue.slug;const seq=++loadSeq;
@@ -1082,6 +1133,9 @@ async function openIssue(issue, move){
  $('editionVolume').textContent=issue.volume+(issue.period?' / '+issue.period:' / '+issue.slug);
  $('editionTitle').textContent=issue.title;
  const state=$('loadStatus'), body=$('article');
+ $('trackingIssue').textContent=trackingDate(issue.slug);
+ $('nextSignals').hidden=issue.slug!==baseTracking;
+ if(issue.slug!==baseTracking)$('trackingOriginal').textContent='读取本期追踪…';
  state.hidden=false;state.textContent='正在读取原文…';body.replaceChildren();drawAddendum(issue.slug);drawRetro(issue.slug);drawArchive(issue.slug);
  if(move){$('reading').scrollIntoView({block:'start'});$('reading').focus({preventScroll:true});}
  try{
@@ -1092,14 +1146,16 @@ async function openIssue(issue, move){
      const raw=await r.text();
      if(!raw.replace(/^\uFEFF/,'').startsWith('---')||!raw.includes('slug: '+issue.slug))throw new Error('not a recognized issue');
      const parsed=parseFrontMatter(raw);
-     rendered=renderMarkdown(parsed.body);
-     if(!rendered)throw new Error('empty issue');
+     const split=splitTracking(parsed.body);
+     rendered={body:renderMarkdown(split.body),watch:split.watch};
+     if(!rendered.body)throw new Error('empty issue');
      cache.set(issue.slug,rendered);
    }
    if(seq!==loadSeq)return;
-   body.innerHTML=rendered;state.hidden=true;
+   body.innerHTML=rendered.body;renderTracking(issue,rendered.watch);state.hidden=true;queueNav();
  }catch{
    if(seq!==loadSeq)return;
+   renderTracking(issue,'',true);
    state.replaceChildren(document.createTextNode('暂时读不到原刊。'),link('单独打开原刊 ↗',source(issue.slug)));
  }
 }
