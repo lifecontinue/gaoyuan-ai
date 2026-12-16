@@ -216,22 +216,45 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 .matrix-tools{margin-top:8px;padding-top:4px}
 @media(max-width:880px){.trend-stack .trend-panel{gap:10px}.trend-viewport{min-height:clamp(250px,43vw,350px)}.direction-reader{align-self:start}}
 @media(max-width:600px){.reader-tabs button{min-height:44px}.trend-viewport{min-height:260px}}
+
+.intro{padding:15px 0 13px}
+.intro .masthead{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;row-gap:2px;max-width:none;letter-spacing:-.035em;font:650 clamp(28px,3.3vw,47px)/1.13 var(--serif)}
+.mast-topic{white-space:nowrap}.mast-topic em{font-style:italic;font-weight:600;color:#82432e;letter-spacing:-.04em}
+.mast-series{border-left:1px solid #bcaa94;padding-left:14px;color:#5d4e40;font:600 clamp(15px,1.65vw,22px)/1.2 system-ui,sans-serif;letter-spacing:.025em;white-space:nowrap}
+.forecast-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 16px;border-bottom:1px solid var(--line)}
+.forecast-heading h2{white-space:nowrap;font-size:clamp(25px,3vw,35px);flex:none;margin:0}
+.forecast-heading .trend-switch{gap:clamp(8px,2vw,20px);flex-wrap:nowrap;margin:0;align-items:stretch}
+.forecast-heading .trend-switch button{white-space:nowrap;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#675748;padding:6px 1px;min-height:38px}
+.forecast-heading .trend-switch button[aria-pressed=true]{color:#763d2c;background:transparent;border-color:#8b4732;font-weight:700}
+.forecast-heading .trend-switch button:hover:not([aria-pressed=true]){color:#763d2c;border-color:#c29b80}
+.strategy-chart{margin-top:0}
+.matrix-goal{margin:6px 0 10px;font-size:13px;color:#625446}
+#fullBrief{padding-top:14px}
+#fullBrief .weekly-label{font:700 14px/1.4 system-ui,sans-serif;letter-spacing:.045em;color:#763d2c;margin:0 0 6px}
+#fullBrief .brief-lead{margin:0 0 12px;font-size:17px;line-height:1.62}
+.week-signals{list-style:none!important;padding:0!important;margin:0 0 16px}
+.week-signals li{padding:6px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.65}
+.week-signals a{display:inline;font-size:12px;white-space:normal}
+.week-focus{background:#f4ead9;border-left:2px solid #8b4732;padding:13px 15px}
+#fullBrief .week-focus h3{font-size:clamp(22px,2.6vw,31px);margin:0 0 8px}
+.week-focus p{line-height:1.7}
+.edition-footnote{display:flex;gap:20px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+@media(max-width:600px){.intro{padding:14px 0 10px}.intro .masthead{column-gap:8px;font-size:clamp(24px,7.2vw,29px)}.mast-series{font-size:14px;padding-left:8px}.forecast-heading .trend-switch button{min-height:44px;font-size:13px}}
+@media(max-width:365px){.mast-series{border-left:0;padding-left:0}.intro .masthead{row-gap:3px}}
 </style></head>
 <body>
 <a class="skip" href="#reading">跳到周报正文</a>
 <div class="site-head" id="siteHead"><header class="top shell"><a class="mark" href="https://gaoyuan-ai.xyz/">Gao Yuan</a><nav aria-label="周报页导航"><a href="#matrix" data-top-nav="matrix">方向预测</a><a href="#reading" data-top-nav="reading">阅读</a><a href="#archive" data-top-nav="archive" data-archive-jump>往期</a><a href="https://gaoyuan-ai.xyz/essay.html">写作 ↗</a></nav></header></div>
 <main class="shell"><div class="intro">
-<h1>企业学习与 AI<br>产品战略研判周报</h1>
+<h1 class="masthead"><span class="mast-topic">企业学习与 <em>AI</em></span><span class="mast-series">产品战略研判周报</span></h1>
 </div>
 <!-- DIRECTION-MATRIX:START -->
 <section class="strategy-matrix" id="matrix" aria-labelledby="matrix-title">
-<header><h2 id="matrix-title">方向预测</h2>
-<p class="matrix-goal">判断未来 6–12 个月，企业学习产品值得改变哪一项决策：从哪里进入员工的工作、用什么交付结果，以及靠什么持续创造价值。</p></header>
-<section class="strategy-chart" id="forecast" aria-label="选择一个方向查看"><nav class="trend-switch" aria-label="切换预测方向">
+<section class="strategy-chart" id="forecast" aria-labelledby="matrix-title"><header class="forecast-heading"><h2 id="matrix-title">方向预测</h2><nav class="trend-switch" aria-label="切换预测方向">
 <button type="button" data-trend="D01" aria-pressed="true" aria-controls="trend-D01">工作现场</button>
 <button type="button" data-trend="D02" aria-pressed="false" aria-controls="trend-D02">能力验收</button>
 <button type="button" data-trend="D03" aria-pressed="false" aria-controls="trend-D03">持续更新</button>
-</nav><div class="trend-stack">
+</nav></header><p class="matrix-goal">用往期证据判断未来 6–12 个月，哪些变化值得产品团队先验证。</p><div class="trend-stack">
 <section class="trend-panel" id="trend-D01" aria-labelledby="direction-title-D01"><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 392" role="group" aria-label="学习从课程入口走到工作现场折线"><rect x="604" y="46" width="157" height="302" rx="3" class="trend-future"/><text x="621" y="69">条件性预测</text><line x1="126" x2="758" y1="334" y2="334" class="trend-grid"/><text x="13" y="338">发现线索</text><line x1="126" x2="758" y1="254" y2="254" class="trend-grid"/><text x="13" y="258">出现产品或方法</text><line x1="126" x2="758" y1="174" y2="174" class="trend-grid"/><text x="13" y="178">真实客户试点</text><line x1="126" x2="758" y1="94" y2="94" class="trend-grid"/><text x="13" y="98">影响业务决策</text><text x="130" y="365" text-anchor="middle">10/22</text><text x="192" y="365" text-anchor="middle">10/30</text><text x="254" y="365" text-anchor="middle">11/06</text><text x="316" y="365" text-anchor="middle">11/13</text><text x="378" y="365" text-anchor="middle">11/20</text><text x="440" y="365" text-anchor="middle">11/27</text><text x="502" y="365" text-anchor="middle">12/04</text><text x="564" y="365" text-anchor="middle">12/11</text><text x="663" y="365" text-anchor="middle">27 Q2</text><text x="740" y="365" text-anchor="middle">27 Q3</text><path d="M130 334 L192 254 L254 254" class="trend-line"/><path d="M254 254 L663 174" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="334" r="22"/><circle class="trend-dot" cx="130" cy="334" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S002" aria-label="10/30 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="192" cy="254" r="22"/><circle class="trend-dot" cx="192" cy="254" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S003" aria-label="11/06 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="254" cy="254" r="22"/><circle class="trend-dot" cx="254" cy="254" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D01" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="174" r="22"/><circle class="trend-dot" cx="663" cy="174" r="5.5"/></g></svg></div><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>点图上节点看依据。纵轴是证据阶段。</span></p></div><aside class="direction-reader" data-reading-root="D01" aria-labelledby="direction-title-D01"><h3 id="direction-title-D01">学习从课程入口走到工作现场</h3><nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-D01">方向判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-D01">验证案例</button></nav><div class="reader-strip" id="reader-D01" aria-label="左右滑动切换判断和验证案例"><div class="reader-pane" data-reader-page="0"><p>员工不是等排课才学，而是在一笔商机、一张工单或一次新操作出现时，直接得到相关的指导与短练习。学习平台仍保留记录，前台入口不必是课程页。</p><div class="direction-check"><p><strong>已见产品入口。</strong>员工不被催，也会回来用吗？</p><p><strong>2027 Q2 看什么</strong><br>在销售新人等少数岗位，会先出现由业务事件触发、可在日常工作中重复使用的学习入口；不会先替换整套 LMS。</p></div></div><div class="reader-pane reader-case" data-reader-page="1"><h4>让练习出现在真实工单旁</h4><p>客服新人打开一张退款工单时，系统递上一道两分钟的例外判断题。另一组做同一道题，但要去课程页自行找到。两组练的是同一件事，区别只是入口。</p><dl class="case-check"><dt>观察什么</dt><dd>先看新人没有打卡提醒还会不会用，再看后续工单是否少求助、少返工。</dd><dt>什么情况先不做</dt><dd>只在主管催着用时才活跃，或接每个客户都要重做集成，就先不扩到其他岗位。</dd></dl></div></div></aside></section>
 <section class="trend-panel" id="trend-D02" aria-labelledby="direction-title-D02" hidden><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 392" role="group" aria-label="培训交付从完成率走向能力证据折线"><rect x="604" y="46" width="157" height="302" rx="3" class="trend-future"/><text x="621" y="69">条件性预测</text><line x1="126" x2="758" y1="334" y2="334" class="trend-grid"/><text x="13" y="338">发现线索</text><line x1="126" x2="758" y1="254" y2="254" class="trend-grid"/><text x="13" y="258">出现产品或方法</text><line x1="126" x2="758" y1="174" y2="174" class="trend-grid"/><text x="13" y="178">真实客户试点</text><line x1="126" x2="758" y1="94" y2="94" class="trend-grid"/><text x="13" y="98">影响业务决策</text><text x="130" y="365" text-anchor="middle">10/22</text><text x="192" y="365" text-anchor="middle">10/30</text><text x="254" y="365" text-anchor="middle">11/06</text><text x="316" y="365" text-anchor="middle">11/13</text><text x="378" y="365" text-anchor="middle">11/20</text><text x="440" y="365" text-anchor="middle">11/27</text><text x="502" y="365" text-anchor="middle">12/04</text><text x="564" y="365" text-anchor="middle">12/11</text><text x="663" y="365" text-anchor="middle">27 Q2</text><text x="740" y="365" text-anchor="middle">27 Q3</text><path d="M130 334 L316 254 L440 254 L564 254" class="trend-line"/><path d="M564 254 L740 94" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S001" aria-label="10/22 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="130" cy="334" r="22"/><circle class="trend-dot" cx="130" cy="334" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="254" r="22"/><circle class="trend-dot" cx="316" cy="254" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S006" aria-label="11/27 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="440" cy="254" r="22"/><circle class="trend-dot" cx="440" cy="254" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S008T" aria-label="12/11 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="564" cy="254" r="22"/><circle class="trend-dot" cx="564" cy="254" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D02" aria-label="2027 Q3 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="740" cy="94" r="22"/><circle class="trend-dot" cx="740" cy="94" r="5.5"/></g></svg></div><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>点图上节点看依据。纵轴是证据阶段。</span></p></div><aside class="direction-reader" data-reading-root="D02" aria-labelledby="direction-title-D02"><h3 id="direction-title-D02">培训交付从完成率走向能力证据</h3><nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-D02">方向判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-D02">验证案例</button></nav><div class="reader-strip" id="reader-D02" aria-label="左右滑动切换判断和验证案例"><div class="reader-pane" data-reader-page="0"><p>完成率告诉培训部门有多少人学过，却不能告诉业务主管谁能独立做事。如果后者开始用岗位表现验收，供应商交付的就不只是课程与席位，还要交能复测的能力证据。</p><div class="direction-check"><p><strong>有评测方法。</strong>买方会拿结果决定扩展或续约吗？</p><p><strong>2027 Q3 看什么</strong><br>部分有明确岗位标准的训练项目会把独立表现写入验收，与完成率并存；短期先改变验收，还不能断言改变收费方式。</p></div></div><div class="reader-pane reader-case" data-reader-page="1"><h4>让复测结果参与上线决定</h4><p>两组客服都交了结业记录。一周后，换成没见过的投诉，让学员关掉 AI 独立处理；主管不知道学员属于哪组，按同一标准判分。</p><dl class="case-check"><dt>观察什么</dt><dd>除了比较独立完成率，先请业务负责人说清楚：如果结果不好，他会不会推迟扩班，还是照常安排？</dd><dt>什么情况先不做</dt><dd>如果复测有改善但业务方从不用它作决定，就保留为培训反馈，不宣称它已成采购理由。</dd></dl></div></div></aside></section>
 <section class="trend-panel" id="trend-D03" aria-labelledby="direction-title-D03" hidden><div class="trend-chart-column"><div class="trend-viewport" tabindex="0" aria-label="横向滚动查看完整曲线"><svg viewBox="0 0 780 392" role="group" aria-label="课程生产从一次性交付走向持续更新折线"><rect x="604" y="46" width="157" height="302" rx="3" class="trend-future"/><text x="621" y="69">条件性预测</text><line x1="126" x2="758" y1="334" y2="334" class="trend-grid"/><text x="13" y="338">发现线索</text><line x1="126" x2="758" y1="254" y2="254" class="trend-grid"/><text x="13" y="258">出现产品或方法</text><line x1="126" x2="758" y1="174" y2="174" class="trend-grid"/><text x="13" y="178">真实客户试点</text><line x1="126" x2="758" y1="94" y2="94" class="trend-grid"/><text x="13" y="98">影响业务决策</text><text x="130" y="365" text-anchor="middle">10/22</text><text x="192" y="365" text-anchor="middle">10/30</text><text x="254" y="365" text-anchor="middle">11/06</text><text x="316" y="365" text-anchor="middle">11/13</text><text x="378" y="365" text-anchor="middle">11/20</text><text x="440" y="365" text-anchor="middle">11/27</text><text x="502" y="365" text-anchor="middle">12/04</text><text x="564" y="365" text-anchor="middle">12/11</text><text x="663" y="365" text-anchor="middle">27 Q2</text><text x="740" y="365" text-anchor="middle">27 Q3</text><path d="M316 334 L378 254" class="trend-line"/><path d="M378 254 L663 174" class="trend-line forecast-dash"/><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S004" aria-label="11/13 · 发现线索" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="316" cy="334" r="22"/><circle class="trend-dot" cx="316" cy="334" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-signal-S005" aria-label="11/20 · 出现产品或方法" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="378" cy="254" r="22"/><circle class="trend-dot" cx="378" cy="254" r="5.5"/></g><g class="trend-node" tabindex="0" role="button" data-peek="peek-D03" aria-label="2027 Q2 · 待验证" aria-controls="info-pop" aria-expanded="false"><circle class="trend-hit" cx="663" cy="174" r="22"/><circle class="trend-dot" cx="663" cy="174" r="5.5"/></g></svg></div><p class="trend-key"><span>实线 · 已有证据</span><span>虚线 · 待验证</span><span>点图上节点看依据。纵轴是证据阶段。</span></p></div><aside class="direction-reader" data-reading-root="D03" aria-labelledby="direction-title-D03"><h3 id="direction-title-D03">课程生产从一次性交付走向持续更新</h3><nav class="reader-tabs" aria-label="切换当前方向的内容"><button type="button" data-reader-mode="0" aria-pressed="true" aria-controls="reader-D03">方向判断</button><button type="button" data-reader-mode="1" aria-pressed="false" aria-controls="reader-D03">验证案例</button></nav><div class="reader-strip" id="reader-D03" aria-label="左右滑动切换判断和验证案例"><div class="reader-pane" data-reader-page="0"><p>制度和业务流程一变，已经发布的课程也要跟着变。价值不只在更快生成草稿，而在能不能从源文件找齐受影响的课程，审完之后改对版本。</p><div class="direction-check"><p><strong>已有平台内创作。</strong>把审核也算进去，更新真的省时吗？</p><p><strong>2027 Q2 看什么</strong><br>在制度更新频繁的课程里，先行客户会先把“源变更 → 找到受影响内容 → 人审 → 重发”接起来，而不只买更快的生成入口。</p></div></div><div class="reader-pane reader-case" data-reader-page="1"><h4>用一次制度换版检验总成本</h4><p>差旅上限调整后，运营先从制度源找出受影响的课程和题目，再让 AI 提修改。专家逐条核对并发布，旧版本保留。用另一组相近的材料走现有流程对照。</p><dl class="case-check"><dt>观察什么</dt><dd>从发现变更到正式发布，合计查找、改稿和人审工时；同时记漏改条目和重大错误。</dd><dt>什么情况先不做</dt><dd>起草快但总工时不降，或旧题剩得更多，就暂不承诺持续更新，只做辅助起草。</dd></dl></div></div></aside></section>
@@ -389,21 +412,23 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 <div id="trackingOriginal" class="tracking-original" aria-live="polite"><p>原刊也继续追踪：过程评分是否对应业务风险，AI 辅导实验能否在真实企业人群中重现。</p></div>
 </section></div>
 <div class="reader" id="reading" tabindex="-1"><header class="edition"><div class="volume" id="editionVolume">VOL. 008</div><h2 id="editionTitle">从结果评分走向过程与迁移</h2></header>
-<section id="fullBrief" aria-label="本期完整版">
-<div class="eyebrow">VOL. 008 · 12 月 5–11 日 · 12 月 16 日补编</div>
-<h3>管理层速读</h3>
-<p class="brief-lead">一份答案看起来没问题，团队就能放心上线吗？本周的研究提醒我们，有些错误藏在答题过程里，另一些等到人要独立做事时才暴露。与其先扩大试点，不如挑一个能复核的流程，看看多做一步检查到底值不值。</p>
-<ol class="brief-decisions">
-<li><strong>Act · Agent 验收从看结果变成查关键步骤</strong><p>IBM 的 240 次实验中，175 次通过结果检查，其中 162 次仍有至少一项流程检查异常。这是两类任务的结果，不是企业通用故障率。产品上先把取证、权限和交接这类漏检代价高的步骤做成试点验收项，不急着铺全流程。<a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research</a></p></li>
-<li><strong>Explore · AI Tutor 的卖点要经得住“关掉 AI 再做一遍”</strong><p>一篇数学辅导预印本显示，模拟学习者可以退出时，单靠“不直接给答案”不够；还要兼顾参与。这不等于真实员工学会了。机会是把情境演练和延迟复测打包，而不是只加一个对话入口。<a href="https://arxiv.org/abs/2612.14193">arXiv</a></p></li>
-<li><strong>Explore · 企业规模化卡在运营，不只卡在模型</strong><p>HPE 调查里，近九成受访组织有正式 AI 战略，约一半将其与明确的企业运营模式相连；Gartner 另一样本中，35% 仍仅在少数生产环节使用 AI。两个样本不可合并，也不能证明因果。商业上先验证客户是否愿为能交付验收证据的试点付费，再考虑规模定价。<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">HPE</a> · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">Gartner</a></p></li>
-</ol>
-<p><strong>本期建议：</strong>选一个低风险、有复核记录的流程，先比较只看答案和加查步骤的差别。再选一个常见岗位任务，让学员练习后一周独立做新题。前一个试点看多抓了多少真问题，后一个看学员离开 AI 后能不能完成。</p>
-<button class="peek-trigger article-peek" type="button" data-peek="brief-tech" aria-controls="info-pop" aria-expanded="false">研发详读 ↗</button>
-<button class="peek-trigger article-peek" type="button" data-peek="brief-review" aria-controls="info-pop" aria-expanded="false">本期预测复核 ↗</button>
-
+<section id="fullBrief" aria-label="本期正文">
+<h3 class="weekly-label">本周速览</h3>
+<p class="brief-lead">本周有一个容易误判的地方：系统给出了正确的答案、学员在陪练里拿到高分、企业也有 AI 战略，但这三件事都还不能说明试点值得扩大。</p>
+<ul class="week-signals">
+<li><strong>答案对，不等于过程可靠。</strong> IBM 的实验里，有些任务通过了最终数值检查，却没通过流程检查。它提醒团队先找出关键漏检，不代表所有生产环境都一样。<a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></li>
+<li><strong>练得顺，不等于上岗能独立做。</strong> 一项 Tutor 预印本用模拟学员研究提示和参与度，给了试验线索，但没验证真实员工的岗位表现。<a href="https://arxiv.org/abs/2612.14193">研究原文 ↗</a></li>
+<li><strong>定了战略，也不等于业务会采用。</strong> HPE 调查里，正式战略比明确的运营模式更常见。所以试点一开始就要问：结果出来后，谁据此决定扩不扩大？<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">调查原文 ↗</a></li>
+</ul>
+<section class="week-focus">
+<h3>这轮 AI 试点，值得扩大吗？</h3>
+<p>假设客服的 AI 助手能答对常见退款问题，新人也在陪练里拿到高分。真正让主管犹豫的是：碰到没练过的退款例外，助手会不会查错规则？新人没有提示时，知道什么时候该交给人工吗？</p>
+<p><strong>本期判断：</strong>先在一个岗位上同时验两件事：助手有没有按现行规则办事，员工离开 AI 后能不能处理新任务。别把答对率或使用量直接当成扩大的理由。</p>
+<p><strong>扩大的条件：</strong>两项结果都比现有做法好，而且新增复核没有吃掉节省的时间，才提议扩到第二个岗位。否则把范围留在原试点，先修最明显的缺口。</p>
+<button class="peek-trigger article-peek" type="button" data-peek="brief-tech" aria-controls="info-pop" aria-expanded="false">看试点怎么验证 ↗</button>
 </section>
-<h3 id="originalLabel" hidden>原刊 · 本周速览</h3>
+<footer class="edition-footnote"><button class="peek-trigger" type="button" data-peek="brief-review" aria-controls="info-pop" aria-expanded="false">本期预测复核</button><a href="/content/weekly/2026-12-11.md">原刊</a></footer>
+</section>
 <div class="article" id="article"></div><p class="fallback" id="loadStatus" role="status" hidden></p>
 <section class="notes" id="notes" aria-labelledby="notesTitle" hidden><div class="eyebrow">EDITORIAL ADDENDUM / 2026.12.16</div><h2 id="notesTitle">补充研判</h2><div id="addendum"></div></section>
 <section class="review-log" id="retroReview" aria-labelledby="retroTitle" hidden><div class="eyebrow">2026.12.16 补录 · 非当期原文</div><h3 id="retroTitle">预测复核</h3><ul id="retroEntries"></ul></section>
@@ -416,20 +441,23 @@ html{scroll-padding-top:calc(var(--nav-space) + 8px);scroll-behavior:smooth}
 </main>
 <footer class="shell foot"><span>企业学习与 AI 产品战略研判 · 高源</span><a href="https://gaoyuan-ai.xyz/">个人主页 ↗</a></footer>
 <template id="full-008">
-<div class="eyebrow">VOL. 008 · 12 月 5–11 日 · 12 月 16 日补编</div>
-<h3>管理层速读</h3>
-<p class="brief-lead">一份答案看起来没问题，团队就能放心上线吗？本周的研究提醒我们，有些错误藏在答题过程里，另一些等到人要独立做事时才暴露。与其先扩大试点，不如挑一个能复核的流程，看看多做一步检查到底值不值。</p>
-<ol class="brief-decisions">
-<li><strong>Act · Agent 验收从看结果变成查关键步骤</strong><p>IBM 的 240 次实验中，175 次通过结果检查，其中 162 次仍有至少一项流程检查异常。这是两类任务的结果，不是企业通用故障率。产品上先把取证、权限和交接这类漏检代价高的步骤做成试点验收项，不急着铺全流程。<a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research</a></p></li>
-<li><strong>Explore · AI Tutor 的卖点要经得住“关掉 AI 再做一遍”</strong><p>一篇数学辅导预印本显示，模拟学习者可以退出时，单靠“不直接给答案”不够；还要兼顾参与。这不等于真实员工学会了。机会是把情境演练和延迟复测打包，而不是只加一个对话入口。<a href="https://arxiv.org/abs/2612.14193">arXiv</a></p></li>
-<li><strong>Explore · 企业规模化卡在运营，不只卡在模型</strong><p>HPE 调查里，近九成受访组织有正式 AI 战略，约一半将其与明确的企业运营模式相连；Gartner 另一样本中，35% 仍仅在少数生产环节使用 AI。两个样本不可合并，也不能证明因果。商业上先验证客户是否愿为能交付验收证据的试点付费，再考虑规模定价。<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">HPE</a> · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-12-09-gartner-says-35-percent-of-organizations-remain-locked-in-the-ai-pilot-phase">Gartner</a></p></li>
-</ol>
-<p><strong>本期建议：</strong>选一个低风险、有复核记录的流程，先比较只看答案和加查步骤的差别。再选一个常见岗位任务，让学员练习后一周独立做新题。前一个试点看多抓了多少真问题，后一个看学员离开 AI 后能不能完成。</p>
-<button class="peek-trigger article-peek" type="button" data-peek="brief-tech" aria-controls="info-pop" aria-expanded="false">研发详读 ↗</button>
-<button class="peek-trigger article-peek" type="button" data-peek="brief-review" aria-controls="info-pop" aria-expanded="false">本期预测复核 ↗</button>
-
+<h3 class="weekly-label">本周速览</h3>
+<p class="brief-lead">本周有一个容易误判的地方：系统给出了正确的答案、学员在陪练里拿到高分、企业也有 AI 战略，但这三件事都还不能说明试点值得扩大。</p>
+<ul class="week-signals">
+<li><strong>答案对，不等于过程可靠。</strong> IBM 的实验里，有些任务通过了最终数值检查，却没通过流程检查。它提醒团队先找出关键漏检，不代表所有生产环境都一样。<a href="https://research.ibm.com/publications/continuous-process-level-evaluation-for-evolving-enterprise-ai-agent-skills">IBM Research ↗</a></li>
+<li><strong>练得顺，不等于上岗能独立做。</strong> 一项 Tutor 预印本用模拟学员研究提示和参与度，给了试验线索，但没验证真实员工的岗位表现。<a href="https://arxiv.org/abs/2612.14193">研究原文 ↗</a></li>
+<li><strong>定了战略，也不等于业务会采用。</strong> HPE 调查里，正式战略比明确的运营模式更常见。所以试点一开始就要问：结果出来后，谁据此决定扩不扩大？<a href="https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-research-highlights-agentic-ai-deployment-is-moving-faster-than-enterprise-readiness.html">调查原文 ↗</a></li>
+</ul>
+<section class="week-focus">
+<h3>这轮 AI 试点，值得扩大吗？</h3>
+<p>假设客服的 AI 助手能答对常见退款问题，新人也在陪练里拿到高分。真正让主管犹豫的是：碰到没练过的退款例外，助手会不会查错规则？新人没有提示时，知道什么时候该交给人工吗？</p>
+<p><strong>本期判断：</strong>先在一个岗位上同时验两件事：助手有没有按现行规则办事，员工离开 AI 后能不能处理新任务。别把答对率或使用量直接当成扩大的理由。</p>
+<p><strong>扩大的条件：</strong>两项结果都比现有做法好，而且新增复核没有吃掉节省的时间，才提议扩到第二个岗位。否则把范围留在原试点，先修最明显的缺口。</p>
+<button class="peek-trigger article-peek" type="button" data-peek="brief-tech" aria-controls="info-pop" aria-expanded="false">看试点怎么验证 ↗</button>
+</section>
+<footer class="edition-footnote"><button class="peek-trigger" type="button" data-peek="brief-review" aria-controls="info-pop" aria-expanded="false">本期预测复核</button><a href="/content/weekly/2026-12-11.md">原刊</a></footer>
 </template>
-<section id="brief-tech" data-peek-title="研发详读" hidden>
+<section id="brief-tech" data-peek-title="试点怎么验证" hidden>
 <p class="brief-key">证据评分为编辑判断，1–5 分，依次是可信度／相关性／新颖性／可行动性，不代表预测概率。B＝有明确方法或样本，但外推有限；C＝模拟或间接证据，需实测。</p>
 <div class="brief-pane">
 <h4>01 · 学习科学与 AI Tutor</h4>
@@ -1200,15 +1228,15 @@ async function openIssue(issue, move){
  current=issue.slug;const seq=++loadSeq;
  const full=$('fullBrief'), isExpanded=issue.slug==='2026-12-11';
  full.replaceChildren();full.hidden=!isExpanded;
- $('originalLabel').hidden=!isExpanded;
+
  if(isExpanded){full.append($('full-008').content.cloneNode(true));}
  $('editionVolume').textContent=issue.volume+(issue.period?' / '+issue.period:' / '+issue.slug);
  $('editionTitle').textContent=issue.title;
- const state=$('loadStatus'), body=$('article');
+ const state=$('loadStatus'), body=$('article');body.hidden=isExpanded;
  $('trackingIssue').textContent=trackingDate(issue.slug);
  $('nextSignals').hidden=issue.slug!==baseTracking;
  if(issue.slug!==baseTracking)$('trackingOriginal').textContent='读取本期追踪…';
- state.hidden=false;state.textContent='正在读取原文…';body.replaceChildren();drawAddendum(issue.slug);drawRetro(issue.slug);drawArchive(issue.slug);
+ state.hidden=isExpanded;state.textContent='正在读取原文…';body.replaceChildren();drawAddendum(issue.slug);drawRetro(issue.slug);drawArchive(issue.slug);
  if(move){$('reading').scrollIntoView({block:'start'});$('reading').focus({preventScroll:true});}
  try{
    let rendered=cache.get(issue.slug);
@@ -1224,10 +1252,11 @@ async function openIssue(issue, move){
      cache.set(issue.slug,rendered);
    }
    if(seq!==loadSeq)return;
-   body.innerHTML=rendered.body;renderTracking(issue,rendered.watch);state.hidden=true;queueNav();
+   if(!isExpanded)body.innerHTML=rendered.body;renderTracking(issue,rendered.watch);state.hidden=true;queueNav();
  }catch{
    if(seq!==loadSeq)return;
    renderTracking(issue,'',true);
+   if(isExpanded)return;
    state.replaceChildren(document.createTextNode('暂时读不到原刊。'),link('单独打开原刊 ↗',source(issue.slug)));
  }
 }

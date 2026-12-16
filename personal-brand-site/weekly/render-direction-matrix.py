@@ -21,7 +21,7 @@ def render(d):
     valid={s['id']:s for s in ss}
     assert len(valid)==len(ss) and len({i['id'] for i in ds})==len(ds), 'duplicate IDs'
     assert all(re.fullmatch(r'S[0-9]{3}[A-Z]?',s['id']) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',s['issue']) and urlsplit(s['source']).scheme=='https' for s in ss), 'invalid signal'
-    out=['<section class="strategy-matrix" id="matrix" aria-labelledby="matrix-title">', '<header><h2 id="matrix-title">方向预测</h2>',f'<p class="matrix-goal">{e(d["goal"])}</p></header>', '<div class="matrix-frame"><table class="matrix-table" aria-label="企业学习方向、证据、预测和产品决策"><thead><tr><th scope="col">战略方向</th><th scope="col">证据与缺口</th><th scope="col">到期看什么</th><th scope="col">产品决策</th></tr></thead><tbody>']
+    out=['<section class="strategy-matrix" id="matrix" aria-labelledby="matrix-title">', '<div class="matrix-frame"><table class="matrix-table" aria-label="企业学习方向、证据、预测和产品决策"><thead><tr><th scope="col">战略方向</th><th scope="col">证据与缺口</th><th scope="col">到期看什么</th><th scope="col">产品决策</th></tr></thead><tbody>']
     def panel(id,title,body,wide=False):
         return f'<section id="{e(id)}" data-peek-title="{e(title)}" data-peek-wide="{str(wide).lower()}" hidden>{body}</section>'
     def peek(id,label,cls=''):
@@ -69,12 +69,12 @@ def render(d):
         right=f'<aside class="direction-reader" data-reading-root="{key}" aria-labelledby="direction-title-{key}"><h3 id="direction-title-{key}">{e(r["title"])}</h3>{content}</aside>'
         return f'<section class="trend-panel" id="trend-{e(r["id"])}" aria-labelledby="direction-title-{e(r["id"])}"{hidden}>{left}{right}</section>'
     table_open=out.pop()
-    out.append('<section class="strategy-chart" id="forecast" aria-label="选择一个方向查看"><nav class="trend-switch" aria-label="切换预测方向">')
+    out.append('<section class="strategy-chart" id="forecast" aria-labelledby="matrix-title"><header class="forecast-heading"><h2 id="matrix-title">方向预测</h2><nav class="trend-switch" aria-label="切换预测方向">')
     shown=[r for r in ds if 'chart' in r]
     for i,r in enumerate(shown):
         pressed='true' if i==0 else 'false'
         out.append(f'<button type="button" data-trend="{e(r["id"])}" aria-pressed="{pressed}" aria-controls="trend-{e(r["id"])}">{e(r["chart"]["label"])}</button>')
-    out.append('</nav><div class="trend-stack">')
+    out.append(f'</nav></header><p class="matrix-goal">{e(d["goal"])}</p><div class="trend-stack">')
     out.extend(chart(r,i) for i,r in enumerate(shown))
     out.extend(['</div></section>','<nav class="matrix-tools" aria-label="研究资料">',peek('matrix-evidence','证据台账'),peek('matrix-intake','新内容怎么入库'),'</nav>', '<section id="matrix-full" data-peek-title="完整对照矩阵" data-peek-wide="true" hidden>',table_open])
     for r in ds:
